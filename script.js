@@ -11,6 +11,7 @@ const translations = {
     de: {
         // Navigation
         'nav.home': 'Home',
+        'a11y.skip': 'Zum Inhalt springen',
         'nav.services': 'Leistungen',
         'nav.about': 'Über uns',
         'nav.why': 'Warum mit uns',
@@ -191,7 +192,7 @@ const translations = {
         'form.privacy2': ' zu. *',
         'form.submit': 'Erstgespräch anfragen',
         'form.trust': 'Unverbindlich. Kostenfrei. Keine Verpflichtung.',
-        'form.successTitle': 'Anfrage gesendet!',
+        'form.successTitle': 'Anfrage gesendet',
         'form.successText': 'Vielen Dank für Ihre Anfrage. Wir melden uns innerhalb von 24 Stunden bei Ihnen, um ein Erstgespräch zu vereinbaren.',
         
         // Footer
@@ -389,7 +390,7 @@ const translations = {
         'form.privacy2': '. *',
         'form.submit': 'Request consultation',
         'form.trust': 'Non-binding. Free of charge. No obligation.',
-        'form.successTitle': 'Request sent!',
+        'form.successTitle': 'Request sent',
         'form.successText': 'Thank you for your inquiry. We will contact you within 24 hours to arrange an initial consultation.',
         
         // Footer
@@ -577,33 +578,61 @@ function updateActiveNav() {
 // Form Handling
 // ============================================
 
+// Inline form error (replaces window.alert — accessible, non-blocking)
+function getFormError() {
+    let el = document.getElementById('formError');
+    if (!el && elements.contactForm) {
+        el = document.createElement('div');
+        el.id = 'formError';
+        el.className = 'form-error';
+        el.setAttribute('role', 'alert');
+        el.setAttribute('aria-live', 'assertive');
+        const submitBtn = elements.contactForm.querySelector('.contact-submit');
+        elements.contactForm.insertBefore(el, submitBtn);
+    }
+    return el;
+}
+
+function showFormError(message) {
+    const el = getFormError();
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('visible');
+}
+
+function clearFormError() {
+    const el = document.getElementById('formError');
+    if (el) el.classList.remove('visible');
+}
+
 function handleFormSubmit(e) {
     e.preventDefault();
-    
+    clearFormError();
+
     const formData = new FormData(elements.contactForm);
-    
+
     // Basic client-side validation
     const name = formData.get('name')?.trim();
     const email = formData.get('email')?.trim();
     const message = formData.get('message')?.trim();
     const privacy = formData.get('privacy');
-    
+
     if (!name || !email || !message || !privacy) {
-        alert(state.language === 'de' ? 
-            'Bitte füllen Sie alle Pflichtfelder aus.' : 
+        showFormError(state.language === 'de' ?
+            'Bitte füllen Sie alle Pflichtfelder aus.' :
             'Please fill in all required fields.');
         return;
     }
-    
+
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-        alert(state.language === 'de' ? 
-            'Bitte geben Sie eine gültige E-Mail-Adresse ein.' : 
+        showFormError(state.language === 'de' ?
+            'Bitte geben Sie eine gültige E-Mail-Adresse ein.' :
             'Please enter a valid email address.');
         return;
     }
-    
+
     // Submit form via AJAX
     fetch('contact.php', {
         method: 'POST',
@@ -614,15 +643,15 @@ function handleFormSubmit(e) {
         if (data.success) {
             showFormSuccess();
         } else {
-            alert(data.message || (state.language === 'de' ? 
-                'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.' : 
+            showFormError(data.message || (state.language === 'de' ?
+                'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.' :
                 'An error occurred. Please try again later.'));
         }
     })
     .catch(error => {
         console.error('Form submission error:', error);
-        alert(state.language === 'de' ? 
-            'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns direkt per E-Mail.' : 
+        showFormError(state.language === 'de' ?
+            'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns direkt per E-Mail.' :
             'An error occurred. Please try again later or contact us directly by email.');
     });
 }
