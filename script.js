@@ -40,7 +40,7 @@ const translations = {
         'services.tag': 'LEISTUNGEN',
         'services.title': 'Lösungen, die mit Ihrem Unternehmen ',
         'services.titleHighlight': 'mitwachsen.',
-        'services.subtitle': 'Von der professionellen Webseite bis zu internen Tools und Automatisierungen – wir bauen digitale Systeme, die Ihren Alltag vereinfachen.',
+        'services.subtitle': 'Von der professionellen Webseite bis zu internen Tools und Automatisierungen. Wir bauen digitale Systeme, die Ihren Alltag vereinfachen.',
         'services.claim': 'Kein Projekt zu klein. Nur Lösungen, die Sinn machen.',
         
         'services.web.tag': '',
@@ -63,7 +63,7 @@ const translations = {
         
         'services.tools.tag': 'INTERNE TOOLS',
         'services.tools.title': 'Interne Tools',
-        'services.tools.desc': 'Software, die zu Ihren Abläufen passt – statt Prozesse an Tools anzupassen.',
+        'services.tools.desc': 'Software, die zu Ihren Abläufen passt, statt Prozesse an Tools anzupassen.',
         'services.tools.link': 'Mehr erfahren',
         
         'services.support.tag': 'LANGFRISTIGE BETREUUNG',
@@ -89,7 +89,7 @@ const translations = {
         
         'about.team.max.name': 'Max Mustermann',
         'about.team.max.role': 'Co-Founder · Entwicklung & Systeme',
-        'about.team.max.bio1': 'Gute Software merkt man nicht daran, wie komplex sie ist – sondern daran, wie einfach sie den Alltag macht.',
+        'about.team.max.bio1': 'Gute Software merkt man nicht daran, wie komplex sie ist, sondern daran, wie einfach sie den Alltag macht.',
         'about.team.max.bio2': 'Ich liebe saubere Architektur, durchdachte Systeme und Lösungen, die skalieren.',
         
         // Trust
@@ -104,7 +104,7 @@ const translations = {
         'trust.statement3.title': 'Wir kennen Ihre Realität',
         'trust.statement3.desc': 'Österreichischer Markt, KMU-Strukturen, praktische Anforderungen. Keine Theorie, sondern Erfahrung.',
         'trust.statement4.title': 'Technologie, die verständlich bleibt',
-        'trust.statement4.desc': 'Wir erklären, was wir tun – ohne Fachchinesisch. Sie verstehen Ihre Lösung und können sie selbst steuern.',
+        'trust.statement4.desc': 'Wir erklären, was wir tun, ohne Fachchinesisch. Sie verstehen Ihre Lösung und können sie selbst steuern.',
         'trust.proof.years': 'Jahre Erfahrung',
         'trust.proof.focus': 'Fokus auf KMU',
         'trust.proof.buzzwords': 'Buzzwords',
@@ -122,7 +122,7 @@ const translations = {
         'process.step2.title': 'Potenziale erkennen',
         'process.step2.desc': 'Wir identifizieren manuelle Arbeit, doppelte Prozesse und unnötige Zeitfresser.',
         'process.step3.title': 'Lösung umsetzen',
-        'process.step3.desc': 'Wir entwickeln Webseiten, interne Tools oder Automatisierungen — passend zu Ihrem Unternehmen.',
+        'process.step3.desc': 'Wir entwickeln Webseiten, interne Tools oder Automatisierungen, passend zu Ihrem Unternehmen.',
         'process.step4.title': 'Weiterentwickeln',
         'process.step4.desc': 'Nach dem Launch begleiten wir Sie weiter und optimieren gemeinsam Schritt für Schritt.',
         
@@ -178,7 +178,7 @@ const translations = {
         'contact.responseLabel': 'Antwortzeit',
         'contact.responseValue': 'In der Regel innerhalb von 24h',
         'contact.promise.title': 'Klarheit statt Hype.',
-        'contact.promise.desc': 'Wir analysieren Ihre Situation und zeigen Ihnen konkrete, umsetzbare Möglichkeiten auf – transparent und auf Augenhöhe.',
+        'contact.promise.desc': 'Wir analysieren Ihre Situation und zeigen Ihnen konkrete, umsetzbare Möglichkeiten auf, transparent und auf Augenhöhe.',
         
         // Form
         'form.name': 'Name *',
@@ -238,7 +238,7 @@ const translations = {
         'services.tag': 'SERVICES',
         'services.title': 'Solutions that ',
         'services.titleHighlight': 'grow with your business.',
-        'services.subtitle': 'From professional websites to internal tools and automations – we build digital systems that simplify your day-to-day.',
+        'services.subtitle': 'From professional websites to internal tools and automations. We build digital systems that simplify your day-to-day.',
         'services.claim': 'No project too small. Only solutions that make sense.',
         
         'services.web.tag': '',
@@ -261,7 +261,7 @@ const translations = {
         
         'services.tools.tag': 'INTERNAL TOOLS',
         'services.tools.title': 'Internal Tools',
-        'services.tools.desc': 'Software that fits your workflows – instead of adapting processes to tools.',
+        'services.tools.desc': 'Software that fits your workflows, instead of adapting processes to tools.',
         'services.tools.link': 'Learn more',
         
         'services.support.tag': 'LONG-TERM SUPPORT',
@@ -287,7 +287,7 @@ const translations = {
         
         'about.team.max.name': 'Max Mustermann',
         'about.team.max.role': 'Co-Founder · Development & Systems',
-        'about.team.max.bio1': 'Good software is not measured by how complex it is — but by how simple it makes everyday life.',
+        'about.team.max.bio1': 'Good software is not measured by how complex it is, but by how simple it makes everyday life.',
         'about.team.max.bio2': 'I love clean architecture, thoughtful systems, and solutions that scale.',
         
         // Trust
@@ -302,7 +302,7 @@ const translations = {
         'trust.statement3.title': 'We know your reality',
         'trust.statement3.desc': 'Austrian market, SME structures, practical requirements. No theory, just experience.',
         'trust.statement4.title': 'Technology that stays understandable',
-        'trust.statement4.desc': 'We explain what we do – without jargon. You understand your solution and can control it yourself.',
+        'trust.statement4.desc': 'We explain what we do, without jargon. You understand your solution and can control it yourself.',
         'trust.proof.years': 'Years experience',
         'trust.proof.focus': 'SME focus',
         'trust.proof.buzzwords': 'Buzzwords',
@@ -376,7 +376,7 @@ const translations = {
         'contact.responseLabel': 'Response time',
         'contact.responseValue': 'Usually within 24h',
         'contact.promise.title': 'Clarity instead of hype.',
-        'contact.promise.desc': 'We analyze your situation and show you concrete, actionable possibilities – transparent and on equal terms.',
+        'contact.promise.desc': 'We analyze your situation and show you concrete, actionable possibilities, transparent and on equal terms.',
         
         // Form
         'form.name': 'Name *',
@@ -653,23 +653,23 @@ function initSmoothScroll() {
 }
 
 // ============================================
-// Scroll Animations — Premium Edition
+// Scroll Animations, Premium Edition
 // ============================================
 
 function initScrollAnimations() {
     const style = document.createElement('style');
     style.textContent = `
-        /* Base — all animated elements start invisible */
+        /* Base, all animated elements start invisible */
         .animate-on-scroll {
             opacity: 0;
         }
         
-        /* Fade up — standard */
+        /* Fade up, standard */
         .fade-up {
             transform: translateY(50px);
         }
         
-        /* Fade up — subtle (for smaller elements) */
+        /* Fade up, subtle (for smaller elements) */
         .fade-up-sm {
             transform: translateY(24px);
         }
@@ -689,7 +689,7 @@ function initScrollAnimations() {
             transform: scale(0.92) translateY(20px);
         }
         
-        /* Active state — triggered by .animated class */
+        /* Active state, triggered by .animated class */
         .animate-on-scroll.animated {
             opacity: 1;
             transform: translate(0) scale(1);
@@ -843,7 +843,7 @@ function initScrollAnimations() {
     };
     
     // ============================================================
-    // HERO — load stagger (auto-trigger on page load)
+    // HERO, load stagger (auto-trigger on page load)
     // ============================================================
     const heroBadge = document.querySelector('.hero-badge');
     const heroTitle = document.querySelector('.hero-title');
@@ -873,7 +873,7 @@ function initScrollAnimations() {
     }
     
     // ============================================================
-    // HERO BOTTOM BAR — features stagger
+    // HERO BOTTOM BAR, features stagger
     // ============================================================
     const heroFeatures = document.querySelector('.hero-features');
     if (heroFeatures) {
@@ -1173,14 +1173,13 @@ function init() {
     // Smooth scroll
     initSmoothScroll();
     
-    // Scroll animations
+    // Scroll animations (purposeful reveals, kept)
     initScrollAnimations();
-    
-    // Hero parallax & motion
-    initHeroParallax();
-    
-    // Card glow effects
-    initCardGlows();
+
+    // Decorative motion disabled for the "Klare Kante" overhaul
+    // (MOTION_INTENSITY 4, anti-hype): no cursor parallax, no card glows.
+    // initHeroParallax();
+    // initCardGlows();
 }
 
 // Run initialization when DOM is ready
