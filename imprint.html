@@ -15,8 +15,13 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <style>
         .legal-page {
-            padding: 140px 0 80px;
+            padding: 40px 0 80px;
             min-height: 100vh;
+        }
+        @media (max-width: 1024px) {
+            .legal-page {
+                padding: 100px 0 80px;
+            }
         }
         .legal-page .section-header {
             margin-bottom: 60px;
@@ -66,17 +71,18 @@
 <body>
     <!-- Header -->
     <header class="header" id="header">
-        <div class="container header-container">
+        <div class="header-inner">
             <a href="index.html" class="logo">
                 <img src="assets/Point4DesignOhneSlogan.png" alt="Point4 Studios" class="logo-img">
             </a>
             
             <nav class="nav" id="nav">
                 <ul class="nav-list">
-                    <li><a href="index.html#services">Leistungen</a></li>
-                    <li><a href="index.html#about">Über uns</a></li>
-                    <li><a href="index.html#process">Prozess</a></li>
-                    <li><a href="index.html#contact">Kontakt</a></li>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="index.html#services" class="nav-link">Leistungen</a></li>
+                    <li><a href="index.html#about" class="nav-link">Über uns</a></li>
+                    <li><a href="index.html#process" class="nav-link">Prozess</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Kontakt</a></li>
                 </ul>
             </nav>
             

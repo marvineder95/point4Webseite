@@ -16,13 +16,14 @@
 // ============================================
 
 // IMPORTANT: Replace with your actual business email address
-$recipientEmail = 'office@es-gmbh.at';
+$recipientEmail = 'hello@point4studios.at';
 
 // Company information for email headers
 $companyName = 'Point4 Studios GmbH';
 $companyWebsite = 'https://point4studios.at';
 
 // Enable/disable debug mode (set to true for testing)
+// In debug mode, emails are logged to a file instead of sent
 $debugMode = false;
 
 // ============================================
@@ -42,7 +43,11 @@ $allowedOrigins = [
     'https://point4studios.at',
     'https://www.point4studios.at',
     'http://localhost',
-    'http://127.0.0.1'
+    'http://localhost:8000',
+    'http://localhost:8888',
+    'http://127.0.0.1',
+    'http://127.0.0.1:8000',
+    'http://127.0.0.1:8888'
 ];
 
 $origin = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
@@ -100,6 +105,10 @@ $email = isset($_POST['email']) ? trim($_POST['email']) : '';
 $company = isset($_POST['company']) ? trim($_POST['company']) : '';
 $message = isset($_POST['message']) ? trim($_POST['message']) : '';
 $privacy = isset($_POST['privacy']) ? $_POST['privacy'] : '';
+$lang = isset($_POST['lang']) ? trim($_POST['lang']) : 'de';
+if ($lang !== 'de' && $lang !== 'en') {
+    $lang = 'de';
+}
 
 // Honeypot field (hidden field to catch bots)
 $honeypot = isset($_POST['website']) ? $_POST['website'] : '';
@@ -153,6 +162,10 @@ if (!empty($errors)) {
 // ============================================
 // Additional Sanitization
 // ============================================
+
+// Keep raw values for confirmation email (before escaping)
+$nameRaw = $name;
+$companyRaw = $company;
 
 // Remove potentially harmful content
 $name = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
@@ -264,7 +277,7 @@ $emailBodyHtml = "<!DOCTYPE html>
 $boundary = md5(time());
 
 // Build headers
-$headers = "From: $companyName <office@es-gmbh.at>\r\n";
+$headers = "From: $companyName <$recipientEmail>\r\n";
 $headers .= "Reply-To: $name <$email>\r\n";
 $headers .= "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: multipart/alternative; boundary=\"$boundary\"\r\n";
@@ -302,14 +315,14 @@ if ($debugMode) {
 $mailSent = mail($recipientEmail, $subject, $multipartMessage, $headers);
 
 if ($mailSent) {
-    // Send confirmation email to user (optional)
-    sendConfirmationEmail($email, $name, $companyName, $companyWebsite);
-    
+    // Send premium HTML confirmation email to user
+    sendConfirmationEmail($email, $nameRaw, $lang, $companyName, $companyWebsite, $recipientEmail);
+
     sendResponse(true, 'Message sent successfully.');
 } else {
     // Log the error
     error_log("Failed to send contact form email. Recipient: $recipientEmail, From: $email");
-    
+
     sendResponse(false, 'Failed to send message. Please try again later or contact us directly.');
 }
 
@@ -317,21 +330,35 @@ if ($mailSent) {
 // Confirmation Email Function
 // ============================================
 
-function sendConfirmationEmail($userEmail, $userName, $companyName, $companyWebsite) {
-    $subject = "Ihre Nachricht an $companyName";
-    
-    $message = "Hallo $userName,\n\n";
-    $message .= "vielen Dank für Ihre Nachricht an $companyName.\n\n";
-    $message .= "Wir haben Ihre Anfrage erhalten und werden uns innerhalb von 24 Stunden bei Ihnen melden.\n\n";
-    $message .= "Mit freundlichen Grüßen\n";
-    $message .= "Das Team von $companyName\n\n";
-    $message .= "---\n";
-    $message .= "$companyWebsite\n";
-    
-    $headers = "From: $companyName <office@es-gmbh.at>\r\n";
-    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-    
-    @mail($userEmail, $subject, $message, $headers);
+require_once 'email-templates.php';
+
+function sendConfirmationEmail($userEmail, $userName, $lang, $companyName, $companyWebsite, $recipientEmail) {
+    $emailData = buildConfirmationEmail($userName, $lang, $companyName, $companyWebsite);
+
+    $subject  = $emailData['subject'];
+    $textBody = $emailData['text'];
+    $htmlBody = $emailData['html'];
+
+    // Build multipart email
+    $boundary = md5(time() . 'confirm');
+
+    $headers = "From: {$companyName} <{$recipientEmail}>\r\n";
+    $headers .= "Reply-To: {$recipientEmail}\r\n";
+    $headers .= "MIME-Version: 1.0\r\n";
+    $headers .= "Content-Type: multipart/alternative; boundary=\"{$boundary}\"\r\n";
+    $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+
+    $multipartMessage = "--{$boundary}\r\n";
+    $multipartMessage .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $multipartMessage .= "Content-Transfer-Encoding: 7bit\r\n\r\n";
+    $multipartMessage .= $textBody . "\r\n\r\n";
+    $multipartMessage .= "--{$boundary}\r\n";
+    $multipartMessage .= "Content-Type: text/html; charset=UTF-8\r\n";
+    $multipartMessage .= "Content-Transfer-Encoding: 7bit\r\n\r\n";
+    $multipartMessage .= $htmlBody . "\r\n\r\n";
+    $multipartMessage .= "--{$boundary}--";
+
+    @mail($userEmail, $subject, $multipartMessage, $headers);
 }
 
 ?>

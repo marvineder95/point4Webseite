@@ -5,10 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Point4 Studios - Praktische KI, Automatisierung und Software für österreichische KMUs. Wir helfen Unternehmen, effizienter zu arbeiten.">
     <title>Point4 Studios | KI & Software für KMUs in Österreich</title>
+    <meta name="theme-color" content="#0a0f1a">
+    <meta property="og:title" content="Point4 Studios | KI & Software für KMUs in Österreich">
+    <meta property="og:description" content="Wir automatisieren manuelle Abläufe mit AI und maßgeschneiderter Software für österreichische KMU.">
+    <meta property="og:image" content="https://point4studios.at/assets/Point4DesignOhneHintergrund.png">
+    <meta property="og:url" content="https://point4studios.at">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Point4 Studios | KI & Software für KMUs">
+    <meta name="twitter:description" content="Wir automatisieren manuelle Abläufe mit AI und maßgeschneiderter Software.">
+    <meta name="twitter:image" content="https://point4studios.at/assets/Point4DesignOhneHintergrund.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -16,20 +26,44 @@
     <link rel="manifest" href="site.webmanifest">
 </head>
 <body>
-    <!-- Header -->
+    <div class="page-wrapper">
+    <!-- Header / Sidebar -->
     <header class="header" id="header">
-        <div class="container header-container">
-            <a href="#hero" class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+        <div class="header-inner">
+            <a href="#hero" class="logo" aria-label="Point4 Studios – Zur Startseite" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
                 <img src="assets/Point4DesignOhneSlogan.png" alt="Point4 Studios" class="logo-img">
             </a>
             
             <nav class="nav" id="nav">
                 <ul class="nav-list">
-                    <li><a href="#services" data-i18n="nav.services">Leistungen</a></li>
-                    <li><a href="#about" data-i18n="nav.about">Über uns</a></li>
-                    <li><a href="#process" data-i18n="nav.process">Prozess</a></li>
-                    <li><a href="#clients" data-i18n="nav.clients">Kunden</a></li>
-                    <li><a href="#contact" class="nav-cta" data-i18n="nav.contact">Erstgespräch buchen</a></li>
+                    <li><a href="#hero" class="nav-link active">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span data-i18n="nav.home">Home</span>
+                    </a></li>
+                    <li><a href="#services" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        <span data-i18n="nav.services">Leistungen</span>
+                    </a></li>
+                    <li><a href="#about" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span data-i18n="nav.about">Über uns</span>
+                    </a></li>
+                    <li><a href="#trust" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span data-i18n="nav.why">Warum mit uns</span>
+                    </a></li>
+                    <li><a href="#process" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg>
+                        <span data-i18n="nav.process">Prozess</span>
+                    </a></li>
+                    <li><a href="#clients" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span data-i18n="nav.clients">Kunden</span>
+                    </a></li>
+                    <li><a href="#contact" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span data-i18n="nav.contact">Kontakt</span>
+                    </a></li>
                 </ul>
             </nav>
             
@@ -38,15 +72,6 @@
                     <span class="lang-current">DE</span>
                     <span class="lang-separator">/</span>
                     <span class="lang-alt">EN</span>
-                </button>
-                <button class="theme-toggle" id="themeToggle" aria-label="Theme wechseln">
-                    <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"/>
-                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-                    </svg>
-                    <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
                 </button>
                 <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menü öffnen">
                     <span></span>
@@ -59,128 +84,245 @@
 
     <!-- Hero Section -->
     <section class="hero" id="hero">
-        <div class="hero-glow"></div>
-        <div class="hero-grid"></div>
+        <div class="hero-ambient-glow"></div>
+        <div class="hero-grid-floor"></div>
         <div class="container">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <span class="badge-dot"></span>
-                    <span data-i18n="hero.badge">Point4 Studios</span>
+            <div class="hero-wrapper">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        <span data-i18n="hero.badge">Point4 Studios GmbH</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="hero-title-line" data-i18n="hero.title1">Prozesse automatisieren.</span>
+                        <span class="hero-title-line accent" data-i18n="hero.title2">Effizienter arbeiten.</span>
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">
+                        Wir helfen KMUs, manuelle Arbeit durch intelligente Systeme zu ersetzen.
+                    </p>
+                    <p class="hero-tagline" data-i18n="hero.tagline">
+                        Von Webseiten bis zu internen Tools und Automatisierungen.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary">
+                            <span data-i18n="hero.ctaPrimary">Erstgespräch buchen</span>
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7"/>
+                                <path d="M7 7h10v10"/>
+                            </svg>
+                        </a>
+                        <a href="#services" class="btn btn-secondary">
+                            <span data-i18n="hero.ctaSecondary">Mehr erfahren</span>
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"/>
+                                <path d="M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
-                <h1 class="hero-title">
-                    <span data-i18n="hero.title1">KI & Software</span><br>
-                    <span data-i18n="hero.title2">für österreichische</span><br>
-                    <span data-i18n="hero.title3" class="accent">KMUs</span>
-                </h1>
-                <p class="hero-subtitle" data-i18n="hero.subtitle">
-                    Wir helfen inhabergeführten Unternehmen, KI sinnvoll einzusetzen, 
-                    Prozesse zu automatisieren und digital effizienter zu arbeiten – 
-                    ohne Hype, mit greifbaren Ergebnissen.
-                </p>
-                <div class="hero-cta">
-                    <a href="#contact" class="btn btn-primary" data-i18n="hero.ctaPrimary">Unverbindliches Erstgespräch</a>
-                    <a href="#services" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Mehr erfahren</a>
+                <div class="hero-visual">
+                    <div class="hero-video-sculpture">
+                        <div class="hero-video-sculpture-glow"></div>
+                        <div class="hero-video-sculpture-frame">
+                            <video autoplay muted loop playsinline preload="auto" poster="assets/point4Bommerrang-poster.jpg">
+                                <source src="assets/point4Bommerrang.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="hero-scroll">
-            <div class="scroll-indicator">
-                <span data-i18n="hero.scroll">Scroll</span>
-                <div class="scroll-line"></div>
-            </div>
+        <div class="hero-bottom-bar">
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <path d="M8 21h8"/>
+                                <path d="M12 17v4"/>
+                                <path d="M8 13l2.5-2.5L8 8"/>
+                                <path d="M16 13l-2.5-2.5L16 8"/>
+                            </svg>
+                        </div>
+                        <div class="hero-feature-text">
+                            <h4 data-i18n="hero.feature1.title">Prozessautomatisierung</h4>
+                            <p data-i18n="hero.feature1.desc">Mehr Effizienz im Alltag</p>
+                        </div>
+                    </div>
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/>
+                                <path d="M8.5 8.5v.01"/>
+                                <path d="M16 15.5v.01"/>
+                                <path d="M12 12v.01"/>
+                                <path d="M8 16v.01"/>
+                                <path d="M16 8v.01"/>
+                            </svg>
+                        </div>
+                        <div class="hero-feature-text">
+                            <h4 data-i18n="hero.feature2.title">KI-Implementierung</h4>
+                            <p data-i18n="hero.feature2.desc">Maßgeschneiderte Lösungen</p>
+                        </div>
+                    </div>
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
+                        </div>
+                        <div class="hero-feature-text">
+                            <h4 data-i18n="hero.feature3.title">Schulungen & Enablement</h4>
+                            <p data-i18n="hero.feature3.desc">Ihr Team befähigen</p>
+                        </div>
+                    </div>
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="hero-feature-text">
+                            <h4 data-i18n="hero.feature4.title">Langfristiger Partner</h4>
+                            <p data-i18n="hero.feature4.desc">Gemeinsam wachsen</p>
+                        </div>
+                    </div>
+                </div>
         </div>
     </section>
 
     <!-- Services Section -->
+    <!-- Services Section -->
+    <!-- Services Section -->
     <section class="services" id="services">
         <div class="container">
-            <div class="section-header">
-                <span class="section-label" data-i18n="services.label">Leistungen</span>
-                <h2 class="section-title" data-i18n="services.title">Was wir für Sie tun</h2>
-                <p class="section-subtitle" data-i18n="services.subtitle">
-                    Praxisnahe Lösungen für Unternehmen, die modernisieren wollen – 
-                    ohne Hype, mit echtem Mehrwert.
-                </p>
+            <!-- Top Row: Headline + Featured Card -->
+            <div class="services-top">
+                <div class="services-headline">
+                    <span class="services-tag" data-i18n="services.tag">LEISTUNGEN</span>
+                    <h2 class="services-title">
+                        <span data-i18n="services.title">Lösungen, die mit Ihrem Unternehmen </span>
+                        <span class="highlight" data-i18n="services.titleHighlight">mitwachsen.</span>
+                    </h2>
+                    <p class="services-subtitle" data-i18n="services.subtitle">Von der professionellen Webseite bis zu internen Tools und Automatisierungen – wir bauen digitale Systeme, die Ihren Alltag vereinfachen.</p>
+                    <p class="services-claim" data-i18n="services.claim">Kein Projekt zu klein. Nur Lösungen, die Sinn machen.</p>
+                </div>
+                <div class="services-featured-card">
+                    <div class="services-featured-main">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="24" cy="24" r="20"/>
+                                <path d="M4 24h40"/>
+                                <path d="M24 4c0 0 10 10 10 20s-10 20-10 20"/>
+                                <path d="M24 4c0 0-10 10-10 20s10 20 10 20"/>
+                            </svg>
+                        </div>
+                        <span class="services-tag" data-i18n="services.web.tag"></span>
+                        <h3 data-i18n="services.web.title">Moderne Webseiten für KMUs</h3>
+                        <p data-i18n="services.web.desc">Schnelle, professionelle Webseiten, die Vertrauen schaffen und Ihr Unternehmen modern präsentieren.</p>
+                        <ul class="services-mini-list">
+                            <li data-i18n="services.web.l1">Unternehmenswebseiten</li>
+                            <li data-i18n="services.web.l2">Landingpages</li>
+                            <li data-i18n="services.web.l3">Wartung & Betreuung</li>
+                        </ul>
+                        <a href="#contact" class="services-link" data-i18n="services.web.link">Mehr erfahren <span>→</span></a>
+                    </div>
+                    <div class="services-featured-visual">
+                        <img src="assets/point4LaptopDE.png" alt="Webseiten" data-i18n-src="services.laptop.imgSrc">
+                    </div>
+                </div>
             </div>
-            
-            <div class="services-grid">
-                <div class="service-card">
+
+            <!-- Bottom Row: 4 Service Cards -->
+            <div class="services-cards-row">
+                <article class="service-card" data-service="automation">
                     <div class="service-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M24 4L4 14v20l20 10 20-10V14L24 4z"/>
-                            <path d="M4 14l20 10 20-10"/>
-                            <path d="M24 24v20"/>
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="3"/>
+                            <rect x="28" y="4" width="16" height="16" rx="3"/>
+                            <rect x="4" y="28" width="16" height="16" rx="3"/>
+                            <path d="M20 12h8"/>
+                            <path d="M12 20v8"/>
+                            <path d="M28 20v8"/>
+                            <path d="M20 36h8"/>
                         </svg>
                     </div>
-                    <h3 data-i18n="services.strategy.title">Strategie</h3>
-                    <p data-i18n="services.strategy.desc">
-                        KI-Effizienz-Audits und praxisnahe Strategieberatung. 
-                        Wir identifizieren Potenziale und erstellen einen klaren Fahrplan.
-                    </p>
-                    <ul class="service-features">
-                        <li data-i18n="services.strategy.f1">KI-Potenzialanalyse</li>
-                        <li data-i18n="services.strategy.f2">Prozessoptimierung</li>
-                        <li data-i18n="services.strategy.f3">Implementierungsplan</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
+                    <span class="services-tag" data-i18n="services.auto.tag">PROZESSAUTOMATISIERUNG</span>
+                    <h3 data-i18n="services.auto.title">Prozessautomatisierung</h3>
+                    <p data-i18n="services.auto.desc">Wiederkehrende Aufgaben automatisieren und Abläufe effizienter gestalten.</p>
+                    <a href="#contact" class="services-link" data-i18n="services.auto.link">Mehr erfahren <span>→</span></a>
+                </article>
+
+                <article class="service-card" data-service="ki">
                     <div class="service-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <rect x="8" y="8" width="32" height="32" rx="4"/>
-                            <path d="M16 16h16M16 24h12M16 32h8"/>
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="24" r="12"/>
+                            <circle cx="30" cy="24" r="12"/>
+                            <path d="M24 12v24"/>
                         </svg>
                     </div>
-                    <h3 data-i18n="services.software.title">Software</h3>
-                    <p data-i18n="services.software.desc">
-                        Maßgeschneiderte Softwarelösungen und digitale Systeme. 
-                        Von der Konzeption bis zur erfolgreichen Umsetzung.
-                    </p>
-                    <ul class="service-features">
-                        <li data-i18n="services.software.f1">Webentwicklung</li>
-                        <li data-i18n="services.software.f2">Interne Tools</li>
-                        <li data-i18n="services.software.f3">Systemintegration</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
+                    <span class="services-tag" data-i18n="services.ki.tag">Intelligente Workflows</span>
+                    <h3 data-i18n="services.ki.title">KI-gestützte Workflows</h3>
+                    <p data-i18n="services.ki.desc">Weniger suchen. Weniger kopieren. Mehr Übersicht im Alltag.</p>
+                    <a href="#contact" class="services-link" data-i18n="services.ki.link">Mehr erfahren <span>→</span></a>
+                </article>
+
+                <article class="service-card" data-service="tools">
                     <div class="service-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <circle cx="24" cy="24" r="8"/>
-                            <path d="M24 4v8M24 36v8M4 24h8M36 24h8"/>
-                            <path d="M10 10l6 6M32 32l6 6M10 38l6-6M32 16l6-6"/>
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="6" y="8" width="36" height="26" rx="3"/>
+                            <path d="M6 32h36"/>
+                            <path d="M20 38h8"/>
+                            <path d="M24 38v4"/>
                         </svg>
                     </div>
-                    <h3 data-i18n="services.ai.title">KI-Lösungen</h3>
-                    <p data-i18n="services.ai.desc">
-                        Praktische KI-Integration in Ihre Arbeitsabläufe. 
-                        Wir machen KI nutzbar – sicher, effizient und nachvollziehbar.
-                    </p>
-                    <ul class="service-features">
-                        <li data-i18n="services.ai.f1">KI-Tool-Implementierung</li>
-                        <li data-i18n="services.ai.f2">Automatisierung</li>
-                        <li data-i18n="services.ai.f3">Workflow-Optimierung</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
+                    <span class="services-tag" data-i18n="services.tools.tag">INTERNE TOOLS</span>
+                    <h3 data-i18n="services.tools.title">Interne Tools</h3>
+                    <p data-i18n="services.tools.desc">Software, die zu Ihren Abläufen passt – statt Prozesse an Tools anzupassen.</p>
+                    <a href="#contact" class="services-link" data-i18n="services.tools.link">Mehr erfahren <span>→</span></a>
+                </article>
+
+                <article class="service-card" data-service="support">
                     <div class="service-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M24 4v40M4 24h40"/>
-                            <path d="M12 12l24 24M36 12L12 36"/>
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="16" cy="14" r="8"/>
+                            <circle cx="32" cy="14" r="8"/>
+                            <path d="M8 40c0-8 6-12 8-12s8 4 8 12"/>
+                            <path d="M24 40c0-8 6-12 8-12s8 4 8 12"/>
                         </svg>
                     </div>
-                    <h3 data-i18n="services.growth.title">Wachstum</h3>
-                    <p data-i18n="services.growth.desc">
-                        Digitale Präsenz und Trainings für Ihr Team. 
-                        Wir begleiten Sie auf dem Weg zu nachhaltigem Wachstum.
-                    </p>
-                    <ul class="service-features">
-                        <li data-i18n="services.growth.f1">Team-Trainings</li>
-                        <li data-i18n="services.growth.f2">Digitale Präsenz</li>
-                        <li data-i18n="services.growth.f3">Content-Strategie</li>
-                    </ul>
+                    <span class="services-tag" data-i18n="services.support.tag">LANGFRISTIGE BETREUUNG</span>
+                    <h3 data-i18n="services.support.title">Langfristige Betreuung</h3>
+                    <p data-i18n="services.support.desc">Weiterentwicklung statt Projektende. Wir bleiben langfristig an Ihrer Seite.</p>
+                    <a href="#contact" class="services-link" data-i18n="services.support.link">Mehr erfahren <span>→</span></a>
+                </article>
+            </div>
+
+            <!-- Footer Bar -->
+            <div class="services-footer-bar">
+                <div class="services-footer-left">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M24 4L6 14v12c0 12 8 20 18 24 10-4 18-12 18-24V14L24 4z"/>
+                            <path d="M16 24l6 6 12-12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="services-footer-title" data-i18n="services.footer.title">Kein Projekt zu klein. Keine unnötige Komplexität.</p>
+                        <p class="services-footer-text" data-i18n="services.footer.text">Kleine Projekte. Große Sorgfalt. Klare Lösungen.</p>
+                    </div>
                 </div>
+                <a href="#contact" class="btn btn-primary btn-sm">
+                    <span data-i18n="services.footer.link">Sprechen wir über Ihr Projekt</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7"/>
+                        <path d="M7 7h10v10"/>
+                    </svg>
+                </a>
             </div>
         </div>
     </section>
@@ -188,153 +330,174 @@
     <!-- About Section -->
     <section class="about" id="about">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-content">
-                    <span class="section-label" data-i18n="about.label">Über uns</span>
-                    <h2 class="section-title" data-i18n="about.title">Warum Point4 Studios?</h2>
-                    <p class="about-lead" data-i18n="about.lead">
-                        Wir sind Ihr lokaler Partner für praktische KI-Adoption und digitale Transformation – 
-                        mit Fokus auf echte Ergebnisse statt Hype.
-                    </p>
-                    <div class="about-text">
-                        <p data-i18n="about.p1">
-                            Point4 Studios verbindet technische Expertise mit pragmatischem Geschäftsverständnis. 
-                            Wir sprechen keine Buzzwords – wir liefern Lösungen, die funktionieren.
-                        </p>
-                        <p data-i18n="about.p2">
-                            Unser Ansatz ist partnerschaftlich: Wir bilden Ihr Team aus, statt Abhängigkeiten zu schaffen. 
-                            Wir denken langfristig und bauen Beziehungen auf, die halten.
-                        </p>
-                    </div>
-                    
-                    <div class="values-grid">
-                        <div class="value-item">
-                            <span class="value-number">01</span>
-                            <h4 data-i18n="about.values.practical.title">Praxisnah</h4>
-                            <p data-i18n="about.values.practical.desc">Was heute funktioniert, nicht was morgen vielleicht möglich ist.</p>
-                        </div>
-                        <div class="value-item">
-                            <span class="value-number">02</span>
-                            <h4 data-i18n="about.values.partnership.title">Partnerschaftlich</h4>
-                            <p data-i18n="about.values.partnership.desc">Langfristige Beziehungen statt Einmal-Projekte.</p>
-                        </div>
-                        <div class="value-item">
-                            <span class="value-number">03</span>
-                            <h4 data-i18n="about.values.competent.title">Kompetent</h4>
-                            <p data-i18n="about.values.competent.desc">Erfahrene Experten, klare Kommunikation.</p>
-                        </div>
-                        <div class="value-item">
-                            <span class="value-number">04</span>
-                            <h4 data-i18n="about.values.local.title">Lokal verankert</h4>
-                            <p data-i18n="about.values.local.desc">Wien-basiert, persönlich erreichbar.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="about-visual">
-                    <div class="about-card">
-                        <div class="about-card-content">
-                            <span class="about-stat" data-i18n="about.stats.years">10+</span>
-                            <span class="about-stat-label" data-i18n="about.stats.yearsLabel">Jahre Erfahrung</span>
-                        </div>
-                    </div>
-                    <div class="about-card">
-                        <div class="about-card-content">
-                            <span class="about-stat" data-i18n="about.stats.focus">100%</span>
-                            <span class="about-stat-label" data-i18n="about.stats.focusLabel">Fokus auf KMU</span>
-                        </div>
-                    </div>
-                    <div class="about-card">
-                        <div class="about-card-content">
-                            <span class="about-stat" data-i18n="about.stats.approach">0</span>
-                            <span class="about-stat-label" data-i18n="about.stats.approachLabel">Buzzwords</span>
-                        </div>
-                    </div>
+            <div class="about-header">
+                <span class="section-label" data-i18n="about.label">ÜBER UNS</span>
+                <h2 class="section-title about-title">
+                    <span data-i18n="about.titleLine1">Wir bauen digitale Systeme,</span><br>
+                    <span data-i18n="about.titleLine2">die Unternehmen wirklich</span> <span class="about-title-accent" data-i18n="about.titleAccent">Arbeit abnehmen.</span>
+                </h2>
+                <div class="about-subtitle">
+                    <p data-i18n="about.subtitle1">Wir sind ein kleines Team mit einer klaren Mission:</p>
+                    <p data-i18n="about.subtitle2">Technologie sinnvoll einsetzen, Prozesse vereinfachen und Menschen befähigen.</p>
                 </div>
             </div>
+
+            <!-- Team Cards -->
+            <div class="about-team">
+                <!-- Marvin Eder -->
+                <article class="team-card">
+                    <div class="team-photo">
+                        <img src="assets/placeholder-marvin.jpg" alt="Marvin Eder" loading="lazy">
+                    </div>
+                    <div class="team-info">
+                        <h3 data-i18n="about.team.marvin.name">Marvin Eder</h3>
+                        <p class="team-role" data-i18n="about.team.marvin.role">Co-Founder · Kundenkontakt & Strategie</p>
+                        <div class="team-divider"></div>
+                        <div class="team-bio">
+                            <p data-i18n="about.team.marvin.bio1">Bevor ich eine Zeile Code schreibe, frage ich erst einmal. Fast zehn Jahre Selbstständigkeit in verschiedenen Branchen haben mir gezeigt: Die beste Lösung entsteht, wenn man versteht, wie ein Unternehmen wirklich tickt.</p>
+                            <p data-i18n="about.team.marvin.bio2">Ich pflege den direkten Kontakt, höre zu und entwickle dann das, das auch im Alltag funktioniert.</p>
+                        </div>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="team-linkedin" aria-label="LinkedIn Marvin Eder">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                <rect x="2" y="9" width="4" height="12"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Max Mustermann -->
+                <article class="team-card">
+                    <div class="team-photo">
+                        <img src="assets/placeholder-max.jpg" alt="Max Mustermann" loading="lazy">
+                    </div>
+                    <div class="team-info">
+                        <h3 data-i18n="about.team.max.name">Max Mustermann</h3>
+                        <p class="team-role" data-i18n="about.team.max.role">Co-Founder · Entwicklung & Systeme</p>
+                        <div class="team-divider"></div>
+                        <div class="team-bio">
+                            <p data-i18n="about.team.max.bio1">Gute Software merkt man nicht daran, wie komplex sie ist – sondern daran, wie einfach sie den Alltag macht.</p>
+                            <p data-i18n="about.team.max.bio2">Ich liebe saubere Architektur, durchdachte Systeme und Lösungen, die skalieren.</p>
+                        </div>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="team-linkedin" aria-label="LinkedIn Max Mustermann">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                <rect x="2" y="9" width="4" height="12"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+
         </div>
     </section>
 
     <!-- Trust Section -->
     <section class="trust" id="trust">
+        <div class="trust-ambient-glow"></div>
         <div class="container">
-            <div class="section-header center">
-                <span class="section-label">Vertrauen</span>
-                <h2 class="section-title">Warum Unternehmen auf uns setzen</h2>
-                <p class="section-subtitle">
-                    In einer Welt voller Buzzwords und leerer Versprechen bieten wir etwas Seltenes: 
-                    greifbare Ergebnisse, persönliche Nähe und technische Kompetenz.
-                </p>
+            <div class="trust-editorial">
+                <div class="trust-editorial-text">
+                    <span class="section-label" data-i18n="trust.label">Vertrauen</span>
+                    <h2 class="section-title trust-editorial-title">
+                        <span data-i18n="trust.title1">Das unterscheidet</span>
+                        <span class="trust-title-accent" data-i18n="trust.titleAccent">uns.</span>
+                    </h2>
+                    <div class="trust-statements">
+                        <div class="trust-statement">
+                            <div class="trust-statement-marker"></div>
+                            <div class="trust-statement-content">
+                                <h4 data-i18n="trust.statement1.title">Direkter Kontakt mit Entwicklern</h4>
+                                <p data-i18n="trust.statement1.desc">Keine Account Manager, keine Outsourcing-Ketten. Sie sprechen mit den Menschen, die Ihre Lösung bauen.</p>
+                            </div>
+                        </div>
+                        <div class="trust-statement">
+                            <div class="trust-statement-marker"></div>
+                            <div class="trust-statement-content">
+                                <h4 data-i18n="trust.statement2.title">Keine Enterprise-Komplexität</h4>
+                                <p data-i18n="trust.statement2.desc">Kurze Wege, schnelle Entscheidungen, direkte Kommunikation. So funktioniert Partnerschaft.</p>
+                            </div>
+                        </div>
+                        <div class="trust-statement">
+                            <div class="trust-statement-marker"></div>
+                            <div class="trust-statement-content">
+                                <h4 data-i18n="trust.statement3.title">Wir kennen Ihre Realität</h4>
+                                <p data-i18n="trust.statement3.desc">Österreichischer Markt, KMU-Strukturen, praktische Anforderungen. Keine Theorie, sondern Erfahrung.</p>
+                            </div>
+                        </div>
+                        <div class="trust-statement">
+                            <div class="trust-statement-marker"></div>
+                            <div class="trust-statement-content">
+                                <h4 data-i18n="trust.statement4.title">Technologie, die verständlich bleibt</h4>
+                                <p data-i18n="trust.statement4.desc">Wir erklären, was wir tun – ohne Fachchinesisch. Sie verstehen Ihre Lösung und können sie selbst steuern.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="trust-editorial-visual">
+                    <img src="assets/point4WarumMitUnsGrafik.png" alt="Point4 Studios" class="trust-editorial-image" data-i18n-src="trust.imageSrc">
+                    <div class="trust-editorial-image-glow"></div>
+                </div>
             </div>
             
-            <div class="trust-grid">
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            <!-- Proof Strip -->
+            <div class="trust-proof-strip">
+                <div class="trust-proof">
+                    <div class="trust-proof-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
                         </svg>
                     </div>
-                    <h3>Persönliche Zusammenarbeit</h3>
-                    <p>Sie arbeiten direkt mit uns – keine Account Manager, keine Outsourcing-Ketten. Persönlich, transparent, verlässlich.</p>
-                </div>
-                
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                            <path d="M2 17l10 5 10-5"/>
-                            <path d="M2 12l10 5 10-5"/>
-                        </svg>
+                    <div class="trust-proof-content">
+                        <span class="trust-proof-num">10+</span>
+                        <span class="trust-proof-label" data-i18n="trust.proof.years">Jahre Erfahrung</span>
                     </div>
-                    <h3>Lokal in Wien</h3>
-                    <p>Wir sind vor Ort, verstehen den österreichischen Markt und sind persönlich erreichbar – für schnelle Absprachen und echte Partnerschaft.</p>
                 </div>
-                
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="4" y="4" width="16" height="16" rx="2"/>
-                            <path d="M9 9h6v6H9z"/>
-                            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
-                        </svg>
-                    </div>
-                    <h3>Technische Tiefe</h3>
-                    <p>Wir verstehen die Technologie, implementieren sie selbst und erklären sie verständlich – ohne Fachchinesisch.</p>
-                </div>
-                
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                            <polyline points="22 4 12 14.01 9 11.01"/>
-                        </svg>
-                    </div>
-                    <h3>Strukturierter Prozess</h3>
-                    <p>Klare Phasen, transparente Kommunikation, messbare Zwischenziele. Sie wissen immer, wo wir stehen.</p>
-                </div>
-                
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="trust-proof-divider"></div>
+                <div class="trust-proof">
+                    <div class="trust-proof-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 6v6l4 2"/>
+                            <circle cx="12" cy="12" r="6"/>
+                            <circle cx="12" cy="12" r="2"/>
                         </svg>
                     </div>
-                    <h3>Schnelle Reaktionszeit</h3>
-                    <p>Antwort innerhalb 24 Stunden. Keine Warteschleifen, keine Ticket-Systeme – direkter Kontakt, wenn Sie uns brauchen.</p>
+                    <div class="trust-proof-content">
+                        <span class="trust-proof-num">100%</span>
+                        <span class="trust-proof-label" data-i18n="trust.proof.focus">Fokus auf KMU</span>
+                    </div>
                 </div>
-                
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                <div class="trust-proof-divider"></div>
+                <div class="trust-proof">
+                    <div class="trust-proof-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
                         </svg>
                     </div>
-                    <h3>Praxis vor Theorie</h3>
-                    <p>Was funktioniert, wird umgesetzt. Keine Experimente auf Ihre Kosten – bewährte Lösungen für echte Probleme.</p>
+                    <div class="trust-proof-content">
+                        <span class="trust-proof-num">0</span>
+                        <span class="trust-proof-label" data-i18n="trust.proof.buzzwords">Buzzwords</span>
+                    </div>
+                </div>
+                <div class="trust-proof-divider"></div>
+                <div class="trust-proof">
+                    <div class="trust-proof-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="trust-proof-content">
+                        <span class="trust-proof-num" data-i18n="trust.proof.locationNum">Wien</span>
+                        <span class="trust-proof-label" data-i18n="trust.proof.location">Österreich</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -342,165 +505,270 @@
 
     <!-- Process Section -->
     <section class="process" id="process">
+        <div class="process-ambient-glow"></div>
         <div class="container">
-            <div class="section-header center">
+            <div class="process-header">
                 <span class="section-label" data-i18n="process.label">Prozess</span>
-                <h2 class="section-title" data-i18n="process.title">So arbeiten wir</h2>
-                <p class="section-subtitle" data-i18n="process.subtitle">
-                    Ein bewährter Ansatz für erfolgreiche Projekte – von der ersten Analyse bis zur kontinuierlichen Verbesserung.
-                </p>
+                <h2 class="section-title" data-i18n="process.title">So läuft ein Projekt mit uns ab.</h2>
+                <p class="section-subtitle" data-i18n="process.subtitle">Klare Kommunikation, pragmatische Umsetzung und Lösungen, die im Alltag funktionieren.</p>
             </div>
             
-            <div class="process-steps">
-                <div class="process-step">
-                    <div class="step-number">01</div>
-                    <div class="step-content">
-                        <h3 data-i18n="process.step1.title">Verstehen</h3>
-                        <p data-i18n="process.step1.desc">
-                            Wir analysieren Ihre aktuellen Abläufe, identifizieren Potenziale 
-                            und verstehen Ihre spezifischen Herausforderungen.
-                        </p>
+            <div class="process-timeline">
+                <!-- Step 1 -->
+                <div class="process-timeline-item process-timeline-left">
+                    <div class="process-timeline-content">
+                        <div class="process-timeline-num">01</div>
+                        <h3 data-i18n="process.step1.title">Analyse</h3>
+                        <p data-i18n="process.step1.desc">Wir schauen uns Ihre aktuellen Abläufe gemeinsam an und verstehen Ihre Herausforderungen.</p>
                     </div>
-                    <div class="step-arrow">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
+                    <div class="process-timeline-node">
+                        <div class="process-timeline-dot"></div>
+                        <div class="process-timeline-line"></div>
+                    </div>
+                    <div class="process-timeline-empty"></div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="process-timeline-item process-timeline-right">
+                    <div class="process-timeline-empty"></div>
+                    <div class="process-timeline-node">
+                        <div class="process-timeline-dot"></div>
+                        <div class="process-timeline-line"></div>
+                    </div>
+                    <div class="process-timeline-content">
+                        <div class="process-timeline-num">02</div>
+                        <h3 data-i18n="process.step2.title">Potenziale erkennen</h3>
+                        <p data-i18n="process.step2.desc">Wir identifizieren manuelle Arbeit, doppelte Prozesse und unnötige Zeitfresser.</p>
                     </div>
                 </div>
                 
-                <div class="process-step">
-                    <div class="step-number">02</div>
-                    <div class="step-content">
-                        <h3 data-i18n="process.step2.title">Planen</h3>
-                        <p data-i18n="process.step2.desc">
-                            Gemeinsam erstellen wir einen klaren Fahrplan mit definierten Zielen, 
-                            Zeitrahmen und messbaren Erfolgskriterien.
-                        </p>
+                <!-- Step 3 -->
+                <div class="process-timeline-item process-timeline-left">
+                    <div class="process-timeline-content">
+                        <div class="process-timeline-num">03</div>
+                        <h3 data-i18n="process.step3.title">Lösung umsetzen</h3>
+                        <p data-i18n="process.step3.desc">Wir entwickeln Webseiten, interne Tools oder Automatisierungen — passend zu Ihrem Unternehmen.</p>
                     </div>
-                    <div class="step-arrow">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
+                    <div class="process-timeline-node">
+                        <div class="process-timeline-dot"></div>
+                        <div class="process-timeline-line"></div>
                     </div>
+                    <div class="process-timeline-empty"></div>
                 </div>
                 
-                <div class="process-step">
-                    <div class="step-number">03</div>
-                    <div class="step-content">
-                        <h3 data-i18n="process.step3.title">Umsetzen</h3>
-                        <p data-i18n="process.step3.desc">
-                            Wir implementieren die Lösungen Schritt für Schritt, 
-                            mit regelmäßigem Feedback und transparenter Kommunikation.
-                        </p>
+                <!-- Step 4 -->
+                <div class="process-timeline-item process-timeline-right">
+                    <div class="process-timeline-empty"></div>
+                    <div class="process-timeline-node">
+                        <div class="process-timeline-dot"></div>
                     </div>
-                    <div class="step-arrow">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </div>
-                </div>
-                
-                <div class="process-step">
-                    <div class="step-number">04</div>
-                    <div class="step-content">
-                        <h3 data-i18n="process.step4.title">Verbessern</h3>
-                        <p data-i18n="process.step4.desc">
-                            Nach dem Launch optimieren wir kontinuierlich, 
-                            schulen Ihr Team und sorgen für nachhaltigen Erfolg.
-                        </p>
+                    <div class="process-timeline-content">
+                        <div class="process-timeline-num">04</div>
+                        <h3 data-i18n="process.step4.title">Weiterentwickeln</h3>
+                        <p data-i18n="process.step4.desc">Nach dem Launch begleiten wir Sie weiter und optimieren gemeinsam Schritt für Schritt.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
 
     <!-- Clients Section -->
     <section class="clients" id="clients">
+        <div class="clients-ambient-glow"></div>
         <div class="container">
-            <div class="section-header center">
-                <span class="section-label" data-i18n="clients.label">Kunden</span>
-                <h2 class="section-title" data-i18n="clients.title">Für wen wir arbeiten</h2>
-                <p class="section-subtitle" data-i18n="clients.subtitle">
-                    Wir sind spezialisiert auf inhabergeführte KMUs in Österreich – 
-                    Unternehmen mit klaren Zielen, die praktische Lösungen suchen.
-                </p>
+            <!-- Hero Row -->
+            <div class="clients-hero-row">
+                <div class="clients-hero-content">
+                    <span class="section-label" data-i18n="clients.label">Kunden</span>
+                    <h2 class="section-title clients-title">
+                        <span class="clients-title-line" data-i18n="clients.title1">Weniger manuelle Arbeit.</span>
+                        <span class="clients-title-line"><span class="clients-title-accent" data-i18n="clients.titleAccent">Mehr Zeit</span> <span data-i18n="clients.title2">fürs Wesentliche.</span></span>
+                    </h2>
+                    <p class="clients-lead" data-i18n="clients.lead">Weniger manuelle Arbeit. Mehr Zeit für das, was wirklich zählt.</p>
+                </div>
+                <div class="clients-hero-visual">
+                    <img src="assets/point4KundenImg.png" alt="Kunden" class="clients-image">
+                </div>
             </div>
             
-            <div class="clients-grid">
-                <div class="client-card">
-                    <div class="client-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M8 40V16l16-8 16 8v24"/>
-                            <path d="M8 16l16 8 16-8"/>
-                            <path d="M24 24v16"/>
+            <!-- 4 Cards -->
+            <div class="clients-cards">
+                <article class="client-card client-card-featured" data-client="1">
+                    <div class="client-card-glow"></div>
+                    <div class="client-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
                         </svg>
                     </div>
-                    <h3 data-i18n="clients.sme.title">Lokale Servicebetriebe</h3>
-                    <p data-i18n="clients.sme.desc">
-                        Reinigungsdienste, Facility Management, Sicherheitsdienste – 
-                        Unternehmen, die ihre Administration effizienter gestalten wollen.
-                    </p>
-                </div>
+                    <span class="client-card-num">01</span>
+                    <h3 data-i18n="clients.card1.title">Zu viele administrative Aufgaben</h3>
+                    <div class="client-card-divider"></div>
+                    <p data-i18n="clients.card1.desc">Angebote, E-Mails, Dokumentation und manuelle Abläufe kosten täglich wertvolle Zeit.</p>
+                    <a href="#services" class="client-card-link">
+                        <span data-i18n="clients.card1.link">Mehr erfahren</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16l4-4-4-4"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                    </a>
+                </article>
                 
-                <div class="client-card">
-                    <div class="client-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M8 24h32M8 12h32M8 36h32"/>
+                <article class="client-card" data-client="2">
+                    <div class="client-card-glow"></div>
+                    <div class="client-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
                         </svg>
                     </div>
-                    <h3 data-i18n="clients.service.title">Handwerk & Gewerbe</h3>
-                    <p data-i18n="clients.service.desc">
-                        Elektriker, Installateure, Schreiner, Maler – Handwerksbetriebe, 
-                        die digitale Prozesse für mehr Effizienz nutzen wollen.
-                    </p>
-                </div>
+                    <span class="client-card-num">02</span>
+                    <h3 data-i18n="clients.card2.title">Wiederkehrende Prozesse ohne Struktur</h3>
+                    <div class="client-card-divider"></div>
+                    <p data-i18n="clients.card2.desc">Informationen gehen verloren, Aufgaben werden doppelt gemacht und Abläufe bremsen das Wachstum.</p>
+                    <a href="#services" class="client-card-link">
+                        <span data-i18n="clients.card2.link">Mehr erfahren</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16l4-4-4-4"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                    </a>
+                </article>
                 
-                <div class="client-card">
-                    <div class="client-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <circle cx="24" cy="24" r="16"/>
-                            <path d="M24 12v12l8 8"/>
+                <article class="client-card" data-client="3">
+                    <div class="client-card-glow"></div>
+                    <div class="client-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
                         </svg>
                     </div>
-                    <h3 data-i18n="clients.growth.title">Umzug & Logistik</h3>
-                    <p data-i18n="clients.growth.desc">
-                        Umzugsunternehmen und Logistiker, die ihre Abläufe optimieren, 
-                        Kundenkommunikation verbessern und wachsen wollen.
-                    </p>
-                </div>
+                    <span class="client-card-num">03</span>
+                    <h3 data-i18n="clients.card3.title">Teams mit zu wenig Zeit</h3>
+                    <div class="client-card-divider"></div>
+                    <p data-i18n="clients.card3.desc">Mitarbeiter verbringen Stunden mit Aufgaben, die längst automatisiert werden könnten.</p>
+                    <a href="#services" class="client-card-link">
+                        <span data-i18n="clients.card3.link">Mehr erfahren</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16l4-4-4-4"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                    </a>
+                </article>
                 
-                <div class="client-card">
-                    <div class="client-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M24 4L4 14v20l20 10 20-10V14L24 4z"/>
-                            <path d="M24 24l-10-5M24 24l10-5"/>
-                            <path d="M24 24v10"/>
+                <article class="client-card" data-client="4">
+                    <div class="client-card-glow"></div>
+                    <div class="client-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
                         </svg>
                     </div>
-                    <h3 data-i18n="clients.transform.title">Healthcare & Praxen</h3>
-                    <p data-i18n="clients.transform.desc">
-                        Ärzte, Therapeuten und kleinere medizinische Einrichtungen, 
-                        die administrative Abläufe digitalisieren möchten.
-                    </p>
+                    <span class="client-card-num">04</span>
+                    <h3 data-i18n="clients.card4.title">Unternehmen im Wachstum</h3>
+                    <div class="client-card-divider"></div>
+                    <p data-i18n="clients.card4.desc">Mit steigender Auslastung braucht es Prozesse, die skalierbar und effizient funktionieren.</p>
+                    <a href="#services" class="client-card-link">
+                        <span data-i18n="clients.card4.link">Mehr erfahren</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16l4-4-4-4"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                    </a>
+                </article>
+            </div>
+            
+            <!-- Bottom CTA Bar -->
+            <div class="clients-cta">
+                <div class="clients-cta-glow"></div>
+                <div class="clients-cta-left">
+                    <div class="clients-cta-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <circle cx="12" cy="12" r="6"/>
+                            <circle cx="12" cy="12" r="2"/>
+                        </svg>
+                    </div>
+                    <div class="clients-cta-headline">
+                        <span data-i18n="clients.cta.line1">Unser Fokus liegt nicht auf Tools.</span>
+                        <span><span data-i18n="clients.cta.line2a">Sondern auf Lösungen, die </span><span class="clients-cta-accent" data-i18n="clients.cta.line2b">wirklich entlasten</span><span data-i18n="clients.cta.line2c">.</span></span>
+                    </div>
                 </div>
+                <div class="clients-cta-divider"></div>
+                <div class="clients-cta-mid">
+                    <p data-i18n="clients.cta.desc">Wir analysieren Ihre Prozesse, identifizieren Potenziale und setzen Lösungen um, die messbar Zeit sparen.</p>
+                </div>
+                <div class="clients-cta-divider"></div>
+                <a href="#contact" class="btn btn-primary clients-cta-btn">
+                    <span data-i18n="clients.cta.button">Erstgespräch buchen</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7"/>
+                        <path d="M7 7h10v10"/>
+                    </svg>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Lead Magnet Section -->
-    <section class="lead-magnet" id="lead-magnet">
+    <!-- Resource Section -->
+    <section class="resource" id="resource">
+        <div class="resource-ambient-glow"></div>
         <div class="container">
-            <div class="lead-magnet-content">
-                <div class="lead-magnet-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                    </svg>
-                    <span>Demnächst verfügbar</span>
+            <div class="resource-grid">
+                    <div class="resource-content">
+                        <div class="resource-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <span data-i18n="resource.badge">Kostenloser Guide</span>
+                        </div>
+                        <h2 class="section-title resource-title">
+                            <span class="resource-title-line" data-i18n="resource.title1">Wo AI in Unternehmen</span>
+                            <span class="resource-title-line"><span class="resource-title-accent" data-i18n="resource.titleAccent">wirklich</span> <span data-i18n="resource.title2">Sinn macht.</span></span>
+                        </h2>
+                        <div class="resource-title-divider"></div>
+                        <p class="resource-desc" data-i18n="resource.desc">Ein kompakter Leitfaden mit 10 Fragen, die Ihnen helfen, Potenziale zu erkennen, Prioritäten zu setzen und AI praktisch im Unternehmen einzusetzen.</p>
+                        <div class="resource-features">
+                            <div class="resource-feature">
+                                <div class="resource-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                                </div>
+                                <span data-i18n="resource.feature1">10 strategische Fragen</span>
+                            </div>
+                            <div class="resource-feature">
+                                <div class="resource-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                                </div>
+                                <span data-i18n="resource.feature2">Praxisnah & verständlich</span>
+                            </div>
+                            <div class="resource-feature">
+                                <div class="resource-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                </div>
+                                <span data-i18n="resource.feature3">Für KMUs in Österreich</span>
+                            </div>
+                        </div>
+                        <a href="assets/point4-ai-guide-de.pdf" class="btn btn-primary resource-cta" data-i18n-href="resource.ctaHref" download>
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span data-i18n="resource.cta">Guide herunterladen</span>
+                        </a>
+                        <p class="resource-trust">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <span data-i18n="resource.trust">Kein Spam. Nur wertvolle Inhalte.</span>
+                        </p>
+                    </div>
+                    <div class="resource-visual">
+                        <img src="assets/point4GuideImg.png" alt="AI Readiness Guide" class="resource-image">
+                    </div>
                 </div>
-                <h2>Kostenloser KI-Readiness Guide für KMUs</h2>
-                <p>10 konkrete Fragen, um das Potenzial von KI für Ihr Unternehmen zu bewerten – ohne Hype, mit praktischem Fokus.</p>
-                <a href="#contact" class="btn btn-primary">Interesse anmelden</a>
-            </div>
         </div>
     </section>
 
@@ -510,18 +778,21 @@
             <div class="contact-grid">
                 <div class="contact-info">
                     <span class="section-label" data-i18n="contact.label">Kontakt</span>
-                    <h2 class="section-title" data-i18n="contact.title">Starten wir gemeinsam</h2>
+                    <h2 class="section-title contact-title">
+                        <span class="contact-title-line" data-i18n="contact.title1">Starten wir</span>
+                        <span class="contact-title-line"><span class="contact-title-accent" data-i18n="contact.titleAccent">gemeinsam.</span></span>
+                    </h2>
+                    <div class="contact-title-divider"></div>
                     <p class="contact-lead" data-i18n="contact.lead">
-                        In einem unverbindlichen Erstgespräch besprechen wir Ihre aktuellen Herausforderungen 
-                        und zeigen Ihnen konkrete Potenziale – ohne Verpflichtung, mit ehrlicher Einschätzung.
+                        Ein unverbindliches Gespräch über Ihre Herausforderungen und konkrete Potenziale.
                     </p>
                     
-                    <div class="contact-methods">
+                    <div class="contact-methods-card">
                         <div class="contact-method">
                             <div class="contact-method-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                                    <path d="M22 6l-10 7L2 6"/>
+                                    <polyline points="22,6 12,13 2,6"/>
                                 </svg>
                             </div>
                             <div class="contact-method-content">
@@ -532,7 +803,7 @@
                         
                         <div class="contact-method">
                             <div class="contact-method-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                                     <circle cx="12" cy="10" r="3"/>
                                 </svg>
@@ -545,39 +816,67 @@
                         
                         <div class="contact-method">
                             <div class="contact-method-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="12" cy="12" r="10"/>
-                                    <path d="M12 6v6l4 2"/>
+                                    <polyline points="12 6 12 12 16 14"/>
                                 </svg>
                             </div>
                             <div class="contact-method-content">
                                 <span class="contact-method-label" data-i18n="contact.responseLabel">Antwortzeit</span>
-                                <span class="contact-method-value" data-i18n="contact.responseValue">In 24h</span>
+                                <span class="contact-method-value" data-i18n="contact.responseValue">In der Regel innerhalb von 24h</span>
                             </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-promise-card">
+                        <div class="contact-promise-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-promise-content">
+                            <h4 data-i18n="contact.promise.title">Klarheit statt Hype.</h4>
+                            <p data-i18n="contact.promise.desc">Wir analysieren Ihre Situation und zeigen Ihnen konkrete, umsetzbare Möglichkeiten auf – transparent und auf Augenhöhe.</p>
                         </div>
                     </div>
                 </div>
                 
                 <div class="contact-form-wrapper">
                     <form class="contact-form" id="contactForm" action="contact.php" method="POST">
-                        <div class="form-group">
-                            <label for="name" data-i18n="form.name">Name *</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="email" data-i18n="form.email">E-Mail *</label>
-                            <input type="email" id="email" name="email" required>
+                        <input type="hidden" id="formLang" name="lang" value="de">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" data-i18n="form.name">Name *</label>
+                                <input type="text" id="name" name="name" placeholder="Ihr Name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" data-i18n="form.email">E-Mail *</label>
+                                <input type="email" id="email" name="email" placeholder="Ihre E-Mail-Adresse" required>
+                            </div>
                         </div>
                         
                         <div class="form-group">
                             <label for="company" data-i18n="form.company">Unternehmen</label>
-                            <input type="text" id="company" name="company">
+                            <input type="text" id="company" name="company" placeholder="Ihr Unternehmen">
+                        </div>
+                        
+                        <!-- Honeypot field (hidden from real users) -->
+                        <div class="form-group" style="position: absolute; left: -9999px; opacity: 0;">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                         </div>
                         
                         <div class="form-group">
                             <label for="message" data-i18n="form.message">Ihre Herausforderung oder Ziel *</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Beschreiben Sie kurz, welche Prozesse Sie optimieren möchten oder welche Herausforderungen Sie aktuell haben..." required></textarea>
+                            <textarea id="message" name="message" rows="5" placeholder="Beschreiben Sie kurz, welche Prozesse Sie optimieren möchten oder welche Herausforderungen Sie aktuell haben ..." required></textarea>
+                        </div>
+                        
+                        <div class="form-security">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                            <span data-i18n="form.security">Ihre Daten werden vertraulich behandelt und nicht an Dritte weitergegeben.</span>
                         </div>
                         
                         <div class="form-privacy">
@@ -589,9 +888,17 @@
                             </label>
                         </div>
                         
-                        <button type="submit" class="btn btn-primary btn-full" data-i18n="form.submit">
+                        <button type="submit" class="btn btn-primary btn-full contact-submit" data-i18n="form.submit">
                             Erstgespräch anfragen
                         </button>
+                        
+                        <p class="form-trust">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <span data-i18n="form.trust">Unverbindlich. Kostenfrei. Keine Verpflichtung.</span>
+                        </p>
                     </form>
                     
                     <div class="form-success" id="formSuccess">
@@ -627,6 +934,7 @@
                     <ul>
                         <li><a href="#services" data-i18n="nav.services">Leistungen</a></li>
                         <li><a href="#about" data-i18n="nav.about">Über uns</a></li>
+                        <li><a href="#trust" data-i18n="nav.why">Warum mit uns</a></li>
                         <li><a href="#process" data-i18n="nav.process">Prozess</a></li>
                         <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
                     </ul>
@@ -645,10 +953,6 @@
                         <span data-i18n="footer.language">Sprache:</span>
                         <span class="footer-lang-current">Deutsch</span>
                     </button>
-                    <button class="footer-theme-toggle" id="footerThemeToggle">
-                        <span data-i18n="footer.theme">Theme:</span>
-                        <span class="footer-theme-current" data-i18n="footer.darkMode">Dunkel</span>
-                    </button>
                 </div>
             </div>
             
@@ -661,6 +965,7 @@
         </div>
     </footer>
 
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
