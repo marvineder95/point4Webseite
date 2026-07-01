@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--obsidian:#0B0C0E;--graphite:#121316;--bone:#F3F3F1;--ash:#A6A8AC;--slate:#6C6F74;--hairline:rgba(255,255,255,.10);--cobalt:#3B6FD4;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--obsidian);color:var(--bone);font-family:'Space Grotesk',system-ui,sans-serif;padding:56px 48px}
+  .page-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+  h1{font-size:26px;font-weight:600;letter-spacing:-.03em;margin-bottom:40px}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .box{background:var(--graphite);border:1px solid var(--hairline);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:36px 16px 24px;min-height:280px}
+  .cap{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);text-align:center;line-height:1.6;margin-top:22px}
+  .cap b{color:var(--bone);font-weight:500}
+  .hint{color:var(--slate);text-transform:none;letter-spacing:0;font-size:10.5px;margin-top:3px;display:block}
+</style></head>
+<body>
+  <div class="page-label">Point4 · Charakter „4" — jedno cięcie</div>
+  <h1>Pięć prób nadania czwórce charakteru (baza: czysty grotesk)</h1>
+  <div class="grid">
+
+    <!-- REF clean -->
+    <div class="box">
+      <svg width="120" height="128" viewBox="0 0 120 128">
+        <defs><mask id="b0"><rect width="120" height="128" fill="#000"/><rect width="120" height="82" fill="#fff"/></mask><mask id="c0"><rect width="120" height="128" fill="#000"/><rect y="88" width="120" height="14" fill="#fff"/></mask></defs>
+        <g mask="url(#c0)"><text x="18" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="128" letter-spacing="-3" fill="#3B6FD4">4</text></g>
+        <g mask="url(#b0)"><text x="18" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="128" letter-spacing="-3" fill="#F3F3F1">4</text></g>
+      </svg>
+      <div class="cap"><b>REF · czysty</b><span class="hint">obecny, „basic"</span></div>
+    </div>
+
+    <!-- E1 sheared terminals -->
+    <div class="box">
+      <svg width="120" height="128" viewBox="0 0 120 128">
+        <defs><mask id="b1"><rect width="120" height="128" fill="#000"/><rect width="120" height="82" fill="#fff"/></mask><mask id="c1"><rect width="120" height="128" fill="#000"/><rect y="88" width="120" height="14" fill="#fff"/></mask></defs>
+        <g mask="url(#c1)"><text x="18" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="128" letter-spacing="-3" fill="#3B6FD4">4</text></g>
+        <g mask="url(#b1)"><text x="18" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="128" letter-spacing="-3" fill="#F3F3F1">4</text></g>
+        <!-- shear stem top + crossbar terminal -->
+        <path fill="#121316" d="M58 10 L74 10 L74 24 Z"/>
+        <path fill="#121316" d="M78 66 L88 66 L88 82 Z"/>
+      </svg>
+      <div class="cap"><b>E1 · ścięte terminale</b><span class="hint">skośne zakończenia, bespoke</span></div>
+    </div>
+
+    <!-- E2 precision gap between arm and stem -->
+    <div class="box">
+      <svg width="120" height="128" viewBox="0 0 120 128">
+        <defs><mask id="b2"><rect width="120" height="128" fill="#000"/><rect width="120" height="82" fill="#fff"/></mask><mask id="c2"><rect width="120" height="128" fill="#000"/><rect y="88" width="120" height="14" fill="#fff"/></mask></defs>
+        <g mask="url(#c2)"><text x="18" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="128" letter-spacing="-3" fill="#3B6FD4">4</text></g>
+        <g mask="url(#b2)"><text x="18" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="128" letter-spacing="-3" fill="#F3F3F1">4</text></g>
+        <!-- hairline gap slicing diagonal just above crossbar -->
+        <rect fill="#121316" x="18" y="63" width="72" height="3.4"/>
+      </svg>
+      <div class="cap"><b>E2 · szczelina</b><span class="hint">poprzeczka odcięta od góry</span></div>
+    </div>
+
+    <!-- E3 cobalt counter -->
+    <div class="box">
+      <svg width="120" height="128" viewBox="0 0 120 128">
+        <text x="18" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="128" letter-spacing="-3" fill="#F3F3F1">4</text>
+        <!-- fill triangular counter with cobalt -->
+        <path fill="#3B6FD4" d="M56 32 L56 66 L34 66 Z"/>
+      </svg>
+      <div class="cap"><b>E3 · kobaltowy licznik</b><span class="hint">akcent w środku, bez punktu</span></div>
+    </div>
+
+    <!-- E4 extended diagonal blade -->
+    <div class="box">
+      <svg width="120" height="128" viewBox="0 0 120 128">
+        <defs><mask id="b4"><rect width="120" height="128" fill="#000"/><rect width="120" height="82" fill="#fff"/></mask><mask id="c4"><rect width="120" height="128" fill="#000"/><rect y="88" width="120" height="14" fill="#fff"/></mask></defs>
+        <g mask="url(#c4)"><text x="18" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="128" letter-spacing="-3" fill="#3B6FD4">4</text></g>
+        <g mask="url(#b4)"><text x="18" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="128" letter-spacing="-3" fill="#F3F3F1">4</text></g>
+        <!-- cobalt overshoot on the diagonal apex -->
+        <path fill="#3B6FD4" d="M56 12 L64 12 L36 52 L30 46 Z" opacity="0"/>
+        <rect fill="#3B6FD4" x="54" y="6" width="16" height="6"/>
+      </svg>
+      <div class="cap"><b>E4 · nadlanie u góry</b><span class="hint">kobaltowa „czapka" na nodze</span></div>
+    </div>
+
+  </div>
+</body></html>

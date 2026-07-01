@@ -1,0 +1,93 @@
+---
+// Living dot-field: persistent parallax background.
+// On load: chaos -> order (restoration). On scroll: re-arranges per section.
+---
+<canvas id="field" aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.getElementById('field') as HTMLCanvasElement | null;
+  if (canvas) {
+    const ctx = canvas.getContext('2d')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, DPR = 1;
+    type Dot = { hx:number; hy:number; cx:number; cy:number; ph:number; x:number; y:number; r:number; cobalt:boolean };
+    let dots: Dot[] = [];
+    const mouse = { x: -9999, y: -9999 };
+
+    function build() {
+      dots = [];
+      const gap = Math.max(50, W / 21);
+      const cols = Math.round((W - gap) / gap);
+      const rows = Math.round((H - gap) / gap);
+      const offx = (W - (cols - 1) * gap) / 2;
+      const offy = (H - (rows - 1) * gap) / 2;
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const hx = offx + i * gap, hy = offy + j * gap;
+        const seed = (i < cols * 0.34 && j > rows * 0.40 && j < rows * 0.64 && (i + j) % 3 === 0);
+        dots.push({
+          hx, hy, cx: Math.random() * W, cy: Math.random() * H, ph: Math.random() * 6.283,
+          x: Math.random() * W, y: Math.random() * H, r: 1.9 + Math.random() * 0.6, cobalt: seed,
+        });
+      }
+    }
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      canvas.width = W * DPR; canvas.height = H * DPR;
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      build();
+      if (reduced) drawStatic();
+    }
+
+    const layoutGrid = (d: Dot) => ({ x: d.hx, y: d.hy });
+    const layoutChaos = (d: Dot) => ({ x: d.cx, y: d.cy });
+    const layoutWave = (d: Dot, t: number) => ({ x: d.hx, y: d.hy + Math.sin(d.hx * 0.016 + t) * 26 });
+    const KF = [ { at: 0.0, fn: layoutGrid }, { at: 0.85, fn: layoutChaos }, { at: 1.75, fn: layoutWave } ];
+    function target(d: Dot, seg: number, t: number) {
+      if (seg <= KF[0].at) return KF[0].fn(d, t);
+      if (seg >= KF[KF.length - 1].at) return KF[KF.length - 1].fn(d, t);
+      for (let k = 0; k < KF.length - 1; k++) {
+        if (seg >= KF[k].at && seg <= KF[k + 1].at) {
+          let u = (seg - KF[k].at) / (KF[k + 1].at - KF[k].at); u = u * u * (3 - 2 * u);
+          const a = KF[k].fn(d, t), b = KF[k + 1].fn(d, t);
+          return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+        }
+      }
+      return layoutGrid(d);
+    }
+
+    let t0: number | null = null;
+    function frame(ts: number) {
+      if (t0 === null) t0 = ts;
+      const t = ts * 0.001, seg = scrollY / innerHeight;
+      const intro = (ts - t0) / 1000;
+      const ez = intro < 1.6 ? 0.028 + 0.045 * (intro / 1.6) : 0.085;
+      ctx.clearRect(0, 0, W, H);
+      for (const d of dots) {
+        const tp = target(d, seg, t * 0.5);
+        d.x += (tp.x - d.x) * ez; d.y += (tp.y - d.y) * ez;
+        let x = d.x, y = d.y;
+        const dx = x - mouse.x, dy = y - mouse.y, R = 115, d2 = dx * dx + dy * dy;
+        if (d2 < R * R) { const dist = Math.sqrt(d2) || 1, f = (1 - dist / R) * (1 - dist / R) * 34; x += dx / dist * f; y += dy / dist * f; }
+        ctx.beginPath(); ctx.arc(x, y, d.cobalt ? d.r + 0.6 : d.r, 0, 6.2832);
+        ctx.fillStyle = d.cobalt ? 'rgba(59,111,212,.58)' : 'rgba(243,243,241,.15)';
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    function drawStatic() {
+      ctx.clearRect(0, 0, W, H);
+      for (const d of dots) {
+        ctx.beginPath(); ctx.arc(d.hx, d.hy, d.cobalt ? d.r + 0.6 : d.r, 0, 6.2832);
+        ctx.fillStyle = d.cobalt ? 'rgba(59,111,212,.7)' : 'rgba(243,243,241,.28)'; ctx.fill();
+      }
+    }
+
+    addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    addEventListener('mouseout', () => { mouse.x = mouse.y = -9999; });
+    addEventListener('resize', resize);
+    resize();
+    if (!reduced) requestAnimationFrame(frame);
+  }
+</script>

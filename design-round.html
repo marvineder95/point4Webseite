@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--obsidian:#0B0C0E;--graphite:#121316;--bone:#F3F3F1;--ash:#A6A8AC;--slate:#6C6F74;
+    --hairline:rgba(255,255,255,.10);--cobalt:#3B6FD4;--cobalt-deep:#2F59B0;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--obsidian);color:var(--bone);font-family:'Space Grotesk',system-ui,sans-serif;
+    /* embrace roundness: subtle dot-grid */
+    background-image:radial-gradient(rgba(255,255,255,.035) 1.3px, transparent 1.3px);
+    background-size:26px 26px;}
+  .mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.22em}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 48px}
+
+  /* nav */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0;}
+  .brand{display:flex;align-items:center;gap:16px}
+  .dots{display:flex;gap:8px}
+  .dots i{width:10px;height:10px;border-radius:50%;background:var(--bone);display:block}
+  .dots i.c{background:var(--cobalt)}
+  .brand b{font-weight:600;font-size:22px;letter-spacing:-.02em}
+  .navlinks{display:flex;align-items:center;gap:38px}
+  .navlinks a{color:var(--ash);text-decoration:none;font-size:15px}
+  .navlinks a:hover{color:var(--bone)}
+  .pill{border-radius:999px;padding:12px 24px;font-size:14px;font-weight:500;border:1px solid transparent;
+    cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:.2s}
+  .pill.primary{background:var(--cobalt);color:#fff}
+  .pill.primary:hover{background:var(--cobalt-deep)}
+  .pill.ghost{background:transparent;color:var(--bone);border-color:var(--hairline)}
+  .pill.ghost:hover{border-color:rgba(255,255,255,.3)}
+
+  /* hero */
+  .hero{position:relative;padding:96px 0 80px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;overflow:hidden}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;color:var(--ash)}
+  .eyebrow .d{width:9px;height:9px;border-radius:50%;background:var(--cobalt)}
+  h1{font-size:70px;line-height:1.02;font-weight:600;letter-spacing:-.035em;margin:26px 0 0}
+  h1 .accent{color:var(--cobalt)}
+  .lead{color:var(--ash);font-size:19px;line-height:1.6;max-width:46ch;margin-top:26px}
+  .cta{display:flex;gap:14px;margin-top:38px}
+  .trust{display:flex;align-items:center;gap:16px;margin-top:44px;color:var(--slate);font-size:12px}
+  .trust .sep{width:4px;height:4px;border-radius:50%;background:var(--slate)}
+
+  /* orbital visual (embrace roundness) */
+  .orbit{position:relative;height:520px}
+  .ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;
+    border:1px dotted rgba(255,255,255,.14)}
+  .r1{width:150px;height:150px}.r2{width:290px;height:290px}
+  .r3{width:430px;height:430px}.r4{width:560px;height:560px;border-color:rgba(255,255,255,.07)}
+  .core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:24px;height:24px;border-radius:50%;background:var(--cobalt);
+    box-shadow:0 0 0 8px rgba(59,111,212,.16)}
+  .sat{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--bone)}
+  .s1{top:calc(50% - 75px);left:50%;transform:translate(-50%,-50%)}
+  .s2{top:50%;left:calc(50% + 145px);transform:translate(-50%,-50%)}
+  .s3{top:calc(50% + 190px);left:calc(50% - 120px);transform:translate(-50%,-50%);background:var(--ash)}
+
+  /* dotted divider */
+  .divider{border:none;border-top:1px dotted var(--hairline);margin:0}
+  .dotrule{display:flex;gap:10px;justify-content:center;padding:6px 0}
+  .dotrule i{width:5px;height:5px;border-radius:50%;background:var(--slate);opacity:.6}
+
+  /* services slice */
+  .services{padding:84px 0 40px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:56px}
+  .sec-head .mono{font-size:12px;color:var(--slate)}
+  .sec-head h2{font-size:40px;font-weight:600;letter-spacing:-.03em}
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{background:var(--graphite);border:1px solid var(--hairline);border-radius:24px;padding:34px 30px;
+    display:flex;flex-direction:column;gap:16px;min-height:250px}
+  .card:nth-child(2){transform:translateY(28px)} /* asymmetry, not a clone row */
+  .num{width:44px;height:44px;border-radius:50%;border:1px solid var(--hairline);display:flex;
+    align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--ash)}
+  .card:nth-child(1) .num{border-color:var(--cobalt);color:var(--cobalt)}
+  .card h3{font-size:23px;font-weight:600;letter-spacing:-.02em;margin-top:6px}
+  .card p{color:var(--ash);font-size:15px;line-height:1.6}
+  .card .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--slate);border:1px solid var(--hairline);border-radius:999px;padding:5px 12px}
+  .bullet{display:inline-flex;align-items:center;gap:9px;color:var(--ash);font-size:14px}
+  .bullet .d{width:7px;height:7px;border-radius:50%;background:var(--cobalt);flex:none}
+</style></head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <span class="dots"><i class="c"></i><i></i><i></i><i></i></span>
+        <b>Point4</b>
+      </div>
+      <div class="navlinks">
+        <a href="#">Leistungen</a><a href="#">Über uns</a><a href="#">Prozess</a>
+        <a href="#" class="pill primary">Gespräch buchen →</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow mono"><span class="d"></span>Wiener Software-Studio</span>
+        <h1>Aus einem Punkt<br>wird ein <span class="accent">System</span>.</h1>
+        <p class="lead">Wir entwickeln Software, die Prozesse vereinfacht und im Alltag wirklich funktioniert — für den österreichischen Mittelstand. Klar, ehrlich, ohne Hype.</p>
+        <div class="cta">
+          <a href="#" class="pill primary">Gespräch buchen →</a>
+          <a href="#" class="pill ghost">Leistungen ansehen</a>
+        </div>
+        <div class="trust mono">
+          <span>Direkter Kontakt mit Entwicklern</span><span class="sep"></span>
+          <span>Keine Buzzwords</span><span class="sep"></span><span>Made in Wien</span>
+        </div>
+      </div>
+      <div class="orbit">
+        <div class="ring r1"></div><div class="ring r2"></div>
+        <div class="ring r3"></div><div class="ring r4"></div>
+        <div class="sat s1"></div><div class="sat s2"></div><div class="sat s3"></div>
+        <div class="core"></div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider">
+  <div class="dotrule"><i></i><i></i><i></i><i></i><i></i></div>
+  <hr class="divider">
+
+  <div class="wrap">
+    <section class="services">
+      <div class="sec-head">
+        <span class="mono">01 — Leistungen</span>
+        <h2>Drei Hebel, ein Ziel.</h2>
+      </div>
+      <div class="svc">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>AI-Adoption</h3>
+          <p>KI dort einsetzen, wo sie echten Nutzen bringt — nicht, weil sie gerade Trend ist.</p>
+          <div class="tags"><span class="tag">Beratung</span><span class="tag">Integration</span></div>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>Softwareentwicklung</h3>
+          <p>Saubere Architektur und Systeme, die skalieren und im Alltag Bestand haben.</p>
+          <div class="tags"><span class="tag">Web</span><span class="tag">Systeme</span></div>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>Growth</h3>
+          <p>Technologie, die messbar wächst — vom ersten Punkt bis zum ganzen System.</p>
+          <div class="tags"><span class="tag">Prozesse</span><span class="tag">Skalierung</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body></html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--obsidian:#0B0C0E;--graphite:#121316;--bone:#F3F3F1;--ash:#A6A8AC;--slate:#6C6F74;--hairline:rgba(255,255,255,.10);--cobalt:#3B6FD4;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--obsidian);color:var(--bone);font-family:'Space Grotesk',system-ui,sans-serif;padding:56px 48px}
+  .page-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+  h1{font-size:26px;font-weight:600;letter-spacing:-.03em;margin-bottom:40px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .box{background:var(--graphite);border:1px solid var(--hairline);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:36px 20px 24px;min-height:300px}
+  .light{background:var(--bone)}.light .cap{color:var(--slate)}
+  .cap{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);text-align:center;margin-top:20px}
+  .comp{grid-column:1/-1;display:flex;gap:40px;align-items:center;background:var(--graphite);border:1px solid var(--hairline);border-radius:14px;padding:34px 40px;margin-top:18px}
+  .word .main{font-size:44px;font-weight:600;letter-spacing:-.03em;color:var(--bone)}
+  .word .sub{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--ash);margin-top:8px}
+</style></head>
+<body>
+  <div class="page-label">Point4 · Bespoke „4" — draft 1</div>
+  <h1>Custom triangularne ostrze (kontrola geometrii + punkt)</h1>
+  <div class="grid">
+
+    <!-- bone solid, no point -->
+    <div class="box">
+      <svg width="130" height="139" viewBox="0 0 120 128">
+        <path fill="#F3F3F1" fill-rule="evenodd"
+          d="M74 14 L92 14 L92 102 L74 102 L74 88 L16 88 L16 70 Z
+             M74 30 L74 70 L33 70 Z"/>
+      </svg>
+      <div class="cap">A · sama litera (bone)</div>
+    </div>
+
+    <!-- with construction grid -->
+    <div class="box">
+      <svg width="130" height="139" viewBox="0 0 120 128">
+        <g stroke="#2a3550" stroke-width="0.4">
+          <line x1="16" y1="0" x2="16" y2="128"/><line x1="74" y1="0" x2="74" y2="128"/>
+          <line x1="92" y1="0" x2="92" y2="128"/><line x1="33" y1="0" x2="33" y2="128"/>
+          <line x1="0" y1="14" x2="120" y2="14"/><line x1="0" y1="70" x2="120" y2="70"/>
+          <line x1="0" y1="88" x2="120" y2="88"/><line x1="0" y1="102" x2="120" y2="102"/>
+        </g>
+        <path fill="#F3F3F1" fill-opacity="0.9" fill-rule="evenodd"
+          d="M74 14 L92 14 L92 102 L74 102 L74 88 L16 88 L16 70 Z
+             M74 30 L74 70 L33 70 Z"/>
+      </svg>
+      <div class="cap">B · geometria</div>
+    </div>
+
+    <!-- with cobalt point (leg cut) -->
+    <div class="box">
+      <svg width="130" height="139" viewBox="0 0 120 128">
+        <path fill="#F3F3F1" fill-rule="evenodd"
+          d="M74 14 L92 14 L92 88 L16 88 L16 70 Z
+             M74 30 L74 70 L33 70 Z"/>
+        <rect fill="#3B6FD4" x="74" y="96" width="18" height="18"/>
+      </svg>
+      <div class="cap">C · + kobaltowy punkt</div>
+    </div>
+
+    <!-- on light -->
+    <div class="box light">
+      <svg width="130" height="139" viewBox="0 0 120 128">
+        <path fill="#0B0C0E" fill-rule="evenodd"
+          d="M74 14 L92 14 L92 88 L16 88 L16 70 Z
+             M74 30 L74 70 L33 70 Z"/>
+        <rect fill="#3B6FD4" x="74" y="96" width="18" height="18"/>
+      </svg>
+      <div class="cap">D · na jasnym</div>
+    </div>
+
+  </div>
+
+  <div class="comp">
+    <svg width="70" height="75" viewBox="0 0 120 128">
+      <path fill="#F3F3F1" fill-rule="evenodd"
+        d="M74 14 L92 14 L92 88 L16 88 L16 70 Z
+           M74 30 L74 70 L33 70 Z"/>
+      <rect fill="#3B6FD4" x="74" y="96" width="18" height="18"/>
+    </svg>
+    <div class="word"><div class="main">Point4</div><div class="sub">Studios</div></div>
+    <div class="cap" style="margin:0;color:var(--slate)">Lockup z bespoke markiem</div>
+  </div>
+</body></html>

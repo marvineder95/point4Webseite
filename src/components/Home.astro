@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import DotField from './DotField.astro';
+import Prozess from './Prozess.astro';
+import Portfolio from './Portfolio.astro';
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const trust = [t('trust.1'), t('trust.2'), t('trust.3'), t('trust.4')];
+const stats = [
+  { n: t('trust.s1n'), l: t('trust.s1l') },
+  { n: t('trust.s2n'), l: t('trust.s2l') },
+  { n: t('trust.s3n'), l: t('trust.s3l') },
+];
+---
+<Base lang={lang} title={t('meta.title')} description={t('meta.desc')}>
+  <DotField />
+  <Nav lang={lang} />
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="fade"></div>
+    <div class="wrap herotext">
+      <span class="eyebrow mono">{t('hero.eyebrow')}</span>
+      <h1>{t('hero.h1pre')}<span class="accent">{t('hero.h1accent')}</span></h1>
+      <p class="lead">{t('hero.lead')}</p>
+      <div class="cta">
+        <a href="#kontakt" class="pill primary">{t('hero.cta1')} →</a>
+        <a href="#prozess" class="textlink">{t('hero.cta2')}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section id="leistungen" class="sec">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="sec-top"><h2>{t('svc.h2')}</h2></div>
+      <div class="idx">
+        <div class="rowi"><span class="rn">01</span><span class="rt">{t('svc.1t')}</span><span class="rd">{t('svc.1d')}</span></div>
+        <div class="rowi"><span class="rn">02</span><span class="rt">{t('svc.2t')}</span><span class="rd">{t('svc.2d')}</span></div>
+        <div class="rowi"><span class="rn">03</span><span class="rt">{t('svc.3t')}</span><span class="rd">{t('svc.3d')}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROZESS -->
+  <Prozess lang={lang} />
+
+  <!-- VERTRAUEN -->
+  <section id="vertrauen" class="sec">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="sec-top"><h2>{t('trust.h2')}</h2></div>
+      <ul class="statements">
+        {trust.map((s) => (
+          <li><span class="d"></span><span>{s}</span></li>
+        ))}
+      </ul>
+      <div class="stats">
+        {stats.map((s) => (
+          <div class="stat"><span class="n">{s.n}</span><span class="l mono">{s.l}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJEKTE -->
+  <Portfolio lang={lang} />
+
+  <!-- ÜBER UNS -->
+  <section id="about" class="sec">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="sec-top"><h2>{t('team.h2')}</h2></div>
+      <div class="team">
+        <article class="member">
+          <span class="monogram mono">ME</span>
+          <h3>Marvin Eder</h3>
+          <p>{t('team.mbio')}</p>
+          <a class="li" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </article>
+        <article class="member">
+          <span class="monogram mono">DK</span>
+          <h3>Damian Kawalec</h3>
+          <p>{t('team.dbio')}</p>
+          <a class="li" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNER -->
+  <section id="partner" class="sec">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="sec-top"><h2>{t('partner.h2')}</h2></div>
+      <div class="partners">
+        <span class="pslot"></span><span class="pslot"></span><span class="pslot"></span><span class="pslot"></span>
+      </div>
+      <div class="partner-foot">
+        <span class="mono">{t('partner.note')}</span>
+        <a href="#kontakt" class="pill ghost">{t('partner.cta')} →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt" class="sec contact">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="cinfo">
+          <h2 class="chead">{t('contact.h2pre')}<span class="accent">{t('contact.h2accent')}</span></h2>
+          <p class="lead">{t('contact.lead')}</p>
+          <ul class="cmeta">
+            <li><span class="mono">{t('contact.emailL')}</span><a href="mailto:kontakt@point4studios.at">kontakt@point4studios.at</a></li>
+            <li><span class="mono">{t('contact.respL')}</span><span>{t('contact.respV')}</span></li>
+          </ul>
+          <p class="promise">{t('contact.promise')}</p>
+        </div>
+        <form class="cform" action="#" method="post" novalidate>
+          <label><span>{t('form.name')}</span><input type="text" name="name" required /></label>
+          <label><span>{t('form.email')}</span><input type="email" name="email" required /></label>
+          <label><span>{t('form.company')}</span><input type="text" name="company" /></label>
+          <label><span>{t('form.message')}</span><textarea name="message" rows="3" required></textarea></label>
+          <button type="submit" class="pill primary">{t('form.submit')} →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>

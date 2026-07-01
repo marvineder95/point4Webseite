@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--obsidian:#0B0C0E;--graphite:#121316;--bone:#F3F3F1;--ash:#A6A8AC;--slate:#6C6F74;
+    --hairline:rgba(255,255,255,.10);--cobalt:#3B6FD4;--cobalt-deep:#2F59B0;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--obsidian);color:var(--bone);font-family:'Space Grotesk',system-ui,sans-serif;
+    background-image:radial-gradient(rgba(255,255,255,.03) 1.2px, transparent 1.2px);background-size:28px 28px;}
+  .mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.22em}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 52px}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0}
+  .brand{display:flex;align-items:center;gap:15px}
+  .dots{display:flex;gap:7px}
+  .dots i{width:10px;height:10px;border-radius:50%;background:var(--bone)}
+  .dots i.c{background:var(--cobalt)}
+  .brand b{font-weight:600;font-size:21px;letter-spacing:-.02em}
+  .navlinks{display:flex;align-items:center;gap:36px}
+  .navlinks a{color:var(--ash);text-decoration:none;font-size:15px}
+  .pill{border-radius:999px;padding:13px 26px;font-size:14px;font-weight:500;border:1px solid transparent;
+    cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:.2s}
+  .pill.primary{background:var(--cobalt);color:#fff}
+  .pill.ghost{background:transparent;color:var(--bone);border-color:var(--hairline)}
+
+  /* HERO — editorial, orbital bleeds off-canvas, text in safe area */
+  .hero{position:relative;min-height:82vh;display:flex;align-items:center;overflow:hidden}
+  .orbit{position:absolute;right:-260px;top:50%;transform:translateY(-50%);width:820px;height:820px}
+  .ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dotted rgba(255,255,255,.13)}
+  .r1{width:180px;height:180px}.r2{width:360px;height:360px}
+  .r3{width:560px;height:560px}.r4{width:780px;height:780px;border-color:rgba(255,255,255,.06)}
+  .core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;
+    background:var(--cobalt);box-shadow:0 0 0 10px rgba(59,111,212,.14),0 0 60px 10px rgba(59,111,212,.25)}
+  .sat{position:absolute;border-radius:50%;background:var(--bone)}
+  .sa{width:16px;height:16px;top:calc(50% - 90px);left:50%;transform:translate(-50%,-50%)}
+  .sb{width:16px;height:16px;top:calc(50% - 40px);left:calc(50% + 172px);transform:translate(-50%,-50%)}
+  .sc{width:14px;height:14px;top:calc(50% + 250px);left:calc(50% - 180px);transform:translate(-50%,-50%);background:var(--ash)}
+  .heromask{position:absolute;inset:0;background:linear-gradient(90deg,var(--obsidian) 42%,transparent 78%)}
+
+  .herotext{position:relative;z-index:3;max-width:660px}
+  .eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:12px;color:var(--ash)}
+  .eyebrow .d{width:8px;height:8px;border-radius:50%;background:var(--cobalt)}
+  h1{font-size:86px;line-height:.98;font-weight:600;letter-spacing:-.04em;margin:28px 0 0}
+  h1 .accent{color:var(--cobalt)}
+  .lead{color:var(--ash);font-size:20px;line-height:1.55;max-width:44ch;margin-top:30px}
+  .cta{display:flex;gap:26px;align-items:center;margin-top:40px}
+  .textlink{color:var(--bone);text-decoration:none;font-size:15px;border-bottom:1px solid var(--hairline);padding-bottom:3px}
+
+  .divider{border:none;border-top:1px dotted var(--hairline)}
+
+  /* LEISTUNGEN — editorial index list, no cards */
+  .sec{padding:100px 0}
+  .sec-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+  .sec-top .mono{font-size:12px;color:var(--slate)}
+  .sec-top h2{font-size:48px;font-weight:600;letter-spacing:-.035em;line-height:1}
+  .idx{border-top:1px dotted var(--hairline)}
+  .row{display:grid;grid-template-columns:120px 1.1fr 1.3fr auto;gap:34px;align-items:center;
+    padding:38px 0;border-bottom:1px dotted var(--hairline);transition:.2s}
+  .row:hover{padding-left:10px}
+  .rn{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--slate)}
+  .rn .d{width:8px;height:8px;border-radius:50%;background:var(--hairline)}
+  .row:first-child .rn .d{background:var(--cobalt)}
+  .rt{font-size:30px;font-weight:600;letter-spacing:-.02em}
+  .rd{color:var(--ash);font-size:16px;line-height:1.55}
+  .arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--hairline);display:flex;
+    align-items:center;justify-content:center;color:var(--ash)}
+  .row:hover .arrow{border-color:var(--cobalt);color:var(--cobalt)}
+</style></head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><span class="dots"><i class="c"></i><i></i><i></i><i></i></span><b>Point4</b></div>
+      <div class="navlinks">
+        <a href="#">Leistungen</a><a href="#">Über uns</a><a href="#">Prozess</a>
+        <a href="#" class="pill primary">Gespräch buchen →</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="orbit">
+        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+        <div class="sat sa"></div><div class="sat sb"></div><div class="sat sc"></div>
+        <div class="core"></div>
+      </div>
+      <div class="heromask"></div>
+      <div class="herotext">
+        <span class="eyebrow mono"><span class="d"></span>Wiener Software-Studio</span>
+        <h1>Aus vielen<br>Punkten wird<br>ein <span class="accent">System</span>.</h1>
+        <p class="lead">Wir ordnen Prozesse, Daten und Werkzeuge zu Software, die im Alltag wirklich funktioniert — für den österreichischen Mittelstand.</p>
+        <div class="cta">
+          <a href="#" class="pill primary">Gespräch buchen →</a>
+          <a href="#" class="textlink">Wie wir arbeiten</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider">
+
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-top">
+        <span class="mono">01 — Leistungen</span>
+        <h2>Drei Hebel,<br>ein Ziel.</h2>
+      </div>
+      <div class="idx">
+        <div class="row">
+          <span class="rn"><span class="d"></span>01</span>
+          <span class="rt">AI-Adoption</span>
+          <span class="rd">KI dort einsetzen, wo sie echten Nutzen bringt — nicht, weil sie gerade Trend ist.</span>
+          <span class="arrow">→</span>
+        </div>
+        <div class="row">
+          <span class="rn"><span class="d"></span>02</span>
+          <span class="rt">Softwareentwicklung</span>
+          <span class="rd">Saubere Architektur und Systeme, die skalieren und im Alltag Bestand haben.</span>
+          <span class="arrow">→</span>
+        </div>
+        <div class="row">
+          <span class="rn"><span class="d"></span>03</span>
+          <span class="rt">Growth</span>
+          <span class="rd">Technologie, die messbar wächst — vom ersten Punkt bis zum ganzen System.</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</body></html>

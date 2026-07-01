@@ -88,15 +88,16 @@ const translations = {
         'about.team.marvin.bio1': 'Bevor ich eine Zeile Code schreibe, frage ich erst einmal. Fast zehn Jahre Selbstständigkeit in verschiedenen Branchen haben mir gezeigt: Die beste Lösung entsteht, wenn man versteht, wie ein Unternehmen wirklich tickt.',
         'about.team.marvin.bio2': 'Ich pflege den direkten Kontakt, höre zu und entwickle dann das, das auch im Alltag funktioniert.',
         
-        'about.team.max.name': 'Max Mustermann',
+        'about.team.max.name': 'Damian Kawalec',
         'about.team.max.role': 'Co-Founder · Entwicklung & Systeme',
         'about.team.max.bio1': 'Gute Software merkt man nicht daran, wie komplex sie ist, sondern daran, wie einfach sie den Alltag macht.',
         'about.team.max.bio2': 'Ich liebe saubere Architektur, durchdachte Systeme und Lösungen, die skalieren.',
         
         // Trust
         'trust.label': 'Vertrauen',
-        'trust.title1': 'Das unterscheidet',
-        'trust.titleAccent': 'uns.',
+        'trust.title1': 'Das',
+        'trust.titleAccent': 'unterscheidet',
+        'trust.title2': 'uns.',
         'trust.lead': 'Konkrete Vorteile statt vager Versprechen.',
         'trust.statement1.title': 'Direkter Kontakt mit Entwicklern',
         'trust.statement1.desc': 'Keine Account Manager, keine Outsourcing-Ketten. Sie sprechen mit den Menschen, die Ihre Lösung bauen.',
@@ -286,15 +287,16 @@ const translations = {
         'about.team.marvin.bio1': 'Before I write a single line of code, I ask first. Nearly ten years of self-employment across different industries have shown me: the best solution comes from understanding how a business actually works.',
         'about.team.marvin.bio2': 'I maintain direct contact, listen carefully, and then develop what truly works in day-to-day operations.',
         
-        'about.team.max.name': 'Max Mustermann',
+        'about.team.max.name': 'Damian Kawalec',
         'about.team.max.role': 'Co-Founder · Development & Systems',
         'about.team.max.bio1': 'Good software is not measured by how complex it is, but by how simple it makes everyday life.',
         'about.team.max.bio2': 'I love clean architecture, thoughtful systems, and solutions that scale.',
         
         // Trust
         'trust.label': 'Trust',
-        'trust.title1': 'What sets',
-        'trust.titleAccent': 'us apart.',
+        'trust.title1': 'What sets us',
+        'trust.titleAccent': 'apart.',
+        'trust.title2': '',
         'trust.lead': 'Concrete advantages instead of vague promises.',
         'trust.statement1.title': 'Direct contact with developers',
         'trust.statement1.desc': 'No account managers, no outsourcing chains. You speak to the people building your solution.',
