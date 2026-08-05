@@ -15,7 +15,8 @@ const translations = {
         'nav.about': 'Über uns',
         'nav.why': 'Warum mit uns',
         'nav.process': 'Prozess',
-        'nav.clients': 'Kunden',
+        'nav.clients': 'Kundenstimmen',
+        'nav.work': 'Referenzen',
         'nav.contact': 'Kontakt',
         
         // Hero
@@ -84,13 +85,18 @@ const translations = {
         'about.subtitle2': 'Technologie sinnvoll einsetzen, Prozesse vereinfachen und Menschen befähigen.',
         'about.team.marvin.name': 'Marvin Eder',
         'about.team.marvin.role': 'Co-Founder · Kundenkontakt & Strategie',
-        'about.team.marvin.bio1': 'Bevor ich eine Zeile Code schreibe, frage ich erst einmal. Fast zehn Jahre Selbstständigkeit in verschiedenen Branchen haben mir gezeigt: Die beste Lösung entsteht, wenn man versteht, wie ein Unternehmen wirklich tickt.',
-        'about.team.marvin.bio2': 'Ich pflege den direkten Kontakt, höre zu und entwickle dann das, das auch im Alltag funktioniert.',
-        
-        'about.team.max.name': 'Max Mustermann',
-        'about.team.max.role': 'Co-Founder · Entwicklung & Systeme',
-        'about.team.max.bio1': 'Gute Software merkt man nicht daran, wie komplex sie ist – sondern daran, wie einfach sie den Alltag macht.',
-        'about.team.max.bio2': 'Ich liebe saubere Architektur, durchdachte Systeme und Lösungen, die skalieren.',
+        'about.team.marvin.bio1': 'Als Schnittstelle zwischen Kunde und Entwicklung übersetze ich geschäftliche Anforderungen in klare technische Ziele.',
+        'about.team.marvin.bio2': 'Ich begleite Projekte von der ersten Idee bis zur fertigen Lösung und sorge dafür, dass am Ende echte Entlastung im Alltag steht.',
+
+        'about.team.damian.name': 'Damian Kawalec',
+        'about.team.damian.role': 'Co-Founder · Finanzen & Entwicklung',
+        'about.team.damian.bio1': 'Ich kenne beide Seiten eines Projekts: technische Entwicklung und betriebswirtschaftliche Planung.',
+        'about.team.damian.bio2': 'Mein Fokus liegt auf sauberem Code, skalierbaren Architekturen und realistischen Budgets – so entstehen Lösungen, die mit Ihrem Unternehmen wachsen.',
+
+        'about.team.david.name': 'David Schwarz',
+        'about.team.david.role': 'Co-Founder · Entwicklung',
+        'about.team.david.bio1': 'Für mich zählt das Ergebnis im Alltag. Ich entwickle interne Tools, Automatisierungen und KI-Workflows, die sich nahtlos in Ihre bestehenden Prozesse einfügen – ohne unnötige Komplexität.',
+        'about.team.david.bio2': 'Dabei lege ich besonderen Wert auf Bedienbarkeit: Technologie sollte Ihre Arbeit nicht komplizierter machen, sondern klarer, schneller und nachvollziehbarer.',
         
         // Trust
         'trust.label': 'Vertrauen',
@@ -105,9 +111,9 @@ const translations = {
         'trust.statement3.desc': 'Österreichischer Markt, KMU-Strukturen, praktische Anforderungen. Keine Theorie, sondern Erfahrung.',
         'trust.statement4.title': 'Technologie, die verständlich bleibt',
         'trust.statement4.desc': 'Wir erklären, was wir tun – ohne Fachchinesisch. Sie verstehen Ihre Lösung und können sie selbst steuern.',
-        'trust.proof.years': 'Jahre Erfahrung',
+        'trust.proof.years': 'Köpfe statt Abteilungen',
         'trust.proof.focus': 'Fokus auf KMU',
-        'trust.proof.buzzwords': 'Buzzwords',
+        'trust.proof.buzzwords': 'Klare Sprache',
         'trust.proof.locationNum': 'Wien',
         'trust.proof.location': 'Österreich',
         'trust.imageSrc': 'assets/point4WarumMitUnsGrafik.png',
@@ -126,33 +132,80 @@ const translations = {
         'process.step4.title': 'Weiterentwickeln',
         'process.step4.desc': 'Nach dem Launch begleiten wir Sie weiter und optimieren gemeinsam Schritt für Schritt.',
         
-        // Clients
-        'clients.label': 'Kunden',
-        'clients.title1': 'Weniger manuelle Arbeit.',
-        'clients.titleAccent': 'Mehr Zeit',
-        'clients.title2': 'fürs Wesentliche.',
-        'clients.lead': 'Weniger manuelle Arbeit. Mehr Zeit für das, was wirklich zählt.',
-        
-        'clients.card1.title': 'Zu viele administrative Aufgaben',
-        'clients.card1.desc': 'Angebote, E-Mails, Dokumentation und manuelle Abläufe kosten täglich wertvolle Zeit.',
-        'clients.card1.link': 'Mehr erfahren',
-        'clients.card2.title': 'Wiederkehrende Prozesse ohne Struktur',
-        'clients.card2.desc': 'Informationen gehen verloren, Aufgaben werden doppelt gemacht und Abläufe bremsen das Wachstum.',
-        'clients.card2.link': 'Mehr erfahren',
-        'clients.card3.title': 'Teams mit zu wenig Zeit',
-        'clients.card3.desc': 'Mitarbeiter verbringen Stunden mit Aufgaben, die längst automatisiert werden könnten.',
-        'clients.card3.link': 'Mehr erfahren',
-        'clients.card4.title': 'Unternehmen im Wachstum',
-        'clients.card4.desc': 'Mit steigender Auslastung braucht es Prozesse, die skalierbar und effizient funktionieren.',
-        'clients.card4.link': 'Mehr erfahren',
-        
-        'clients.cta.line1': 'Unser Fokus liegt nicht auf Tools.',
-        'clients.cta.line2a': 'Sondern auf Lösungen, die ',
-        'clients.cta.line2b': 'wirklich entlasten',
-        'clients.cta.line2c': '.',
+        // Clients / Testimonials
+        'clients.label': 'Kundenstimmen',
+        'clients.title1': 'Was unsere Kunden',
+        'clients.titleAccent': 'sagen',
+        'clients.title2': '.',
+        'clients.lead': 'Echte Rückmeldungen von österreichischen KMUs, die ihre Abläufe effizienter gemacht haben.',
+
+        'clients.testimonial1.quote': '„Endlich verstehen wir unsere eigenen Prozesse. Das spart jede Woche mehrere Stunden Büroarbeit."',
+        'clients.testimonial1.name': 'Markus Eder',
+        'clients.testimonial1.role': 'Geschäftsführer',
+        'clients.testimonial1.company': 'Musterbau GmbH',
+
+        'clients.testimonial2.quote': '„Die Kommunikation war direkt und unkompliziert. Kein Fachchinesisch, sondern Lösungen, die funktionieren."',
+        'clients.testimonial2.name': 'Daniela Krammer',
+        'clients.testimonial2.role': 'Office Management',
+        'clients.testimonial2.company': 'Krammer Handel',
+
+        'clients.testimonial3.quote': '„Unser internes Tool ist heute unser täglicher Begleiter. Es passt perfekt zu unserem Workflow."',
+        'clients.testimonial3.name': 'David Schuster',
+        'clients.testimonial3.role': 'Prokurist',
+        'clients.testimonial3.company': 'Schuster Consulting',
+
         'clients.cta.desc': 'Wir analysieren Ihre Prozesse, identifizieren Potenziale und setzen Lösungen um, die messbar Zeit sparen.',
         'clients.cta.button': 'Erstgespräch buchen',
-        
+
+        // Meeting / Intro Call
+        'meeting.label': 'Erstgespräch',
+        'meeting.title': 'So funktioniert das Erstgespräch.',
+        'meeting.subtitle': 'Kein Verkaufsgespräch. Drei klare Schritte, um herauszufinden, wo wir Sie entlasten können.',
+
+        'meeting.step1.title': 'Kurzes Gespräch',
+        'meeting.step1.desc': 'Wir verstehen Ihre Situation, Ihre Herausforderungen und das, was Sie im Alltag wirklich nervt.',
+        'meeting.step2.title': 'Prozess-Check',
+        'meeting.step2.desc': 'Gemeinsam schauen wir, wo Automatisierung, KI oder ein internes Tool den größten Impact hat.',
+        'meeting.step3.title': 'Nächste Schritte',
+        'meeting.step3.desc': 'Sie bekommen eine klare Handlungsempfehlung – ob mit uns oder ohne, ganz unverbindlich.',
+
+        // Work
+        'work.label': 'REFERENZEN',
+        'work.title1': 'Lösungen, die',
+        'work.titleAccent': 'messbar wirken.',
+        'work.subtitle': 'Ein Auszug aus Projekten, die wir für österreichische KMUs umgesetzt haben.',
+
+        'work.case1.imgAlt': 'SoundX Webseite',
+        'work.case1.tag': 'Webseite',
+        'work.case1.title': 'SoundX – Webseite für eine Musik-Investment-Plattform',
+        'work.case1.desc': 'Klare Struktur, modernes Design und optimale mobile Darstellung – alles aus einer Hand. Perfekt für Startups und KMUs, die schnell und unkompliziert professionell online wirken wollen.',
+        'work.case1.resultValue': 'Webseite',
+        'work.case1.resultLabel': 'Klar, schnell, bezahlbar',
+
+        'work.case2.imgAlt': 'E-Mail-Kategorisierung für einen Online-Händler',
+        'work.case2.tag': 'KI-Workflow',
+        'work.case2.title': 'E-Mail-Kategorisierung für einen Online-Händler',
+        'work.case2.desc': 'Eingehende Kundenanfragen werden automatisch klassifiziert, priorisiert und an den zuständigen Mitarbeiter weitergeleitet. Wichtige Anliegen landen nicht mehr unter anderen E-Mails.',
+        'work.case2.resultValue': '70 %',
+        'work.case2.resultLabel': 'schnellere Reaktionszeit',
+
+        'work.case3.imgAlt': 'Projektcontrolling für eine Beratungsagentur',
+        'work.case3.tag': 'Internes Tool',
+        'work.case3.title': 'Projektcontrolling für eine Beratungsagentur',
+        'work.case3.desc': 'Ein maßgeschneidertes Dashboard zeigt alle laufenden Projekte, Stundenbudgets und Deadlines auf einen Blick. Berichte, die früher manuell zusammengestellt wurden, werden automatisch generiert.',
+        'work.case3.resultValue': '-50 %',
+        'work.case3.resultLabel': 'weniger Zeit für Reports',
+
+        'work.case4.imgAlt': 'Point4 Spin Event-Glücksrad',
+        'work.case4.tag': 'Event-Software',
+        'work.case4.title': 'Point4 Spin – Interaktives Event-Glücksrad',
+        'work.case4.desc': 'Ein digitales Glücksrad für Messen, Events und Promotion-Aktionen – inklusive Buzzer-Hardware, individuellem Branding und kontrollierter Gewinnverteilung. Live-Statistiken zeigen Drehungen und Gewinne in Echtzeit.',
+        'work.case4.resultValue': 'Point4 Spin',
+        'work.case4.resultLabel': 'Spielerisch Leads generieren',
+
+        'work.ctaText': 'Jedes Projekt beginnt mit einem klaren Verständnis Ihrer Abläufe.',
+        'work.ctaButton': 'Projekt besprechen',
+
         // Resource
         'resource.badge': 'Kostenloser Guide',
         'resource.title1': 'Wo AI in Unternehmen',
@@ -165,7 +218,23 @@ const translations = {
         'resource.cta': 'Guide herunterladen',
         'resource.ctaHref': 'assets/point4-ai-guide-de.pdf',
         'resource.trust': 'Kein Spam. Nur wertvolle Inhalte.',
-        
+
+        // FAQ
+        'faq.label': 'FAQ',
+        'faq.title': 'Häufige Fragen.',
+        'faq.subtitle': 'Klare Antworten zu den Themen, die österreichische KMUs am meisten beschäftigen.',
+
+        'faq.q1.question': 'Was kostet so ein Projekt?',
+        'faq.q1.answer': 'Das hängt vom Umfang ab. Kleine Automatisierungen starten bereits im unteren vierstelligen Bereich, größere interne Tools bei mittleren vierstellen Beträgen. Nach einem kurzen Gespräch können wir Ihnen eine realistische Einschätzung geben.',
+        'faq.q2.question': 'Wie lange dauert die Umsetzung?',
+        'faq.q2.answer': 'Einfache Automatisierungen oder Website-Anpassungen sind oft innerhalb weniger Wochen live. Komplexere interne Tools dauern in der Regel 6–12 Wochen. Wir legen Wert auf realistische Zeitpläne.',
+        'faq.q3.question': 'Bietet ihr auch Support nach dem Launch?',
+        'faq.q3.answer': 'Ja. Wir begleiten unsere Kunden über den Launch hinaus mit Wartung, Optimierung und weiteren Entwicklungen. Technologie ist kein Einmalprojekt, sondern soll sich mit Ihrem Unternehmen weiterentwickeln.',
+        'faq.q4.question': 'Entwickelt ihr alles selbst oder nutzt ihr Standardsoftware?',
+        'faq.q4.answer': 'Wir entscheiden gemeinsam, was Sinn macht. Wo es sinnvoll ist, verbinden wir bestehende Tools wie Make, Notion oder Airtable. Wo nötig, entwickeln wir maßgeschneiderte Lösungen, die perfekt zu Ihren Abläufen passen.',
+        'faq.q5.question': 'Wie steht es um Datenschutz und Server-Standort?',
+        'faq.q5.answer': 'Wir achten darauf, dass personenbezogene Daten in der EU verarbeitet werden – idealerweise in Österreich oder Deutschland. Bei Bedarf berücksichtigen wir DSGVO-konforme Anforderungen von Beginn an.',
+
         // Contact
         'contact.label': 'Kontakt',
         'contact.title1': 'Starten wir',
@@ -213,7 +282,8 @@ const translations = {
         'nav.about': 'About',
         'nav.why': 'Why us',
         'nav.process': 'Process',
-        'nav.clients': 'Clients',
+        'nav.clients': 'Testimonials',
+        'nav.work': 'Work',
         'nav.contact': 'Contact',
         
         // Hero
@@ -282,13 +352,18 @@ const translations = {
         'about.subtitle2': 'Use technology meaningfully, simplify processes, and empower people.',
         'about.team.marvin.name': 'Marvin Eder',
         'about.team.marvin.role': 'Co-Founder · Customer Relations & Strategy',
-        'about.team.marvin.bio1': 'Before I write a single line of code, I ask first. Nearly ten years of self-employment across different industries have shown me: the best solution comes from understanding how a business actually works.',
-        'about.team.marvin.bio2': 'I maintain direct contact, listen carefully, and then develop what truly works in day-to-day operations.',
-        
-        'about.team.max.name': 'Max Mustermann',
-        'about.team.max.role': 'Co-Founder · Development & Systems',
-        'about.team.max.bio1': 'Good software is not measured by how complex it is — but by how simple it makes everyday life.',
-        'about.team.max.bio2': 'I love clean architecture, thoughtful systems, and solutions that scale.',
+        'about.team.marvin.bio1': 'As the link between clients and development, I translate business requirements into clear technical goals.',
+        'about.team.marvin.bio2': 'I guide projects from the first idea to the final solution and make sure the result is real relief in everyday work.',
+
+        'about.team.damian.name': 'Damian Kawalec',
+        'about.team.damian.role': 'Co-Founder · Finance & Development',
+        'about.team.damian.bio1': 'I know both sides of a project: technical development and business planning.',
+        'about.team.damian.bio2': 'My focus is on clean code, scalable architecture, and realistic budgets – solutions that grow with your company.',
+
+        'about.team.david.name': 'David Schwarz',
+        'about.team.david.role': 'Co-Founder · Development',
+        'about.team.david.bio1': 'For me, what matters is the result in everyday work. I develop internal tools, automations, and AI workflows that fit seamlessly into your existing processes — without unnecessary complexity.',
+        'about.team.david.bio2': 'Usability is key: technology should not complicate your work, but make it clearer, faster, and easier to understand.',
         
         // Trust
         'trust.label': 'Trust',
@@ -303,9 +378,9 @@ const translations = {
         'trust.statement3.desc': 'Austrian market, SME structures, practical requirements. No theory, just experience.',
         'trust.statement4.title': 'Technology that stays understandable',
         'trust.statement4.desc': 'We explain what we do – without jargon. You understand your solution and can control it yourself.',
-        'trust.proof.years': 'Years experience',
+        'trust.proof.years': 'Heads, not departments',
         'trust.proof.focus': 'SME focus',
-        'trust.proof.buzzwords': 'Buzzwords',
+        'trust.proof.buzzwords': 'Plain language',
         'trust.proof.locationNum': 'Vienna',
         'trust.proof.location': 'Austria',
         'trust.imageSrc': 'assets/point4WhyWithUsGrafik.png',
@@ -324,33 +399,80 @@ const translations = {
         'process.step4.title': 'Improve continuously',
         'process.step4.desc': 'After launch, we continue improving and optimizing together step by step.',
         
-        // Clients
-        'clients.label': 'Clients',
-        'clients.title1': 'Less manual work.',
-        'clients.titleAccent': 'More time',
-        'clients.title2': 'for what matters.',
-        'clients.lead': 'Less manual work. More time for what really matters.',
-        
-        'clients.card1.title': 'Too many administrative tasks',
-        'clients.card1.desc': 'Quotes, emails, documentation and manual workflows cost valuable time every day.',
-        'clients.card1.link': 'Learn more',
-        'clients.card2.title': 'Recurring processes without structure',
-        'clients.card2.desc': 'Information gets lost, tasks are duplicated and workflows slow down growth.',
-        'clients.card2.link': 'Learn more',
-        'clients.card3.title': 'Teams with too little time',
-        'clients.card3.desc': 'Employees spend hours on tasks that could have been automated long ago.',
-        'clients.card3.link': 'Learn more',
-        'clients.card4.title': 'Companies in growth',
-        'clients.card4.desc': 'With increasing workload, processes are needed that are scalable and efficient.',
-        'clients.card4.link': 'Learn more',
-        
-        'clients.cta.line1': 'Our focus is not on tools.',
-        'clients.cta.line2a': 'But on solutions that ',
-        'clients.cta.line2b': 'really relieve',
-        'clients.cta.line2c': '.',
+        // Clients / Testimonials
+        'clients.label': 'Testimonials',
+        'clients.title1': 'What our clients',
+        'clients.titleAccent': 'say',
+        'clients.title2': '.',
+        'clients.lead': 'Real feedback from Austrian SMEs that made their workflows more efficient.',
+
+        'clients.testimonial1.quote': '„We finally understand our own processes. It saves us several hours of office work every week."',
+        'clients.testimonial1.name': 'Markus Eder',
+        'clients.testimonial1.role': 'Managing Director',
+        'clients.testimonial1.company': 'Musterbau GmbH',
+
+        'clients.testimonial2.quote': '„Communication was direct and uncomplicated. No jargon, just solutions that work."',
+        'clients.testimonial2.name': 'Daniela Krammer',
+        'clients.testimonial2.role': 'Office Management',
+        'clients.testimonial2.company': 'Krammer Handel',
+
+        'clients.testimonial3.quote': '„Our internal tool is now part of our daily routine. It fits our workflow perfectly."',
+        'clients.testimonial3.name': 'David Schuster',
+        'clients.testimonial3.role': 'Authorised Officer',
+        'clients.testimonial3.company': 'Schuster Consulting',
+
         'clients.cta.desc': 'We analyze your processes, identify potential and implement solutions that measurably save time.',
         'clients.cta.button': 'Book a call',
-        
+
+        // Meeting / Intro Call
+        'meeting.label': 'Intro call',
+        'meeting.title': 'How the intro call works.',
+        'meeting.subtitle': 'No sales pitch. Three clear steps to find out where we can relieve you.',
+
+        'meeting.step1.title': 'Short call',
+        'meeting.step1.desc': 'We understand your situation, your challenges and the things that really frustrate you in everyday work.',
+        'meeting.step2.title': 'Process check',
+        'meeting.step2.desc': 'Together we look at where automation, AI or an internal tool will have the biggest impact.',
+        'meeting.step3.title': 'Next steps',
+        'meeting.step3.desc': 'You get a clear recommendation on what to do next – with us or without us, completely non-binding.',
+
+        // Work
+        'work.label': 'REFERENCES',
+        'work.title1': 'Solutions with',
+        'work.titleAccent': 'measurable impact.',
+        'work.subtitle': 'A selection of projects we have delivered for Austrian SMEs.',
+
+        'work.case1.imgAlt': 'SoundX website',
+        'work.case1.tag': 'Website',
+        'work.case1.title': 'SoundX – Website for a music investment platform',
+        'work.case1.desc': 'Clear structure, modern design and full mobile optimisation – all from a single source. Perfect for startups and SMEs that want a professional online presence quickly and without hassle.',
+        'work.case1.resultValue': 'Website',
+        'work.case1.resultLabel': 'Clear, fast, affordable',
+
+        'work.case2.imgAlt': 'Email categorization for an online retailer',
+        'work.case2.tag': 'AI Workflow',
+        'work.case2.title': 'Email categorization for an online retailer',
+        'work.case2.desc': 'Incoming customer requests are automatically classified, prioritized, and routed to the right employee. Important issues no longer get buried under other emails.',
+        'work.case2.resultValue': '70 %',
+        'work.case2.resultLabel': 'faster response time',
+
+        'work.case3.imgAlt': 'Project controlling for a consultancy',
+        'work.case3.tag': 'Internal Tool',
+        'work.case3.title': 'Project controlling for a consultancy',
+        'work.case3.desc': 'A custom dashboard shows all running projects, hour budgets, and deadlines at a glance. Reports that used to be compiled manually are now generated automatically.',
+        'work.case3.resultValue': '-50 %',
+        'work.case3.resultLabel': 'less time for reports',
+
+        'work.case4.imgAlt': 'Point4 Spin event prize wheel',
+        'work.case4.tag': 'Event Software',
+        'work.case4.title': 'Point4 Spin – Interactive event prize wheel',
+        'work.case4.desc': 'A digital prize wheel for trade fairs, events and promotions – including buzzer hardware, custom branding and controlled prize distribution. Live statistics track spins and wins in real time.',
+        'work.case4.resultValue': 'Point4 Spin',
+        'work.case4.resultLabel': 'Generate leads playfully',
+
+        'work.ctaText': 'Every project starts with a clear understanding of your workflows.',
+        'work.ctaButton': 'Discuss your project',
+
         // Resource
         'resource.badge': 'Free Guide',
         'resource.title1': 'Where AI',
@@ -363,7 +485,23 @@ const translations = {
         'resource.cta': 'Download guide',
         'resource.ctaHref': 'assets/point4-ai-guide-en.pdf',
         'resource.trust': 'No spam. Only valuable content.',
-        
+
+        // FAQ
+        'faq.label': 'FAQ',
+        'faq.title': 'Common questions.',
+        'faq.subtitle': 'Clear answers to the topics that matter most to Austrian SMEs.',
+
+        'faq.q1.question': 'What does a project cost?',
+        'faq.q1.answer': 'It depends on the scope. Small automations start in the low four figures, larger internal tools in the mid four figures. After a short conversation we can give you a realistic estimate.',
+        'faq.q2.question': 'How long does implementation take?',
+        'faq.q2.answer': 'Simple automations or website adjustments are often live within a few weeks. More complex internal tools usually take 6–12 weeks. We focus on realistic timelines.',
+        'faq.q3.question': 'Do you offer support after launch?',
+        'faq.q3.answer': 'Yes. We continue to support our customers after launch with maintenance, optimization and further development. Technology is not a one-off project; it should evolve with your business.',
+        'faq.q4.question': 'Do you build everything from scratch or use off-the-shelf software?',
+        'faq.q4.answer': 'We decide together what makes sense. Where it helps, we connect existing tools like Make, Notion or Airtable. Where needed, we build custom solutions that fit your workflows perfectly.',
+        'faq.q5.question': 'What about data protection and server location?',
+        'faq.q5.answer': 'We make sure personal data is processed in the EU – ideally in Austria or Germany. If needed, we address GDPR requirements from the very beginning.',
+
         // Contact
         'contact.label': 'Contact',
         'contact.title1': 'Let\'s start',
@@ -480,6 +618,14 @@ function updateContent() {
         const key = el.getAttribute('data-i18n-src');
         if (t[key]) {
             el.src = t[key];
+        }
+    });
+    
+    // Update all elements with data-i18n-alt attribute
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (t[key]) {
+            el.alt = t[key];
         }
     });
 }
@@ -645,7 +791,7 @@ function initSmoothScroll() {
                 closeMobileMenu();
                 target.scrollIntoView({
                     behavior: 'smooth',
-                    block: 'start'
+                    block: 'center'
                 });
             }
         });
@@ -910,38 +1056,14 @@ function initScrollAnimations() {
     // ABOUT
     // ============================================================
     observe('.about-header', 'fade-up');
+    observe('.team-carousel', 'fade-up');
     
-    const aboutTeam = document.querySelector('.about-team');
-    if (aboutTeam) {
-        aboutTeam.classList.add('stagger-children');
-        standardObserver.observe(aboutTeam);
-    }
-    
-
-    
-    // Stats with counter
-    const statCards = document.querySelectorAll('.about-metric-card');
-    if (statCards.length > 0) {
-        statCards.forEach((stat, index) => {
-            stat.style.opacity = '0';
-            stat.style.transform = 'translateY(30px)';
-            stat.style.transition = `opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${index * 100}ms, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${index * 100}ms`;
-        });
-        
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const stat = entry.target;
-                    stat.style.opacity = '1';
-                    stat.style.transform = 'translateY(0)';
-                    animateCounter(stat.querySelector('.about-stat'));
-                    statsObserver.unobserve(stat);
-                }
-            });
-        }, { threshold: 0.3 });
-        
-        statCards.forEach(stat => statsObserver.observe(stat));
-    }
+    // ============================================================
+    // WORK / REFERENCES
+    // ============================================================
+    observe('.work-header', 'fade-up');
+    observe('.work-carousel', 'fade-up');
+    observe('.work-cta', 'fade-up-sm');
     
     // ============================================================
     // TRUST
@@ -970,19 +1092,35 @@ function initScrollAnimations() {
     
     
     // ============================================================
-    // CLIENTS
+    // CLIENTS / TESTIMONIALS
     // ============================================================
-    observe('.clients-hero-content', 'fade-left');
-    observe('.clients-hero-visual', 'fade-right');
-    
-    const clientsCards = document.querySelector('.clients-cards');
-    if (clientsCards) {
-        clientsCards.classList.add('stagger-children');
-        standardObserver.observe(clientsCards);
+    observe('.clients-header', 'fade-up');
+    observe('.testimonials-carousel', 'fade-up');
+    observe('.logo-strip', 'fade-up-sm');
+    observe('.clients-cta', 'fade-up-sm');
+
+    // ============================================================
+    // MEETING / INTRO CALL
+    // ============================================================
+    observe('.meeting-header', 'fade-up');
+
+    const meetingSteps = document.querySelector('.meeting-steps');
+    if (meetingSteps) {
+        meetingSteps.classList.add('stagger-children');
+        standardObserver.observe(meetingSteps);
     }
-    
-    observe('.clients-cta', 'fade-up');
-    
+
+    // ============================================================
+    // FAQ
+    // ============================================================
+    observe('.faq-header', 'fade-up');
+
+    const faqList = document.querySelector('.faq-list');
+    if (faqList) {
+        faqList.classList.add('stagger-children');
+        standardObserver.observe(faqList);
+    }
+
     // ============================================================
     // RESOURCE
     // ============================================================
@@ -1181,6 +1319,185 @@ function init() {
     
     // Card glow effects
     initCardGlows();
+    
+    // Cover flow carousels
+    initCoverFlowCarousel(document.getElementById('teamCarousel'));
+    initCoverFlowCarousel(document.getElementById('workCarousel'));
+    initCoverFlowCarousel(document.getElementById('testimonialsCarousel'));
+}
+
+// ============================================
+// Cover Flow Carousel
+// ============================================
+
+function initCoverFlowCarousel(carousel) {
+    if (!carousel) return;
+    
+    const track = carousel.querySelector('.coverflow-track');
+    const dotsContainer = carousel.querySelector('.coverflow-dots');
+    
+    if (!track || !dotsContainer) return;
+    
+    const slides = Array.from(track.querySelectorAll('.coverflow-slide'));
+    const prevBtn = carousel.querySelector('.coverflow-prev');
+    const nextBtn = carousel.querySelector('.coverflow-next');
+    
+    if (slides.length === 0) return;
+    
+    let currentIndex = 0;
+    let autoPlayInterval = null;
+    const autoPlayDelay = 6000;
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    function createDots() {
+        dotsContainer.innerHTML = '';
+        slides.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.className = 'team-carousel-dot' + (index === currentIndex ? ' active' : '');
+            dot.setAttribute('aria-label', `Slide ${index + 1}`);
+            dot.setAttribute('type', 'button');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+    }
+    
+    function getOffset(slideIndex, activeIndex, total) {
+        let diff = slideIndex - activeIndex;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+        return diff;
+    }
+    
+    function updateSlides() {
+        const total = slides.length;
+        
+        slides.forEach((slide, index) => {
+            const isActive = index === currentIndex;
+            const offset = getOffset(index, currentIndex, total);
+            
+            slide.classList.remove('active', 'prev-1', 'prev-2', 'next-1', 'next-2');
+            slide.setAttribute('aria-hidden', (!isActive).toString());
+            
+            if (offset === 0) {
+                slide.classList.add('active');
+            } else if (offset === -1) {
+                slide.classList.add('prev-1');
+            } else if (offset === 1) {
+                slide.classList.add('next-1');
+            } else if (offset <= -2) {
+                slide.classList.add('prev-2');
+            } else if (offset >= 2) {
+                slide.classList.add('next-2');
+            }
+        });
+        
+        const dots = dotsContainer.querySelectorAll('.team-carousel-dot');
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentIndex);
+        });
+    }
+    
+    function goToSlide(index) {
+        if (index < 0 || index >= slides.length) return;
+        currentIndex = index;
+        updateSlides();
+        resetAutoPlay();
+    }
+    
+    function nextSlide() {
+        if (currentIndex < slides.length - 1) {
+            goToSlide(currentIndex + 1);
+        } else {
+            goToSlide(0);
+        }
+    }
+    
+    function prevSlide() {
+        if (currentIndex > 0) {
+            goToSlide(currentIndex - 1);
+        } else {
+            goToSlide(slides.length - 1);
+        }
+    }
+    
+    function startAutoPlay() {
+        stopAutoPlay();
+        autoPlayInterval = setInterval(nextSlide, autoPlayDelay);
+    }
+    
+    function stopAutoPlay() {
+        if (autoPlayInterval) {
+            clearInterval(autoPlayInterval);
+            autoPlayInterval = null;
+        }
+    }
+    
+    function resetAutoPlay() {
+        stopAutoPlay();
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            startAutoPlay();
+        }
+    }
+    
+    function handleKeyDown(e) {
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prevSlide();
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            nextSlide();
+        }
+    }
+    
+    function handleTouchStart(e) {
+        touchStartX = e.changedTouches[0].screenX;
+    }
+    
+    function handleTouchEnd(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        const swipeThreshold = 50;
+        const diff = touchStartX - touchEndX;
+        
+        if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        }
+    }
+    
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+    
+    carousel.addEventListener('mouseenter', stopAutoPlay);
+    carousel.addEventListener('mouseleave', resetAutoPlay);
+    carousel.addEventListener('touchstart', handleTouchStart, { passive: true });
+    carousel.addEventListener('touchend', handleTouchEnd, { passive: true });
+    carousel.addEventListener('keydown', handleKeyDown);
+    carousel.setAttribute('tabindex', '0');
+    
+    // Pause autoplay when not visible
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                resetAutoPlay();
+            } else {
+                stopAutoPlay();
+            }
+        });
+    }, { threshold: 0.3 });
+    
+    observer.observe(carousel);
+    
+    createDots();
+    updateSlides();
+    
+    // Start autoplay if user doesn't prefer reduced motion
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        startAutoPlay();
+    }
 }
 
 // Run initialization when DOM is ready
