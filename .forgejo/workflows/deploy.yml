@@ -2,8 +2,7 @@ name: Deploy point4studios.at
 
 on:
   push:
-    # redesign-alternative deployuje do czasu merge'u redesignu do main
-    branches: [main, redesign-alternative]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
