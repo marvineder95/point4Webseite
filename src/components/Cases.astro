@@ -1,0 +1,39 @@
+---
+import { type Lang, cases } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const entries = cases[lang];
+---
+<!-- 3 · ARBEIT: Liste komplett sichtbar, Karte = Problem / Lösung / Ergebnis, kein Carousel -->
+<section id="arbeit">
+  <p class="kicker">{t('arbeit.kicker')}</p>
+  <h2>{t('arbeit.h2')}</h2>
+  <div class="cases" id="cases">
+    {entries.map((c) => (
+      <article class="case" data-type={c.type}>
+        <div class="case-head">
+          <span class="case-name">{c.name}</span>
+          <span class="case-type">{c.typeLabel}</span>
+          <span class="case-tag">{t('arbeit.tag')}</span>
+        </div>
+        <div class="case-sum">
+          <div><p class="lbl">{t('arbeit.problem')}</p><p>{c.problem}</p></div>
+          <div><p class="lbl">{t('arbeit.loesung')}</p><p>{c.loesung}</p></div>
+          <div class="ergebnis"><p class="lbl">{t('arbeit.ergebnis')}</p><p set:html={c.ergebnisHtml} /></div>
+        </div>
+        <button class="case-more" aria-expanded="false">
+          <span class="pm" aria-hidden="true">+</span>
+          <span class="case-more-label">{t('arbeit.more')}</span>
+        </button>
+        <div class="detail"><div class="detail-inner"><div class="detail-text">
+          {c.detail.map((p) => <p>{p}</p>)}
+          <p class="demo" set:html={c.demoHtml} />
+        </div></div></div>
+      </article>
+    ))}
+  </div>
+  <p class="cases-note">{t('arbeit.note')}</p>
+</section>

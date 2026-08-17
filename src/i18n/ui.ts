@@ -1,85 +1,203 @@
-export const localeList = ['de', 'en'] as const;
+/**
+ * Copy-Deck der Seite (Variante C „Adaptiv", Spec 2026-08-06 + Design-Projekt
+ * „Evolution Struktur" 2026-08-13). Quelle der Texte: CONTENT.md — Änderungen
+ * dort abstimmen, dann hier nachziehen.
+ *
+ * Launch: nur DE. Für EN: Eintrag in `ui`/`wege`/`cases`/`cta`/`hints`
+ * ergänzen und `localeList` erweitern — Markup und Routing stehen bereit.
+ */
+export const localeList = ['de'] as const;
 export type Lang = (typeof localeList)[number];
 export const defaultLang: Lang = 'de';
 
-export const languages: Record<Lang, string> = { de: 'Deutsch', en: 'English' };
-export const ogLocale: Record<Lang, string> = { de: 'de_DE', en: 'en_US' };
+export const languages: Record<Lang, string> = { de: 'Deutsch' };
+export const ogLocale: Record<Lang, string> = { de: 'de_AT' };
 
 export const ui = {
   de: {
-    'meta.title': 'Point4 Studios, Aus vielen Punkten wird ein System',
-    'meta.desc': 'Wir entwickeln Software, die Prozesse vereinfacht und im Alltag wirklich funktioniert. Klar, ehrlich, ohne Hype.',
-    'nav.leistungen': 'Leistungen', 'nav.about': 'Über uns', 'nav.prozess': 'Prozess', 'nav.cta': 'Gespräch buchen',
-    'hero.eyebrow': 'Software-Studio',
-    'hero.h1pre': 'Aus vielen Punkten wird ein ', 'hero.h1accent': 'System.',
-    'hero.lead': 'Wir ordnen Prozesse, Daten und Werkzeuge zu Software, die im Alltag wirklich funktioniert.',
-    'hero.cta1': 'Gespräch buchen', 'hero.cta2': 'Wie wir arbeiten', 'hero.scrollcue': 'Scroll · das Feld lebt weiter',
-    'svc.label': '01, Leistungen', 'svc.h2': 'Drei Hebel, ein Ziel.',
-    'svc.1t': 'AI-Adoption', 'svc.1d': 'KI dort einsetzen, wo sie echten Nutzen bringt, nicht, weil sie Trend ist.',
-    'svc.2t': 'Softwareentwicklung', 'svc.2d': 'Saubere Architektur und Systeme, die skalieren und Bestand haben.',
-    'svc.3t': 'Growth', 'svc.3d': 'Technologie, die messbar wächst, vom ersten Punkt bis zum ganzen System.',
-    'proc.label': '02, Prozess', 'proc.h2': 'So läuft ein Projekt mit uns.',
-    'proc.1t': 'Analyse', 'proc.1d': 'Wir verstehen Ihre Abläufe und Herausforderungen.',
-    'proc.2t': 'Potenziale erkennen', 'proc.2d': 'Wir finden manuelle Arbeit und unnötige Zeitfresser.',
-    'proc.3t': 'Lösung umsetzen', 'proc.3d': 'Wir bauen Tools, Automatisierung oder Web, passend zu Ihnen.',
-    'proc.4t': 'Weiterentwickeln', 'proc.4d': 'Nach dem Launch optimieren wir Schritt für Schritt.',
-    'trust.label': '03, Vertrauen', 'trust.h2': 'Das unterscheidet uns.',
-    'trust.1': 'Direkter Kontakt mit Entwicklern, keine Outsourcing-Ketten.',
-    'trust.2': 'Kurze Wege, schnelle Entscheidungen, direkte Kommunikation.',
-    'trust.3': 'Wir kennen die Realität kleiner und mittlerer Betriebe, Erfahrung statt Theorie.',
-    'trust.4': 'Technologie, die verständlich bleibt und die Sie selbst steuern.',
-    'trust.s1n': '10+', 'trust.s1l': 'Jahre Erfahrung',
-    'trust.s2n': '100%', 'trust.s2l': 'Fokus auf kleinere Betriebe',
-    'trust.s3n': '0', 'trust.s3l': 'Buzzwords',
-    'work.label': '04, Projekte', 'work.h2': 'Referenzen.', 'work.sub': 'Software, die wir gebaut haben, und woran wir gerade arbeiten.',
-    'work.demo': 'Live-Demo ↗', 'work.soon': 'Bald verfügbar',
-    'team.label': '05, Über uns', 'team.h2': 'Ein kleines Team, klare Mission.',
-    'team.mbio': 'Ich höre zuerst zu, dann bauen wir. Fast zehn Jahre Selbstständigkeit in verschiedenen Branchen.',
-    'team.dbio': 'Gute Software merkt man nicht an Komplexität, sondern daran, wie einfach sie den Alltag macht.',
-    'partner.label': '06, Partner', 'partner.h2': 'Partner & Netzwerk.', 'partner.note': 'Partner-Logos folgen bald.', 'partner.cta': 'Partner werden',
-    'contact.label': '07, Kontakt', 'contact.h2pre': 'Starten wir ', 'contact.h2accent': 'gemeinsam.',
-    'contact.lead': 'Ein unverbindliches Gespräch über Ihre Herausforderungen und konkrete Potenziale.',
-    'contact.promise': 'Klarheit statt Hype, transparent und auf Augenhöhe.',
-    'contact.respL': 'Antwortzeit', 'contact.respV': 'meist innerhalb von 24 h', 'contact.emailL': 'E-Mail',
-    'form.name': 'Name', 'form.email': 'E-Mail', 'form.company': 'Unternehmen (optional)', 'form.message': 'Ihre Herausforderung oder Ihr Ziel', 'form.submit': 'Nachricht senden',
-  },
-  en: {
-    'meta.title': 'Point4 Studios, From many points, one system',
-    'meta.desc': 'We build software that simplifies processes and actually works day to day. Clear, honest, no hype.',
-    'nav.leistungen': 'Services', 'nav.about': 'About', 'nav.prozess': 'Process', 'nav.cta': 'Book a call',
-    'hero.eyebrow': 'Software Studio',
-    'hero.h1pre': 'From many points, ', 'hero.h1accent': 'one system.',
-    'hero.lead': 'We turn processes, data and tools into software that actually works in everyday use.',
-    'hero.cta1': 'Book a call', 'hero.cta2': 'How we work', 'hero.scrollcue': 'Scroll · the field lives on',
-    'svc.label': '01, Services', 'svc.h2': 'Three levers, one goal.',
-    'svc.1t': 'AI adoption', 'svc.1d': 'Use AI where it brings real value, not because it is trending.',
-    'svc.2t': 'Software development', 'svc.2d': 'Clean architecture and systems that scale and last.',
-    'svc.3t': 'Growth', 'svc.3d': 'Technology that grows measurably, from the first point to the whole system.',
-    'proc.label': '02, Process', 'proc.h2': 'How a project with us works.',
-    'proc.1t': 'Analysis', 'proc.1d': 'We understand your workflows and challenges.',
-    'proc.2t': 'Spot the potential', 'proc.2d': 'We find manual work and needless time-sinks.',
-    'proc.3t': 'Build the solution', 'proc.3d': 'We build tools, automation or web, tailored to you.',
-    'proc.4t': 'Keep improving', 'proc.4d': 'After launch we optimise step by step.',
-    'trust.label': '03, Trust', 'trust.h2': 'What sets us apart.',
-    'trust.1': 'Direct contact with developers, no outsourcing chains.',
-    'trust.2': 'Short paths, fast decisions, direct communication.',
-    'trust.3': 'We know the reality of small and mid-sized businesses, experience, not theory.',
-    'trust.4': 'Technology that stays understandable and you can steer yourself.',
-    'trust.s1n': '10+', 'trust.s1l': 'years of experience',
-    'trust.s2n': '100%', 'trust.s2l': 'focus on smaller businesses',
-    'trust.s3n': '0', 'trust.s3l': 'buzzwords',
-    'work.label': '04, Projects', 'work.h2': 'References.', 'work.sub': 'Software we have built, and what we are working on.',
-    'work.demo': 'Live demo ↗', 'work.soon': 'Coming soon',
-    'team.label': '05, About', 'team.h2': 'A small team, a clear mission.',
-    'team.mbio': 'I listen first, then we build. Almost ten years of self-employment across industries.',
-    'team.dbio': 'Good software shows not in complexity, but in how simple it makes everyday work.',
-    'partner.label': '06, Partners', 'partner.h2': 'Partners & network.', 'partner.note': 'Partner logos coming soon.', 'partner.cta': 'Become a partner',
-    'contact.label': '07, Contact', 'contact.h2pre': 'Let’s start ', 'contact.h2accent': 'together.',
-    'contact.lead': 'A no-obligation conversation about your challenges and concrete potential.',
-    'contact.promise': 'Clarity, not hype, transparent and at eye level.',
-    'contact.respL': 'Response time', 'contact.respV': 'usually within 24 h', 'contact.emailL': 'Email',
-    'form.name': 'Name', 'form.email': 'Email', 'form.company': 'Company (optional)', 'form.message': 'Your challenge or goal', 'form.submit': 'Send message',
+    'meta.title': 'Point4 · Auf den Punkt',
+    'meta.desc':
+      'Point4 ist ein Studio für Web-Software aus Österreich. MVPs, fertige Produkte und Automatisierungen für kleine und mittlere Betriebe — Software, die sich rechnet.',
+    'header.est': 'Österreich · seit 2026',
+    'header.home': 'Point4 Studios – zum Seitenanfang',
+
+    'hero.h1': 'Auf den Punkt',
+    'hero.subPre': 'Point4',
+    'hero.sub':
+      ' ist ein Studio für Web-Software aus Österreich. Wir bauen MVPs, fertige Produkte und Automatisierungen für kleine und mittlere Betriebe — Software, die sich rechnet.',
+    'hero.fair': 'Ein klares Angebot, bevor Sie irgendetwas unterschreiben.',
+
+    'wege.kicker': 'Wo stehen Sie?',
+    'wege.h2': 'Drei Ausgangslagen, drei Wege',
+    'wege.lead':
+      'Wählen Sie Ihre Lage: Die Seite stellt die passende Arbeit nach vorn und richtet den Kontakt darauf aus. Ein zweiter Klick macht die Auswahl rückgängig — gespeichert wird nichts.',
+    'wege.select': 'Auswählen →',
+    'wege.selected': 'Gewählt ✓',
+
+    'arbeit.kicker': 'Arbeit',
+    'arbeit.h2': 'Was wir gebaut haben',
+    'arbeit.tag': 'Passt zu Ihrer Auswahl',
+    'arbeit.problem': 'Problem',
+    'arbeit.loesung': 'Lösung',
+    'arbeit.ergebnis': 'Ergebnis',
+    'arbeit.more': 'Mehr lesen',
+    'arbeit.less': 'Weniger',
+    'arbeit.note':
+      'Werte mit Punktlinie sind Platzhalter aus dem Testbetrieb — sie werden vor dem Launch durch gemessene Zahlen ersetzt. Die Liste ist kurz. Wir sind neu. Beides steht hier mit Absicht.',
+
+    'foerder.kicker': 'Förderungen',
+    'foerder.h2': 'Software, die sich doppelt rechnet',
+    'foerder.lead':
+      'Viele Digitalisierungsprojekte in Österreich sind förderfähig — über Bundes- und Landesprogramme. Welche Töpfe gerade offen sind, ändert sich laufend. Wir prüfen mit Ihnen im Erstgespräch, welche Förderung für Ihr Projekt in Frage kommt, und der Antrag wird vor Projektstart gestellt — so, wie es die Programme verlangen.',
+    'foerder.note':
+      'Kein Anspruch, keine Garantie — aber eine ehrliche Einschätzung, ob und wo es sich lohnt.',
+
+    'wir.kicker': 'Wir',
+    'wir.h2': 'Wer dahintersteckt',
+    'wir.mName': 'Marvin Eder',
+    'wir.mBio':
+      'Ich höre zuerst zu, dann bauen wir. Fast zehn Jahre Selbstständigkeit in verschiedenen Branchen.',
+    'wir.dName': 'Damian Kawalec',
+    'wir.dBio':
+      'Gute Software merkt man nicht an Komplexität, sondern daran, wie einfach sie den Alltag macht.',
+    'wir.trustPre': 'Manchmal ist unsere Einschätzung nach dem ersten Gespräch: ',
+    'wir.trustQuote': '„Das rechnet sich nicht.“',
+    'wir.trustPost': ' Auch das sagen wir — es kostet Sie nichts, es zu hören.',
+    'wir.close': 'Sie sprechen immer mit dem, der baut',
+
+    'kontakt.h2': 'Kommen wir zum Punkt',
+    'kontakt.mailPre': 'oder direkt:',
+    'kontakt.note':
+      'Erstgespräch: 30 Minuten, kostenlos. Danach eine ehrliche Einschätzung und ein klares Angebot — bevor Sie sich festlegen.',
+
+    'footer.line': 'Point4 · Studio für Web-Software · Österreich',
   },
 } as const;
 
 export type UIKey = keyof (typeof ui)['de'];
+
+/** Die drei Einstiege nach Ausgangslage des Besuchers (Abschnitt 2 in CONTENT.md). */
+export type WegKey = 'idee' | 'bau' | 'ablauf';
+
+export const wege: Record<Lang, { key: WegKey; q: string; d: string }[]> = {
+  de: [
+    {
+      key: 'idee',
+      q: '„Ich habe eine Idee.“',
+      d: 'MVP in Wochen: erst prüfen, ob der Markt es will — dann ausbauen. Klein anfangen heißt schneller wissen, ob es trägt.',
+    },
+    {
+      key: 'bau',
+      q: '„Ich will etwas bauen lassen.“',
+      d: 'Produkt oder Website, bis zum laufenden Betrieb: Entwurf, Entwicklung, Wartung — Sie sprechen immer mit dem, der baut.',
+    },
+    {
+      key: 'ablauf',
+      q: '„Dieselbe Arbeit, jede Woche wieder.“',
+      d: 'Daten von Hand von einem System ins andere? Berichte, Rechnungen, Bestände — das kann von selbst laufen.',
+    },
+  ],
+};
+
+/**
+ * Case-Karten (Abschnitt 3 in CONTENT.md). `type` verbindet die Karte mit dem
+ * Weg (idee→mvp, bau→website, ablauf→auto). `ergebnisHtml` darf den
+ * Platzhalter-Span enthalten — Werte VOR Launch durch echte Zahlen ersetzen.
+ */
+export interface CaseEntry {
+  type: 'mvp' | 'website' | 'auto';
+  name: string;
+  typeLabel: string;
+  problem: string;
+  loesung: string;
+  ergebnisHtml: string;
+  detail: string[];
+  demoHtml: string;
+}
+
+export const cases: Record<Lang, CaseEntry[]> = {
+  de: [
+    {
+      type: 'mvp',
+      name: 'MyMove',
+      typeLabel: 'MVP',
+      problem:
+        'Umzüge wurden mit Zetteln, Anrufen und Excel geplant — Termine, Aufgaben, Übergaben an zehn Orten.',
+      loesung: 'Eine Web-App, die alles in eine Liste bringt: wer, was, bis wann.',
+      ergebnisHtml:
+        'In Arbeit seit Frühjahr 2026 — <span class="ph" title="Platzhalter — echte Zahl vor Launch">erste Zahlen aus dem Testbetrieb folgen</span>.',
+      detail: [
+        'Ein MVP kann bewusst nicht alles: erst die Planung, dann der Rest. So wissen wir in Wochen, was die Nutzer wirklich brauchen — nicht in Monaten.',
+        'Gleicher Stack, gleicher Ansatz wie bei allen Projekten: klein anfangen, ehrlich bleiben.',
+      ],
+      demoHtml: 'Demo: offen — nur wenn sie ohne Login läuft.',
+    },
+    {
+      type: 'website',
+      name: 'SoundX',
+      typeLabel: 'Website',
+      problem:
+        'Eine Musik-Investment-Plattform mit einem Konzept, das man beim ersten Besuch verstehen muss — sonst registriert sich niemand.',
+      loesung:
+        'Eine Website mit klarem Markenauftritt: Konzept, Ablauf, Registrierung — ohne Umwege.',
+      ergebnisHtml:
+        '<span class="ph" title="Platzhalter — Kennzahl oder Aussage vor Launch ergänzen">Kennzahl folgt</span> — klar, schnell, bezahlbar.',
+      detail: [
+        'SoundX ist eine junge Plattform aus Österreich: Fans beteiligen sich früh an Musikprojekten, Artists finanzieren Produktion und Tour, ohne die Kontrolle abzugeben. Ein Konzept, das es so noch nicht gibt — die Website muss es in Sekunden erklären.',
+        'Wir haben den Auftritt dafür gebaut: das Modell in vier Schritten, eine klare Marke, Registrierung für den Early Access — auf Deutsch und Englisch.',
+      ],
+      demoHtml:
+        'Demo: die Website selbst — <a href="https://soundx.at" target="_blank" rel="noopener">soundx.at</a>.',
+    },
+  ],
+};
+
+/** CTA-Varianten: folgen dem gewählten Weg (neutral = Default ohne Wahl). */
+export const cta: Record<
+  Lang,
+  Record<'neutral' | WegKey, { line: string; btn: string; subject: string }>
+> = {
+  de: {
+    neutral: {
+      line: 'Kein Formular. Eine E-Mail genügt — wir antworten innerhalb von 48 Stunden.',
+      btn: 'Schreiben Sie uns',
+      subject: 'Anfrage',
+    },
+    idee: {
+      line: 'Erzählen Sie uns die Idee — wir sagen ehrlich, ob ein MVP der richtige erste Schritt ist.',
+      btn: 'Idee schildern',
+      subject: 'Idee',
+    },
+    bau: {
+      line: 'Produkt oder Website — reden wir über Ihr Projekt und was es zum Laufen braucht.',
+      btn: 'Projekt besprechen',
+      subject: 'Projekt',
+    },
+    ablauf: {
+      line: 'Zeigen Sie uns den Ablauf, der die meiste Zeit frisst — wir sagen, ob er sich automatisieren lässt. Und ob es sich rechnet.',
+      btn: 'Ablauf zeigen',
+      subject: 'Ablauf',
+    },
+  },
+};
+
+/** Bestätigung unter der Wege-Liste, mit Sprung zum Ort des Effekts. */
+export const hints: Record<Lang, Record<WegKey, { t: string; a: string; al: string }>> = {
+  de: {
+    idee: {
+      t: 'Ausgewählt. MyMove steht unten jetzt vorn — und der Kontakt fragt nach Ihrer Idee.',
+      a: '#arbeit',
+      al: 'Ansehen ↓',
+    },
+    bau: {
+      t: 'Ausgewählt. SoundX steht unten jetzt vorn — und der Kontakt fragt nach Ihrem Projekt.',
+      a: '#arbeit',
+      al: 'Ansehen ↓',
+    },
+    ablauf: {
+      t: 'Ausgewählt. Eine Automatisierungs-Referenz folgt in Kürze — der Kontakt fragt nach Ihrem Ablauf.',
+      a: '#kontakt',
+      al: 'Zum Kontakt ↓',
+    },
+  },
+};

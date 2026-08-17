@@ -1,0 +1,30 @@
+---
+// Rasterband „aus vielen Punkten": statisches Punktraster auf der Naht Hero → Wege.
+---
+<div class="raster" aria-hidden="true">
+  <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <defs>
+      <pattern id="p4dots" width="11" height="11" patternUnits="userSpaceOnUse">
+        <circle cx="1.6" cy="1.6" r="1.05" fill="#F3F3F1" />
+      </pattern>
+      <linearGradient id="p4v" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0" />
+        <stop offset=".34" stop-color="#fff" stop-opacity=".34" />
+        <stop offset=".56" stop-color="#fff" stop-opacity="1" />
+        <stop offset=".74" stop-color="#fff" stop-opacity=".52" />
+        <stop offset=".9" stop-color="#fff" stop-opacity=".14" />
+        <stop offset="1" stop-color="#fff" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="p4h" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="1" />
+        <stop offset=".46" stop-color="#fff" stop-opacity=".62" />
+        <stop offset="1" stop-color="#fff" stop-opacity=".08" />
+      </linearGradient>
+      <mask id="p4mv"><rect width="1440" height="320" fill="url(#p4v)" /></mask>
+      <mask id="p4mh"><rect width="1440" height="320" fill="url(#p4h)" /></mask>
+    </defs>
+    <g mask="url(#p4mv)"><g mask="url(#p4mh)">
+      <rect width="1440" height="320" fill="url(#p4dots)" opacity=".34" />
+    </g></g>
+  </svg>
+</div>

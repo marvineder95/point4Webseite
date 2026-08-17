@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point4 · Auf den Punkt</title>
+<meta name="description" content="Point4 ist ein Studio für Web-Software aus Österreich. Wir helfen kleinen und mittleren Betrieben, manuelle Arbeit loszuwerden — mit Web-Apps, Websites und Automatisierung, die sich rechnen.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,401,500,501&f[]=switzer@400,401,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ————————————————————————————————————————
+   POINT4 · Variant B "Editorial"
+   Eine Seite. Eine Kropka. — Der Punkt trägt die Erzählung.
+   Zentrierte Spalte; der Punkt verlässt nie den Viewport.
+   ———————————————————————————————————————— */
+:root{
+  --obsidian:#0B0C0E;
+  --bone:#F3F3F1;
+  --ash:#A6A8AC;
+  --slate:#6C6F74;
+  --dim:#54575c;
+  --hairline:rgba(255,255,255,.10);
+  --cobalt:#3B6FD4;
+  --pad:clamp(24px,6vw,104px);
+  --maxw:1140px;
+  /* zentrierte Inhaltsspalte: Padding wächst, bis die Spalte mittig sitzt */
+  --padx:max(var(--pad),calc(50% - (var(--maxw) / 2)));
+  --serif:'Zodiak',Georgia,'Times New Roman',serif;
+  --sans:'Switzer',system-ui,-apple-system,sans-serif;
+  --grotesk:'Space Grotesk',var(--sans);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{
+  background:var(--obsidian);
+  color:var(--bone);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+::selection{background:var(--cobalt);color:var(--bone)}
+a{color:var(--bone)}
+a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
+img,svg{display:block}
+
+/* ——— der Punkt (fixed, JS-gesteuert) ——— */
+#dot{
+  position:fixed;top:0;left:0;width:20px;height:20px;border-radius:50%;
+  box-sizing:border-box;border:.25px solid transparent;
+  background:var(--cobalt);z-index:30;pointer-events:none;
+  will-change:transform;display:none;opacity:0;
+  transition:background-color .45s ease,border-color .45s ease;
+}
+html.motion #dot{display:block}
+
+/* Anker: im statischen Fallback sind sie selbst die Punkte */
+.anchor{
+  display:inline-block;width:.13em;height:.13em;border-radius:50%;
+  background:var(--cobalt);vertical-align:baseline;
+}
+html.motion .anchor{background:transparent}
+h1 .anchor,#cta .anchor{margin-left:.05em}
+
+/* ——— Kopf ——— */
+header{
+  position:absolute;top:0;left:0;right:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:34px var(--padx);
+}
+/* Lockup aus logo-dots.html: vier Punkte (der letzte in Cobalt) + Wordmark */
+.wordmark{
+  display:flex;align-items:center;gap:13px;
+  text-decoration:none;line-height:1;
+}
+.logo-dots{flex:none}
+.wm-text{display:flex;flex-direction:column;gap:2px}
+.wm-name{
+  font-family:var(--grotesk);font-weight:600;font-size:19px;
+  letter-spacing:-.03em;color:var(--bone);
+}
+.wm-sub{
+  font-family:var(--grotesk);font-weight:400;font-size:9.5px;
+  letter-spacing:.32em;text-transform:uppercase;color:var(--ash);
+}
+header .est{font-size:13px;color:var(--slate)}
+
+/* ——— Hero ——— */
+#hero{
+  min-height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 var(--padx);
+}
+#hero h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(4.2rem,10.5vw,11.5rem);
+  line-height:.98;letter-spacing:-.02em;
+}
+#hero h1 .line{display:block;overflow:hidden;padding-bottom:.04em}
+#hero h1 .line-inner{display:inline-block}
+.hero-sub{
+  margin-top:clamp(28px,4vh,52px);
+  max-width:44ch;font-size:clamp(16px,1.25vw,19px);
+  color:var(--ash);
+}
+.hero-sub b{color:var(--bone);font-weight:500}
+
+/* ——— Manifest: der Punkt liest mit (gepinnt, Scrub) ——— */
+#lens{
+  min-height:100dvh;
+  display:flex;align-items:center;
+  padding:10vh var(--padx);
+}
+.lens-stage{
+  position:relative;
+  margin-left:clamp(0px,9vw,200px); /* Asymmetrie als Detail, innerhalb der Spalte */
+  max-width:21ch;
+  z-index:2; /* Text liegt ÜBER dem Punkt, wenn dieser zum Licht wird */
+}
+.lens-text{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.1rem,4.8vw,4.4rem);
+  line-height:1.18;letter-spacing:-.012em;
+}
+.lens-text em{font-style:italic;font-weight:500;color:var(--cobalt);padding-bottom:.05em}
+/* nur mit Motion: Wörter starten gedimmt, der Punkt schaltet sie frei */
+html.motion .lens-text .w{color:var(--dim);transition:color .45s ease}
+html.motion .lens-text .w em{color:inherit}
+html.motion .lens-text .w.read{color:var(--bone)}
+html.motion .lens-text .w.read em{color:var(--cobalt)}
+/* Lens-Duplikat (JS-Klon): voll ausgeleuchteter Text, per clip-path an den Punkt gekoppelt */
+.lens-clip{
+  position:absolute;inset:0;pointer-events:none;
+  -webkit-clip-path:circle(0px at 50% 50%);
+  clip-path:circle(0px at 50% 50%);
+  will-change:clip-path;
+}
+/* im Lichtkegel erscheint der Text in seinem Endzustand (Bone, Kursive in Cobalt) */
+html.motion .lens-clip .w{color:var(--bone)}
+html.motion .lens-clip .w em{color:var(--cobalt)}
+/* im Manifest wird der Punkt zum Ring/Licht HINTER dem Text: zurückhaltend — der Fokus liegt auf dem Text */
+html.motion #dot.lens{
+  z-index:1;
+  background:rgba(59,111,212,.06);
+  border-color:rgba(59,111,212,.35);
+}
+/* die gepinnte Sektion bildet einen eigenen Stacking-Context — sie muss ÜBER dem Lens-Punkt liegen */
+html.motion #lens{position:relative;z-index:2}
+
+/* ——— Arbeit: Index als gepinnte Choreografie ——— */
+section.block{padding:18vh var(--padx)}
+#arbeit{min-height:100svh;padding-top:14vh;padding-bottom:4vh}
+h2{
+  font-family:var(--serif);font-weight:400;font-style:italic;
+  font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:.01em;
+  color:var(--ash);line-height:1.2;padding-bottom:.15em;
+}
+.index{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--hairline)}
+.item{border-bottom:1px solid var(--hairline)}
+.row{
+  display:grid;grid-template-columns:minmax(28px,44px) 1.3fr 1fr auto;
+  gap:clamp(16px,3vw,44px);align-items:baseline;
+  padding:clamp(28px,4.5vh,48px) 0;
+}
+.index > .row{border-bottom:1px solid var(--hairline)}
+.row .no{white-space:nowrap}
+.row .no .anchor{width:10px;height:10px;vertical-align:middle}
+.row .name{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.9rem,3.6vw,3.1rem);letter-spacing:-.015em;line-height:1.05;
+}
+.row .scope{color:var(--ash);font-size:16px}
+.row .status{color:var(--slate);font-size:15px;font-style:italic;font-family:var(--serif);padding-bottom:.1em;transition:color .4s ease}
+.row.next{opacity:.45}
+.item.open .status{color:var(--ash)}
+/* Akkordeon: statisch offen; Motion schließt und scrubbt über grid-template-rows */
+.detail{display:grid;grid-template-rows:1fr}
+html.motion .detail{grid-template-rows:0fr}
+.detail-inner{overflow:hidden;min-height:0}
+.detail-body{
+  display:grid;grid-template-columns:minmax(28px,44px) 1.3fr 1fr auto;
+  gap:clamp(16px,3vw,44px);
+  padding-bottom:clamp(30px,4.5vh,48px);
+}
+.detail-text{grid-column:2 / 4;max-width:52ch;color:var(--ash);font-size:16px;line-height:1.65}
+.detail-text p + p{margin-top:10px}
+.index-note{
+  margin-top:clamp(28px,5vh,52px);
+  color:var(--slate);font-size:16px;max-width:38ch;
+}
+.index-note .dash{font-family:var(--serif);color:var(--cobalt);margin-right:.4em}
+
+/* ——— Was wir bauen: Scroll-Akkordeon (kein Pin) ———
+   dieselbe Grammatik wie überall: offen ist die Zeile, an welcher der Punkt steht */
+#bauen .row{grid-template-columns:minmax(28px,44px) 1fr}
+#bauen .detail-body{grid-template-columns:minmax(28px,44px) 1fr}
+#bauen .detail-text{grid-column:2}
+#bauen .name{font-size:clamp(1.55rem,2.9vw,2.5rem)}
+/* Motion: sanfte Höhen-Animation über grid-template-rows, kein Sprung */
+html.motion #bauen .detail{transition:grid-template-rows .55s cubic-bezier(.25,1,.3,1)}
+html.motion #bauen .item.open .detail{grid-template-rows:1fr}
+
+/* ——— Prozess: gepinnt, der Punkt fährt die Linie linear ab ——— */
+#prozess{
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  padding-top:16vh;padding-bottom:0;
+  /* Inhalt sitzt oben statt zentriert: die Achse ist beim Anfahren früher da,
+     weniger Leere zwischen Arbeit und Prozess */
+}
+#prozess .track{position:relative;height:230px;margin-top:clamp(60px,10vh,120px)}
+.track-line{position:absolute;top:70px;left:0;right:0;height:1px;background:var(--hairline)}
+.station{
+  position:absolute;top:70px;padding-top:28px;width:max-content;max-width:200px;
+  transform:translateX(-50%);text-align:center;
+  color:var(--bone);
+}
+.station .tick{position:absolute;top:-4px;left:50%;width:1px;height:9px;background:var(--cobalt)}
+.station b{display:block;font-weight:500;font-size:16px;color:inherit}
+.station small{display:block;margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--slate)}
+/* Motion: Stationen starten gedimmt, der Punkt schaltet sie beim Passieren frei */
+html.motion .station{color:var(--slate);transition:color .6s ease}
+html.motion .station .tick{background:var(--slate)}
+html.motion .station.on{color:var(--bone)}
+html.motion .station.on .tick{background:var(--cobalt)}
+/* Extra: die Beschreibung entfaltet sich, wenn der Punkt die Station erreicht */
+html.motion .station small{
+  opacity:0;transform:translateY(-5px);
+  clip-path:inset(0 0 100% 0);
+  transition:opacity .5s ease,transform .5s ease,clip-path .5s ease;
+}
+html.motion .station.now small{
+  opacity:1;transform:none;
+  clip-path:inset(-2px -2px -8px -2px); /* etwas Luft für Unterlängen */
+}
+.s0{left:0;transform:none;text-align:left}
+.s0 .tick{left:0}
+.s1{left:33.333%}
+.s2{left:66.667%}
+.s3{left:100%;transform:translateX(-100%);text-align:right}
+.s3 .tick{left:auto;right:0}
+
+/* ——— Wir: rein typografisch, eine Zeile pro Person ——— */
+.people{list-style:none;margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--hairline)}
+.person{
+  display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(16px,3vw,44px);
+  align-items:baseline;padding:clamp(26px,4.5vh,44px) 0;
+  border-bottom:1px solid var(--hairline);
+}
+.person-name{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.6rem,3vw,2.5rem);letter-spacing:-.015em;line-height:1.1;
+}
+.person-line{color:var(--ash);font-size:16px;line-height:1.65;max-width:44ch}
+.wir-close{
+  margin-top:clamp(30px,5vh,56px);
+  font-family:var(--serif);font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.4;
+}
+.wir-close .anchor{width:7px;height:7px;margin-left:.12em}
+
+/* ——— Beweis ——— */
+#beweis .claim{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(2rem,4.4vw,4rem);line-height:1.15;letter-spacing:-.012em;
+  max-width:20ch;margin-top:clamp(36px,6vh,64px);
+}
+#beweis .claim em{font-style:italic;color:var(--cobalt);font-weight:500;padding-bottom:.05em}
+.axis{position:relative;height:90px;margin-top:clamp(60px,10vh,110px)}
+.axis-line{position:absolute;top:52px;left:0;right:0;height:1px;background:var(--hairline)}
+.axis .a0,.axis .a100{position:absolute;top:16px;font-size:14px;color:var(--slate)}
+.axis .a0{left:0}
+.axis .a100{right:0;color:var(--cobalt)}
+.axis .alabel{position:absolute;top:64px;right:0;font-size:13px;color:var(--slate)}
+.beweis-note{margin-top:clamp(32px,5vh,56px);font-size:15px;color:var(--slate);max-width:46ch}
+
+/* ——— Schluss / CTA ——— */
+#cta{
+  min-height:92dvh;display:flex;flex-direction:column;justify-content:center;
+  padding:16vh var(--padx) 10vh;
+}
+#cta h2{all:unset}
+#cta .close{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(3rem,8.5vw,8.5rem);line-height:1.02;letter-spacing:-.02em;
+  display:block;
+}
+#cta .after{margin-top:clamp(32px,6vh,60px);max-width:40ch}
+#cta .after p{color:var(--ash);font-size:17px}
+.mail{
+  display:inline-block;margin-top:26px;
+  font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.2vw,1.8rem);
+  color:var(--bone);text-decoration:none;
+  border-bottom:1px solid var(--cobalt);padding-bottom:6px;
+  transition:color .4s ease;
+}
+.mail:hover{color:var(--cobalt)}
+#cta .after .cta-note{margin-top:clamp(26px,4vh,44px);font-size:15px;color:var(--slate);max-width:46ch}
+
+/* ——— Fuß ——— */
+footer{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:36px var(--padx) 44px;border-top:1px solid var(--hairline);
+  font-size:13.5px;color:var(--slate);
+}
+footer a{color:var(--slate);text-decoration:none}
+footer a:hover{color:var(--bone)}
+
+/* ——— Responsiv ——— */
+@media (max-width:820px){
+  .row{grid-template-columns:28px 1fr auto}
+  .row .scope{display:none}
+  .detail-body{grid-template-columns:28px 1fr}
+  .detail-text{grid-column:2}
+  .station small{display:none}
+  .station b{font-size:14px}
+  .lens-stage{margin-left:0}
+  #prozess .track{height:160px}
+  .person{grid-template-columns:1fr;gap:10px}
+}
+
+/* ——— Reduzierte Bewegung: keine Pins, alles steht, alles ist lesbar ——— */
+@media (prefers-reduced-motion:reduce){
+  #dot{display:none !important}
+  .anchor{background:var(--cobalt) !important}
+  .lens-text,.lens-text .w{color:var(--bone) !important}
+  .lens-text em,.lens-text .w em{color:var(--cobalt) !important}
+  .detail{grid-template-rows:1fr !important}
+  .station{color:var(--bone) !important}
+  .station .tick{background:var(--cobalt) !important}
+}
+</style>
+</head>
+<body>
+
+<div id="dot" aria-hidden="true"></div>
+
+<header>
+  <a class="wordmark" href="#hero" aria-label="Point4 Studios – zum Seitenanfang">
+    <!-- Geometrie 1:1 aus logo-dots.html (Lockup A, viewBox 0 0 92 24), nur skaliert -->
+    <svg class="logo-dots" width="50" height="13" viewBox="0 0 92 24" aria-hidden="true" focusable="false">
+      <circle cx="10" cy="12" r="7" fill="#3B6FD4"/>
+      <circle cx="34" cy="12" r="7" fill="#F3F3F1"/>
+      <circle cx="58" cy="12" r="7" fill="#F3F3F1"/>
+      <circle cx="82" cy="12" r="7" fill="#F3F3F1"/>
+    </svg>
+    <span class="wm-text">
+      <span class="wm-name">Point4</span>
+      <span class="wm-sub">Studios</span>
+    </span>
+  </a>
+  <span class="est">Österreich, seit 2026</span>
+</header>
+
+<main>
+
+  <!-- 1 · HERO: der Punkt ist der Satzpunkt -->
+  <section id="hero">
+    <h1>
+      <span class="line"><span class="line-inner">Auf den</span></span>
+      <span class="line"><span class="line-inner">Punkt<span class="anchor" id="a-hero" aria-hidden="true"></span></span></span>
+    </h1>
+    <p class="hero-sub"><b>Point4</b> ist ein neues Studio für Web-Software aus Österreich. Wir helfen kleinen und mittleren Betrieben, manuelle Arbeit loszuwerden — mit Software, die sich rechnet.</p>
+  </section>
+
+  <!-- 2 · MANIFEST: der Punkt liest den Text mit (gepinnt) -->
+  <section id="lens" aria-label="Haltung">
+    <div class="lens-stage">
+      <p class="lens-text" id="manifest">Automatisierung muss keine Millionen kosten. Nur am richtigen <em>Punkt</em> ansetzen.</p>
+    </div>
+  </section>
+
+  <!-- 3 · WAS WIR BAUEN: drei Fragen aus dem Betriebsalltag, Antworten auf Klick (kein Pin) -->
+  <section id="bauen" class="block">
+    <h2 class="reveal">Was wir bauen</h2>
+    <div class="index reveal">
+      <div class="item open" id="b-apps">
+        <div class="row">
+          <span class="no"><span class="anchor" id="a-b1" aria-hidden="true"></span></span>
+          <span class="name">Angebote entstehen noch in Excel?</span>
+        </div>
+        <div class="detail" id="b-apps-detail">
+          <div class="detail-inner">
+            <div class="detail-body">
+              <div class="detail-text">
+                <p>Interne Web-Apps: Abläufe, Lager, Angebote — ein Werkzeug statt fünf Dateien.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="item" id="b-web">
+        <div class="row">
+          <span class="no"><span class="anchor" id="a-b2" aria-hidden="true"></span></span>
+          <span class="name">Die Website bringt keine Anfragen?</span>
+        </div>
+        <div class="detail" id="b-web-detail">
+          <div class="detail-inner">
+            <div class="detail-body">
+              <div class="detail-text">
+                <p>Websites, die man findet, versteht — und denen man schreibt.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="item" id="b-auto">
+        <div class="row">
+          <span class="no"><span class="anchor" id="a-b3" aria-hidden="true"></span></span>
+          <span class="name">Dieselbe Arbeit, jedes Monat wieder?</span>
+        </div>
+        <div class="detail" id="b-auto-detail">
+          <div class="detail-inner">
+            <div class="detail-body">
+              <div class="detail-text">
+                <p>Automatisierung: Berichte, Rechnungen, Übertragungen — das läuft von selbst.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · ARBEIT: gepinnter Index, Zeilen öffnen sich nacheinander -->
+  <section id="arbeit" class="block">
+    <h2 class="reveal">Arbeit</h2>
+    <div class="index reveal">
+      <div class="item" id="item-mymove">
+        <div class="row">
+          <span class="no"><span class="anchor" id="a-p1" aria-hidden="true"></span></span>
+          <span class="name">MyMove</span>
+          <span class="scope">Web-App</span>
+          <span class="status">in Arbeit</span>
+        </div>
+        <div class="detail">
+          <div class="detail-inner">
+            <div class="detail-body">
+              <div class="detail-text">
+                <p>Eine Web-App, die Umzüge plant: Termine, Aufgaben, Übergaben — eine Liste statt zehn Zettel.</p>
+                <p>TypeScript, PostgreSQL, ein Server. Mehr braucht es nicht.</p>
+                <p>In Arbeit seit Frühjahr 2026. Es gibt noch nichts zu zeigen — sobald es das gibt, steht es hier.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="item" id="item-verska">
+        <div class="row">
+          <span class="no"><span class="anchor" id="a-p2" aria-hidden="true"></span></span>
+          <span class="name">Verska</span>
+          <span class="scope">Web-App für Bestandsverwaltung</span>
+          <span class="status">in Arbeit</span>
+        </div>
+        <div class="detail">
+          <div class="detail-inner">
+            <div class="detail-body">
+              <div class="detail-text">
+                <p>Bestandsverwaltung für einen kleinen Betrieb: Artikel anlegen, Bestände buchen, Bestellungen im Blick.</p>
+                <p>Gleicher Stack wie MyMove, gleiche Haltung: klein anfangen, ehrlich bleiben.</p>
+                <p>Die Software läuft intern im Testbetrieb. Live geht sie, sobald sie zuverlässig ist.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row next">
+        <span class="no"></span>
+        <span class="name">folgt</span>
+        <span class="scope"></span>
+        <span class="status">offen</span>
+      </div>
+    </div>
+    <p class="index-note reveal"><span class="dash">—</span>Die Liste ist kurz. Wir sind neu. Beides steht hier mit Absicht.</p>
+  </section>
+
+  <!-- 5 · PROZESS: gepinnt, der Punkt fährt die Linie ab -->
+  <section id="prozess" class="block">
+    <h2 class="reveal">Prozess</h2>
+    <div class="track" aria-label="Vier Schritte: Zuhören, Entwurf, Bau, Betrieb">
+      <div class="track-line"></div>
+      <div class="station s0"><span class="tick"></span><b>Zuhören</b><small>Erstgespräch: 30 Minuten, kostenlos. Erst verstehen, dann anbieten.</small></div>
+      <div class="station s1"><span class="tick"></span><b>Entwurf</b><small>Wenige Skizzen, eine klare Entscheidung. Danach kennen Sie den Preis — fix, nicht geschätzt.</small></div>
+      <div class="station s2"><span class="tick"></span><b>Bau</b><small>Kleine Schritte, sauberer Code.</small></div>
+      <div class="station s3"><span class="tick"></span><b>Betrieb</b><small>Wir bleiben, wenn es live ist.</small></div>
+    </div>
+  </section>
+
+  <!-- 6 · WIR: die Leute hinter der Arbeit — rein typografisch -->
+  <section id="wir" class="block">
+    <h2 class="reveal">Wir</h2>
+    <ul class="people reveal">
+      <li class="person">
+        <span class="person-name">Marvin Eder</span>
+        <p class="person-line">Ich höre zuerst zu, dann bauen wir. Fast zehn Jahre Selbstständigkeit in verschiedenen Branchen.</p>
+      </li>
+      <li class="person">
+        <span class="person-name">Damian Kawalec</span>
+        <p class="person-line">Gute Software merkt man nicht an Komplexität, sondern daran, wie einfach sie den Alltag macht.</p>
+      </li>
+    </ul>
+    <p class="wir-close reveal">Sie sprechen immer mit dem, der baut<span class="anchor" id="a-wir" aria-hidden="true"></span></p>
+  </section>
+
+  <!-- 7 · BEWEIS: diese Seite, gemessen -->
+  <section id="beweis" class="block">
+    <h2 class="reveal">Beweis</h2>
+    <p class="claim reveal">Keine geliehenen Logos. Diese Seite ist unser <em>erstes</em> Projekt.</p>
+    <div class="axis reveal" aria-hidden="true">
+      <span class="a0">0</span>
+      <span class="a100">100</span>
+      <div class="axis-line"></div>
+      <span class="alabel">Lighthouse-Performance</span>
+    </div>
+    <p class="beweis-note reveal">Keine Zahlenwand, kein Zähler. Öffnen Sie die Messwerkzeuge Ihres Browsers und prüfen Sie diese Seite selbst — dafür ist sie da.</p>
+  </section>
+
+  <!-- 8 · SCHLUSS: der Punkt landet -->
+  <section id="cta">
+    <h2><span class="close reveal">Kommen wir<br>zum Punkt<span class="anchor" id="a-cta" aria-hidden="true"></span></span></h2>
+    <div class="after reveal">
+      <p>Kein Formular. Eine E-Mail genügt, wir antworten innerhalb von 48 Stunden.</p>
+      <a class="mail" href="mailto:kontakt@point4studios.at">kontakt@point4studios.at</a>
+      <p class="cta-note">Erstgespräch kostenlos. Danach eine ehrliche Einschätzung — auch wenn sie ‚braucht ihr nicht‘ lautet.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Point4, Studio für Web-Software, Österreich</span>
+  <span>© 2026</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  var libsOK = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && typeof Lenis !== 'undefined';
+  if(!motionOK || !libsOK){
+    document.documentElement.classList.add('static');
+    return; // statischer Fallback: keine Pins, Anker sichtbar, Akkordeons offen, Manifest voll lesbar
+  }
+
+  window.addEventListener('load', function(){
+    document.documentElement.classList.add('motion');
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ——— Lenis: literarisches Tempo, sauber mit ScrollTrigger verzahnt ——— */
+    var lenis = new Lenis({
+      duration: 1.4,
+      easing: function(t){ return 1 - Math.pow(1 - t, 3); },
+      smoothWheel: true
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    /* ——— Elemente ——— */
+    var dot       = document.getElementById('dot');
+    var aHero     = document.getElementById('a-hero');
+    var aP1       = document.getElementById('a-p1');
+    var aP2       = document.getElementById('a-p2');
+    var aWir      = document.getElementById('a-wir');
+    var aCta      = document.getElementById('a-cta');
+    var manifest  = document.getElementById('manifest');
+    var trackLine = document.querySelector('.track-line');
+    var axisLine  = document.querySelector('.axis-line');
+    var stations  = Array.prototype.slice.call(document.querySelectorAll('.station'));
+    var item1     = document.getElementById('item-mymove');
+    var item2     = document.getElementById('item-verska');
+    var d1        = item1.querySelector('.detail');
+    var d2        = item2.querySelector('.detail');
+
+    /* ——— Bauen: Scroll-Akkordeon — offen ist die Zeile, an welcher der Punkt steht.
+       Dieselbe Grammatik wie in Arbeit und Prozess, nur ohne Pin. ——— */
+    var bItems = Array.prototype.slice.call(document.querySelectorAll('#bauen .item'));
+    var bauenAnchor = bItems[0].querySelector('.anchor');
+    function updateBauen(){
+      var line = window.innerHeight * 0.45, best = 0, bd = Infinity;
+      for(var i = 0; i < bItems.length; i++){
+        var r = bItems[i].querySelector('.row').getBoundingClientRect();
+        var d = Math.abs(r.top + r.height / 2 - line);
+        if(d < bd){ bd = d; best = i; }
+      }
+      for(var j = 0; j < bItems.length; j++){
+        bItems[j].classList.toggle('open', j === best);
+      }
+      bauenAnchor = bItems[best].querySelector('.anchor');
+    }
+
+    /* ——— Manifest: Wörter einwickeln (nur mit Motion; statisch bleibt der Text pur) ——— */
+    Array.prototype.slice.call(manifest.childNodes).forEach(function(node){
+      if(node.nodeType === 3){
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function(part){
+          if(!part) return;
+          if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); return; }
+          var s = document.createElement('span');
+          s.className = 'w';
+          s.textContent = part;
+          frag.appendChild(s);
+        });
+        manifest.replaceChild(frag, node);
+      } else if(node.nodeType === 1){
+        var w = document.createElement('span');
+        w.className = 'w';
+        manifest.replaceChild(w, node);
+        w.appendChild(node);
+      }
+    });
+    var words = Array.prototype.slice.call(manifest.querySelectorAll('.w'));
+
+    /* Lens-Duplikat: identischer Klon über dem Manifest, voll hell, per clip-path beschnitten.
+       Er wird NACH dem Wort-Wrapping geklont — identischer Umbruch, identische Geometrie. */
+    var clip = manifest.cloneNode(true);
+    clip.removeAttribute('id');
+    clip.className = 'lens-text lens-clip';
+    clip.setAttribute('aria-hidden', 'true');
+    manifest.parentNode.appendChild(clip);
+
+    /* Punktgröße im Manifest: ca. 1,3 Zeilenhöhen — Spotlight statt Satzzeichen */
+    var lensD = 72;
+    function measureLens(){
+      var lh = parseFloat(getComputedStyle(manifest).lineHeight);
+      if(lh) lensD = lh * 1.3;
+    }
+    measureLens();
+    window.addEventListener('resize', measureLens);
+
+    /* ——— Pins ——— */
+    var pinLens = ScrollTrigger.create({
+      trigger: '#lens', start: 'top top', end: '+=95%', pin: true, anticipatePin: 1
+    });
+
+    /* Arbeit: Scrub-Timeline öffnet/schließt die Zeilen (grid-template-rows, kein Layout-Sprung) */
+    var tlArbeit = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#arbeit', start: 'top top', end: '+=150%',
+        pin: true, scrub: true, anticipatePin: 1
+      }
+    });
+    tlArbeit
+      .fromTo(d1, { gridTemplateRows: '0fr' }, { gridTemplateRows: '1fr', duration: .24, ease: 'none' }, .06)
+      .fromTo(d1, { gridTemplateRows: '1fr' }, { gridTemplateRows: '0fr', duration: .14, ease: 'none' }, .40)
+      .fromTo(d2, { gridTemplateRows: '0fr' }, { gridTemplateRows: '1fr', duration: .24, ease: 'none' }, .56)
+      .fromTo(d2, { gridTemplateRows: '1fr' }, { gridTemplateRows: '0fr', duration: .14, ease: 'none' }, .86);
+    var pinArbeit = tlArbeit.scrollTrigger;
+
+    var pinProzess = ScrollTrigger.create({
+      trigger: '#prozess', start: 'top top', end: '+=115%', pin: true, anticipatePin: 1
+    });
+
+    /* ——— Übergangs-Trigger: lückenlose Kette, damit der Punkt nie ziellos ist ——— */
+    function mkST(sel, start, end){
+      return ScrollTrigger.create({ trigger: sel, start: start, end: end });
+    }
+    var stLensPre    = mkST('#lens',    'top 75%',    'top top');
+    var stBauenPre   = mkST('#bauen',   'top bottom', 'top 65%');
+    var stBauen      = mkST('#bauen',   'top 65%',    'bottom top');
+    var stArbeitPre  = mkST('#arbeit',  'top 75%',    'top top');
+    /* pre erst ab 70%: der Punkt bleibt länger bei der letzten Arbeit-Zeile
+       und fährt mit ihr hoch, statt früh allein im Leeren zu warten */
+    var stProzessPre = mkST('#prozess', 'top 70%', 'top top');
+    var stWirPre     = mkST('#wir',     'top bottom', 'top 70%');
+    var stWir        = mkST('#wir',     'top 70%',    'bottom 45%');
+    var stBeweis     = mkST('#beweis',  'top 78%',    'center 42%');
+    var stCta        = mkST('#cta',     'top 88%',    'top 25%');
+
+    /* Prozess-Fahrt: tote Zone am Pin-Anfang (die Achse steht erst still, DANN fährt
+       der Punkt los — zwei Schläge statt einem), danach strikt linear, kein Easing */
+    function prozessRide(){
+      var p = pinProzess.progress;
+      if(p <= 0) return 0;
+      var r = (p - 0.08) / 0.92;
+      return r < 0 ? 0 : (r > 1 ? 1 : r);
+    }
+
+    /* ——— Zielpunkte ——— */
+    function center(el){
+      var r = el.getBoundingClientRect();
+      return { x: r.left + r.width/2, y: r.top + r.height/2, d: Math.max(r.width, 6) };
+    }
+    function linePoint(el, p, d){
+      var r = el.getBoundingClientRect();
+      return { x: r.left + r.width * p, y: r.top + r.height/2, d: d };
+    }
+    function wordIndex(){
+      var lp = pinLens.progress;
+      if(lp <= 0) return 0;
+      return Math.min(words.length - 1, Math.floor(lp / 0.92 * words.length));
+    }
+
+    /* Reihenfolge: von unten nach oben — spätere Sektionen gewinnen.
+       Bauen und Wir sind nicht gepinnt: dort bleibt „pre" aktiv, bis der Anker
+       selbst über die Wartelinie (~70% Höhe) steigt — der Punkt taucht nie ab. */
+    function getTarget(){
+      if(stCta.progress > 0)     return { mode:'cta',     t: center(aCta) };
+      if(stBeweis.progress > 0)  return { mode:'beweis',  t: linePoint(axisLine, Math.min(1, stBeweis.progress * 1.05), 14) };
+      if(stWir.progress > 0 || stWirPre.progress > 0){
+        var tw = center(aWir);
+        return { mode:'wir', pre: stWir.progress <= 0 || tw.y > window.innerHeight * 0.70, t: tw };
+      }
+      if(pinProzess.progress > 0 || stProzessPre.progress > 0)
+        /* deep: der Punkt fängt die einfahrende Achse früh und fährt mit ihr hoch —
+           kein Aufspringen im Moment des Pins */
+        return { mode:'prozess', pre: pinProzess.progress <= 0, deep: true, t: linePoint(trackLine, prozessRide(), 14) };
+      if(pinArbeit.progress > 0 || stArbeitPre.progress > 0)
+        return { mode:'arbeit',  pre: pinArbeit.progress <= 0, t: center(pinArbeit.progress < 0.5 ? aP1 : aP2) };
+      if(stBauen.progress > 0 || stBauenPre.progress > 0){
+        var tb = center(bauenAnchor);
+        return { mode:'bauen', pre: stBauen.progress <= 0 || tb.y > window.innerHeight * 0.70, t: tb };
+      }
+      if(pinLens.progress > 0 || stLensPre.progress > 0){
+        /* Spotlight: der Punkt wächst auf ~1,3 Zeilenhöhen und zentriert sich auf dem Wort */
+        var r = words[wordIndex()].getBoundingClientRect();
+        return { mode:'lens', pre: pinLens.progress <= 0, t: { x: r.left + r.width/2, y: r.top + r.height/2, d: lensD } };
+      }
+      return { mode:'hero', t: center(aHero) };
+    }
+
+    /* Sicherheitsnetz: das Ziel bleibt immer im Viewport.
+       In Anfahrts-Phasen (pre) taucht der Punkt nicht bis zum unteren Rand ab —
+       er wartet bei ~70% Höhe, statt zu „bouncen". */
+    function clampToViewport(t, pre, deep){
+      var m = 28;
+      /* deep: tiefer warten dürfen (Achse einfangen), sonst Wartelinie bei ~70% */
+      var mb = pre ? Math.max(m, window.innerHeight * (deep ? 0.18 : 0.30)) : m;
+      t.x = Math.max(m, Math.min(window.innerWidth  - m, t.x));
+      t.y = Math.max(m, Math.min(window.innerHeight - mb, t.y));
+      return t;
+    }
+
+    /* ——— Render-Loop: eine Kropka, mit Trägheit (reiner Lerp, kein Overshoot) ——— */
+    var startP = center(aHero);
+    var pos = { x: startP.x, y: startP.y, d: startP.d };
+    var intro = { o: 0 };
+    var lensOn = false;
+    gsap.to(intro, { o: 1, duration: 1.1, delay: 1.15, ease: 'power2.out' });
+
+    gsap.ticker.add(function(time){
+      if(stBauen.progress > 0 || stBauenPre.progress > 0) updateBauen();
+      var g = getTarget();
+      clampToViewport(g.t, g.pre, g.deep);
+      /* in gepinnten Phasen reagiert der Punkt straffer (kürzere Pins, schnellerer Scroll) */
+      var k = 0.085;
+      if(g.mode === 'lens') k = 0.16;
+      else if(g.mode === 'arbeit' || g.mode === 'prozess') k = 0.14;
+      else if(g.mode === 'bauen') k = 0.12; /* folgt dem Akkordeon weich, aber ohne Nachhinken */
+      pos.x += (g.t.x - pos.x) * k;
+      pos.y += (g.t.y - pos.y) * k;
+      pos.d += (g.t.d - pos.d) * k;
+
+      /* Atmen: nur wenn der Punkt ein Satzzeichen ist */
+      var breathe = (g.mode === 'hero' || g.mode === 'wir' || g.mode === 'cta') ? (1 + 0.05 * Math.sin(time * 1.7)) : 1;
+      var d = Math.max(pos.d * breathe, 2);
+
+      dot.style.opacity = intro.o.toFixed(3);
+      dot.style.transform = 'translate3d(' + (pos.x - 10) + 'px,' + (pos.y - 10) + 'px,0) scale(' + (d / 20) + ')';
+
+      /* Lens: Punkt als Licht HINTER dem Text; das Duplikat zeigt den beleuchteten Ausschnitt */
+      if((g.mode === 'lens') !== lensOn){
+        lensOn = g.mode === 'lens';
+        dot.classList.toggle('lens', lensOn);
+        if(!lensOn) clip.style.clipPath = 'circle(0px at 50% 50%)';
+      }
+      if(lensOn){
+        var cr = clip.getBoundingClientRect();
+        clip.style.clipPath = 'circle(' + (d / 2).toFixed(1) + 'px at ' +
+          (pos.x - cr.left).toFixed(1) + 'px ' + (pos.y - cr.top).toFixed(1) + 'px)';
+      }
+
+      /* Manifest: gelesene Wörter aufhellen */
+      var lp = pinLens.progress;
+      var idx = lp <= 0 ? -1 : Math.min(words.length - 1, Math.floor(lp / 0.92 * words.length));
+      for(var i = 0; i < words.length; i++){
+        words[i].classList.toggle('read', i <= idx);
+      }
+
+      /* Arbeit: offene Zeile markieren */
+      var pa = pinArbeit.progress;
+      item1.classList.toggle('open', pa > 0.04 && pa < 0.5);
+      item2.classList.toggle('open', pa >= 0.5 && pa < 0.96);
+
+      /* Prozess: Stationen schalten frei, wenn der Punkt sie passiert */
+      var pp = prozessRide();
+      /* „now": die Station, an der der Punkt gerade steht — ihre Beschreibung entfaltet sich */
+      var cur = (pp > 0 && pp < 1) ? Math.round(pp * 3) : -1;
+      for(var j = 0; j < stations.length; j++){
+        stations[j].classList.toggle('on', pp > 0 && pp >= (j / 3) - 0.02);
+        stations[j].classList.toggle('now', j === cur);
+      }
+    });
+
+    /* ——— Eintritte: langsam, weich, editorial ——— */
+    gsap.fromTo('#hero .line-inner',
+      { yPercent: 112 },
+      { yPercent: 0, duration: 1.7, ease: 'expo.out', stagger: 0.16, delay: 0.25 });
+    gsap.fromTo('.hero-sub',
+      { autoAlpha: 0, y: 22 },
+      { autoAlpha: 1, y: 0, duration: 1.3, ease: 'power2.out', delay: 1.0 });
+
+    gsap.utils.toArray('.reveal').forEach(function(el){
+      gsap.fromTo(el,
+        { autoAlpha: 0, y: 30 },
+        { autoAlpha: 1, y: 0, duration: 1.5, ease: 'expo.out',
+          scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
+    });
+
+    /* Nach dem Font-Swap: Pin-Positionen und Lens-Größe neu messen */
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(function(){ measureLens(); ScrollTrigger.refresh(); });
+    }
+  });
+})();
+</script>
+</body>
+</html>

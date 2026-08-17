@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point4. Software, die sitzt.</title>
+<meta name="description" content="Point4 ist ein kleines Studio für Web-Software aus Österreich. Zwei Entwickler, kurze Wege, ehrliche Aussagen zu Aufwand und Preis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%233B6FD4'/%3E%3C/svg%3E">
+
+<!-- Fonts: Cabinet Grotesk (Display) + General Sans (Text), Fontshare -->
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&amp;f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --obsidian:#0B0C0E;
+  --graphite:#121316;
+  --bone:#F3F3F1;
+  --ash:#A6A8AC;
+  --slate:#6C6F74;
+  --hairline:rgba(255,255,255,.10);
+  --cobalt:#3B6FD4;
+  --display:'Cabinet Grotesk',system-ui,sans-serif;
+  --text:'General Sans',system-ui,sans-serif;
+  --pad:clamp(24px,5vw,72px);
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-width:thin;scrollbar-color:var(--slate) var(--obsidian)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{
+  background:var(--obsidian);
+  color:var(--bone);
+  font-family:var(--text);
+  font-weight:400;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--cobalt);color:var(--bone)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:700}
+
+.wrap{max-width:1320px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ============ THE DOT ============ */
+#dot{
+  position:fixed;top:0;left:0;
+  width:100px;height:100px;border-radius:50%;
+  background:var(--cobalt);
+  z-index:20;pointer-events:none;opacity:0;
+  will-change:transform;
+  box-shadow:0 0 30px rgba(59,111,212,.30);
+}
+html:not(.dot-live) #dot{display:none}
+
+/* Static anchors: visible cobalt dots when the engine is off (no JS / reduced motion) */
+.anchor{display:inline-block;border-radius:50%;background:var(--cobalt);vertical-align:baseline}
+html.dot-live .anchor{background:transparent;box-shadow:none}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px var(--pad) 30px;
+  background:linear-gradient(rgba(11,12,14,.92) 40%,transparent);
+  pointer-events:none;
+}
+.nav a{pointer-events:auto}
+.nav .wm{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.nav .contact{
+  font-size:14px;font-weight:500;color:var(--ash);text-decoration:none;
+  border-bottom:1px solid var(--hairline);padding-bottom:3px;
+  transition:color .2s ease,border-color .2s ease;
+}
+.nav .contact:hover{color:var(--bone);border-color:var(--cobalt)}
+
+/* ============ SECTION CHROME ============ */
+.sec-head{
+  display:flex;align-items:baseline;gap:20px;
+  border-top:1px solid var(--hairline);
+  padding-top:18px;margin-bottom:clamp(48px,8vh,96px);
+}
+.sec-head .no{font-size:12px;font-weight:500;color:var(--slate);letter-spacing:.08em;min-width:32px}
+.sec-head h2{font-size:clamp(32px,4.6vw,64px);letter-spacing:-.03em;line-height:1}
+section{padding:clamp(96px,16vh,180px) 0}
+
+/* ============ 01 HERO ============ */
+#s-hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 clamp(48px,9vh,110px)}
+#s-hero h1{
+  font-weight:800;
+  font-size:clamp(58px,10.6vw,196px);
+  line-height:.94;
+  letter-spacing:-.03em;
+}
+.hl-mask{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hl{display:inline-block}
+#s-hero h1 .indent{padding-left:.9em}
+#a-hero{width:.13em;height:.13em;margin-left:.03em}
+.hero-foot{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
+  margin-top:clamp(36px,6vh,72px);
+}
+.hero-foot .no{font-size:12px;color:var(--slate);letter-spacing:.08em}
+.sub{
+  color:var(--ash);font-size:clamp(16px,1.4vw,19px);line-height:1.55;
+  max-width:38ch;text-align:left;
+}
+.sub strong{color:var(--bone);font-weight:500}
+
+/* ============ 02 ARBEIT (Index) ============ */
+#s-arbeit .lead-line{color:var(--ash);max-width:44ch;margin-bottom:clamp(40px,6vh,72px)}
+.idx{border-top:1px solid var(--hairline)}
+.row{
+  display:grid;
+  grid-template-columns:64px 44px 1.2fr .9fr 140px;
+  align-items:center;gap:24px;
+  padding:clamp(26px,4vh,42px) 0;
+  border-bottom:1px solid var(--hairline);
+}
+.row .mark{width:10px;height:10px;justify-self:start}
+.row .idx-no{font-size:13px;color:var(--slate);font-weight:500}
+.row .name{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.2vw,46px);letter-spacing:-.025em;line-height:1}
+.row .scope{color:var(--ash);font-size:15px}
+.row .status{font-size:13px;font-weight:500;color:var(--bone);justify-self:end;text-align:right}
+.row.next{color:var(--slate)}
+.row.next .name{color:var(--slate)}
+.row.next .status{color:var(--slate)}
+.row.next .mark{visibility:hidden}
+#a-work{display:inline-block;border-radius:50%}
+
+/* ============ 03 PROZESS ============ */
+.proc-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+.proc-note{color:var(--ash);max-width:34ch}
+.proc{position:relative;padding-left:52px}
+#proc-line{position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--hairline)}
+.step{padding:clamp(26px,4vh,44px) 0}
+.step h3{font-size:clamp(24px,2.8vw,38px);letter-spacing:-.025em;line-height:1.05}
+.step p{color:var(--ash);font-size:16px;max-width:44ch;margin-top:10px}
+.step{transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.step.dim{opacity:.28;transform:translateX(6px)}
+
+/* ============ 04 BEWEIS ============ */
+#s-beweis .claim{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(30px,4.4vw,62px);letter-spacing:-.03em;line-height:1.04;
+  max-width:16ch;
+}
+#s-beweis .claim-sub{color:var(--ash);max-width:46ch;margin-top:22px}
+.metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);
+  margin-top:clamp(48px,8vh,88px);
+}
+.metric{border-top:1px solid var(--hairline);padding-top:20px}
+.metric .val{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(44px,6.5vw,96px);letter-spacing:-.04em;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.metric .val em{font-style:normal;font-size:.42em;font-weight:700;letter-spacing:-.01em;margin-left:.12em;color:var(--ash)}
+.metric .lbl{display:block;margin-top:10px;font-size:13px;color:var(--slate);font-weight:500}
+.axis-zone{margin-top:clamp(56px,10vh,110px)}
+.axis{position:relative;height:1px;background:var(--hairline)}
+.axis .tick{position:absolute;top:-5px;width:1px;height:11px;background:var(--hairline)}
+.axis .tick.t0{left:0}.axis .tick.t50{left:50%}.axis .tick.t100{right:0}
+.axis-lbl{display:flex;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--slate);font-variant-numeric:tabular-nums}
+.axis-lbl .end{color:var(--bone);font-weight:600}
+.measured{margin-top:26px;font-size:13px;color:var(--slate)}
+
+/* ============ 05 KONTAKT ============ */
+#s-kontakt{padding-bottom:0}
+#s-kontakt .cta-line{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(42px,7.6vw,132px);letter-spacing:-.03em;line-height:1;
+}
+#a-cta{width:.13em;height:.13em;margin-left:.03em}
+.mail{
+  display:inline-block;margin-top:clamp(32px,5vh,56px);
+  font-size:clamp(19px,2.2vw,28px);font-weight:500;
+  color:var(--bone);text-decoration:none;
+  border-bottom:1px solid var(--hairline);padding-bottom:6px;
+  transition:border-color .25s ease,color .25s ease;
+}
+.mail:hover{color:var(--cobalt);border-color:var(--cobalt)}
+.answer{margin-top:18px;color:var(--slate);font-size:14px}
+footer{
+  margin-top:clamp(72px,12vh,140px);
+  border-top:1px solid var(--hairline);
+  padding:26px var(--pad) 34px;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+  font-size:13px;color:var(--slate);
+}
+footer a{color:var(--slate);text-decoration:none;border-bottom:1px solid var(--hairline);padding-bottom:2px;transition:color .2s ease}
+footer a:hover{color:var(--bone)}
+
+/* ============ FOCUS / A11Y ============ */
+a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;border-radius:2px}
+
+/* ============ MOBILE ============ */
+@media (max-width:760px){
+  .row{grid-template-columns:40px 28px 1fr 96px;gap:14px}
+  .row .scope{display:none}
+  .proc-grid{grid-template-columns:1fr;gap:28px}
+  .metrics{grid-template-columns:1fr;gap:0}
+  .metric{padding:20px 0 26px}
+  .hero-foot{flex-direction:column;align-items:flex-start;gap:24px}
+  footer{flex-direction:column;align-items:flex-start;gap:10px}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="dot" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="wm" href="#s-hero" aria-label="Point4, zum Anfang">Point4</a>
+  <a class="contact" href="#s-kontakt">Kontakt</a>
+</header>
+
+<main>
+
+  <!-- 01 HERO -->
+  <section id="s-hero">
+    <div class="wrap">
+      <h1>
+        <span class="hl-mask"><span class="hl">Software,</span></span>
+        <span class="hl-mask"><span class="hl indent">die sitzt<span id="a-hero" class="anchor" aria-hidden="true"></span></span></span>
+      </h1>
+      <div class="hero-foot">
+        <span class="no" data-reveal>01</span>
+        <p class="sub" data-reveal>
+          <strong>Point4</strong> baut Web-Software. Zwei Entwickler aus Österreich,
+          kurze Wege, ehrliche Aussagen zu Aufwand und Preis.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 ARBEIT -->
+  <section id="s-arbeit">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="no">02</span>
+        <h2>Arbeit</h2>
+      </div>
+      <p class="lead-line" data-reveal>Der Index ist kurz. Wir fangen gerade an, und genau das steht hier auch.</p>
+      <div class="idx" data-reveal>
+        <div class="row">
+          <span class="idx-no">01</span>
+          <span class="mark"><span id="a-work" class="anchor mark" aria-hidden="true"></span></span>
+          <span class="name">Verska</span>
+          <span class="scope">Web-App</span>
+          <span class="status">in Arbeit</span>
+        </div>
+        <div class="row next">
+          <span class="idx-no">02</span>
+          <span class="mark"></span>
+          <span class="name">folgt</span>
+          <span class="scope"></span>
+          <span class="status">offen</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PROZESS -->
+  <section id="s-prozess">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="no">03</span>
+        <h2>Prozess</h2>
+      </div>
+      <div class="proc-grid">
+        <p class="proc-note" data-reveal>Vier Schritte. Kein Framework mit eigenem Namen, nur eine Reihenfolge, die funktioniert.</p>
+        <div class="proc">
+          <div id="proc-line" aria-hidden="true"></div>
+          <div class="step">
+            <h3>Zuhören</h3>
+            <p>Wir verstehen zuerst das Problem. Nicht die Wunschliste.</p>
+          </div>
+          <div class="step">
+            <h3>Entwurf</h3>
+            <p>Ein Konzept, das man lesen kann. Mit Aufwand und Preis.</p>
+          </div>
+          <div class="step">
+            <h3>Bau</h3>
+            <p>Kurze Zyklen. Jede Woche etwas, das Sie anklicken können.</p>
+          </div>
+          <div class="step">
+            <h3>Betrieb</h3>
+            <p>Wir bleiben dran. Software ist nie fertig, aber sie läuft.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 BEWEIS -->
+  <section id="s-beweis">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="no">04</span>
+        <h2>Beweis</h2>
+      </div>
+      <p class="claim" data-reveal>Diese Seite ist unser erstes Projekt.</p>
+      <p class="claim-sub" data-reveal>Keine fremden Logos, keine geliehenen Referenzen. Sie sehen unsere Arbeit gerade an.</p>
+      <div class="metrics">
+        <div class="metric" data-reveal>
+          <span class="val"><span data-count="100" data-dec="0">100</span></span>
+          <span class="lbl">Lighthouse Performance</span>
+        </div>
+        <div class="metric" data-reveal>
+          <span class="val"><span data-count="68" data-dec="0">68</span><em>kB</em></span>
+          <span class="lbl">Gewicht dieser Seite</span>
+        </div>
+        <div class="metric" data-reveal>
+          <span class="val"><span data-count="0.4" data-dec="1">0,4</span><em>s</em></span>
+          <span class="lbl">Ladezeit</span>
+        </div>
+      </div>
+      <div class="axis-zone" data-reveal>
+        <div id="axis-track" class="axis" aria-hidden="true">
+          <span class="tick t0"></span><span class="tick t50"></span><span class="tick t100"></span>
+        </div>
+        <div class="axis-lbl" aria-hidden="true"><span>0</span><span class="end">100</span></div>
+        <p class="measured">Gemessen lokal mit Lighthouse, Stand Juli 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 KONTAKT -->
+  <section id="s-kontakt">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="no">05</span>
+        <h2>Kontakt</h2>
+      </div>
+      <p class="cta-line" data-reveal>Kommen wir zum Punkt<span id="a-cta" class="anchor" aria-hidden="true"></span></p>
+      <a class="mail" href="mailto:kontakt@point4studios.at" data-reveal>kontakt@point4studios.at</a>
+      <p class="answer" data-reveal>Antwort innerhalb eines Werktags.</p>
+    </div>
+    <footer>
+      <span>© 2026 Point4, Österreich</span>
+      <a href="#">Impressum</a>
+    </footer>
+  </section>
+
+</main>
+
+<!-- Libs: GSAP + ScrollTrigger + Lenis via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Static fallback: no JS engine. Anchors stay visible as cobalt dots,
+  // all content is readable, numbers show their final values.
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('dot-live');
+
+  /* ---------- Smooth scroll (Lenis) ---------- */
+  var lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: 0.12 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Anchor links routed through Lenis
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (target && lenis) { e.preventDefault(); lenis.scrollTo(target, { duration: 1.1 }); }
+    });
+  });
+
+  /* ---------- The Dot: one object, five roles ---------- */
+  var dot = document.getElementById('dot');
+  var B = 100; // base diameter in px; role size is expressed as scale = d / B
+  var aHero = document.getElementById('a-hero');
+  var aWork = document.getElementById('a-work');
+  var aCta  = document.getElementById('a-cta');
+  var procLine = document.getElementById('proc-line');
+  var axis = document.getElementById('axis-track');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+
+  var mode = 'hero';
+  var procP = 0;   // 0..1 playhead progress along the process line
+  var proofP = 0;  // 0..1 progress along the 0-100 axis
+
+  // Hero breathing: +-4% scale, slow sine. Weighted in/out so it only
+  // breathes while the dot is a full stop, never while it travels.
+  var breathe = { v: 0.5 };
+  var breatheW = 0;
+  gsap.to(breathe, { v: 1, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+
+  function centerOf(el) {
+    var r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, d: Math.max(r.width, 6) };
+  }
+
+  function target() {
+    var r, p;
+    switch (mode) {
+      case 'work':
+        return centerOf(aWork);
+      case 'process':
+        r = procLine.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + procP * r.height, d: 14 };
+      case 'proof':
+        r = axis.getBoundingClientRect();
+        p = Math.min(proofP / 0.85, 1); // arrives at 100 before the section ends, then holds
+        return { x: r.left + p * r.width, y: r.top + r.height / 2, d: 14 };
+      case 'cta':
+        return centerOf(aCta);
+      default:
+        return centerOf(aHero);
+    }
+  }
+
+  var pos = { x: 0, y: 0, s: 0.001 };
+  var first = true;
+  var K = 0.16; // mechanical, decisive follow
+
+  gsap.ticker.add(function () {
+    var t = target();
+    var ts = t.d / B;
+    if (first) { pos.x = t.x; pos.y = t.y; pos.s = ts; first = false; dot.style.opacity = '1'; }
+    pos.x += (t.x - pos.x) * K;
+    pos.y += (t.y - pos.y) * K;
+    pos.s += (ts - pos.s) * K;
+
+    var wantBreath = (mode === 'hero' || mode === 'cta') ? 1 : 0;
+    breatheW += (wantBreath - breatheW) * 0.05;
+    var bf = 1 + ((breathe.v * 0.08) - 0.04) * breatheW;
+
+    gsap.set(dot, { x: pos.x - B / 2, y: pos.y - B / 2, scale: pos.s * bf });
+
+    // Process: stages switch on as the playhead passes them
+    if (mode === 'process') {
+      for (var i = 0; i < steps.length; i++) {
+        var c = steps[i].getBoundingClientRect();
+        steps[i].classList.toggle('dim', pos.y < c.top + c.height * 0.35);
+      }
+    }
+  });
+
+  /* ---------- Role switching per section ---------- */
+  [
+    ['#s-hero', 'hero'],
+    ['#s-arbeit', 'work'],
+    ['#s-prozess', 'process'],
+    ['#s-beweis', 'proof'],
+    ['#s-kontakt', 'cta']
+  ].forEach(function (m) {
+    ScrollTrigger.create({
+      trigger: m[0], start: 'top 55%', end: 'bottom 55%',
+      onEnter: function () { mode = m[1]; },
+      onEnterBack: function () { mode = m[1]; }
+    });
+  });
+
+  // Playhead progress for Prozess and Beweis
+  ScrollTrigger.create({
+    trigger: '#s-prozess', start: 'top 60%', end: 'bottom 75%',
+    onUpdate: function (self) { procP = self.progress; }
+  });
+  ScrollTrigger.create({
+    trigger: '#s-beweis', start: 'top 60%', end: 'center 40%',
+    onUpdate: function (self) { proofP = self.progress; },
+    onEnter: function () { steps.forEach(function (s) { s.classList.remove('dim'); }); }
+  });
+
+  // Stages start dim; the playhead lights them up
+  steps.forEach(function (s) { s.classList.add('dim'); });
+
+  /* ---------- Hero intro: masked line rise ---------- */
+  gsap.from('.hl', {
+    yPercent: 112, duration: 0.9, ease: 'power4.out', stagger: 0.09, delay: 0.15
+  });
+
+  /* ---------- Reveals: short, decisive ---------- */
+  gsap.utils.toArray('[data-reveal]').forEach(function (el) {
+    gsap.from(el, {
+      y: 26, autoAlpha: 0, duration: 0.65, ease: 'power4.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+    });
+  });
+
+  /* ---------- Count-ups (Beweis) ---------- */
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var end = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var o = { v: 0 };
+    function render() { el.textContent = o.v.toFixed(dec).replace('.', ','); }
+    render();
+    ScrollTrigger.create({
+      trigger: el, start: 'top 85%', once: true,
+      onEnter: function () {
+        gsap.to(o, { v: end, duration: 1.3, ease: 'power4.out', onUpdate: render });
+      }
+    });
+  });
+
+  /* ---------- Refresh once fonts settle (metrics move) ---------- */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  }
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>

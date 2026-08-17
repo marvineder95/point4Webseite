@@ -1,0 +1,28 @@
+---
+import { type Lang, wege } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const entries = wege[lang];
+---
+<!-- 2 · WEGE: Klick = Deklaration → hebt unten den passenden Case hervor, ändert das CTA -->
+<section id="wege">
+  <p class="kicker">{t('wege.kicker')}</p>
+  <h2>{t('wege.h2')}</h2>
+  <p class="wege-lead">{t('wege.lead')}</p>
+  <div class="wege">
+    {entries.map((w) => (
+      <button class="weg" data-weg={w.key} aria-pressed="false">
+        <span class="weg-mark" aria-hidden="true"></span>
+        <span class="weg-body">
+          <span class="weg-q">{w.q}</span>
+          <span class="weg-d">{w.d}</span>
+        </span>
+        <span class="weg-go">{t('wege.select')}</span>
+      </button>
+    ))}
+  </div>
+  <p class="wege-hint" id="wege-hint" aria-live="polite"></p>
+</section>

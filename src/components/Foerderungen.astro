@@ -1,0 +1,15 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<!-- 3b · FÖRDERUNGEN: kurzes Zwischenwort — Digitalisierungsförderung in Österreich -->
+<section id="foerderungen">
+  <p class="kicker">{t('foerder.kicker')}</p>
+  <h2>{t('foerder.h2')}<span class="dot" aria-hidden="true"></span></h2>
+  <p class="foerder-lead">{t('foerder.lead')}</p>
+  <p class="foerder-note">{t('foerder.note')}</p>
+</section>

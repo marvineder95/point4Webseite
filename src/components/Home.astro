@@ -1,136 +1,106 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from './Nav.astro';
-import DotField from './DotField.astro';
-import Prozess from './Prozess.astro';
-import Portfolio from './Portfolio.astro';
-import { type Lang } from '../i18n/ui';
+import Grain from './Grain.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import RasterBand from './RasterBand.astro';
+import Wege from './Wege.astro';
+import Cases from './Cases.astro';
+import Foerderungen from './Foerderungen.astro';
+import Wir from './Wir.astro';
+import Kontakt from './Kontakt.astro';
+import Footer from './Footer.astro';
+import { type Lang, cta, hints } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const trust = [t('trust.1'), t('trust.2'), t('trust.3'), t('trust.4')];
-const stats = [
-  { n: t('trust.s1n'), l: t('trust.s1l') },
-  { n: t('trust.s2n'), l: t('trust.s2l') },
-  { n: t('trust.s3n'), l: t('trust.s3l') },
-];
+
+// Konfiguration für das Wege-Skript unten (CTA-Varianten + Bestätigungstexte)
+const CTA = cta[lang];
+const HINT = hints[lang];
+const LABELS = {
+  select: t('wege.select'),
+  selected: t('wege.selected'),
+  more: t('arbeit.more'),
+  less: t('arbeit.less'),
+};
 ---
 <Base lang={lang} title={t('meta.title')} description={t('meta.desc')}>
-  <DotField />
-  <Nav lang={lang} />
+  <Grain />
+  <Header lang={lang} />
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="fade"></div>
-    <div class="wrap herotext">
-      <span class="eyebrow mono">{t('hero.eyebrow')}</span>
-      <h1>{t('hero.h1pre')}<span class="accent">{t('hero.h1accent')}</span></h1>
-      <p class="lead">{t('hero.lead')}</p>
-      <div class="cta">
-        <a href="#kontakt" class="pill primary">{t('hero.cta1')} →</a>
-        <a href="#prozess" class="textlink">{t('hero.cta2')}</a>
-      </div>
-    </div>
-  </section>
+  <main>
+    <Hero lang={lang} />
+    <RasterBand />
+    <Wege lang={lang} />
+    <Cases lang={lang} />
+    <Foerderungen lang={lang} />
+    <Wir lang={lang} />
+    <Kontakt lang={lang} />
+  </main>
 
-  <!-- LEISTUNGEN -->
-  <section id="leistungen" class="sec">
-    <div class="scrim"></div>
-    <div class="wrap">
-      <div class="sec-top"><h2>{t('svc.h2')}</h2></div>
-      <div class="idx">
-        <div class="rowi"><span class="rn">01</span><span class="rt">{t('svc.1t')}</span><span class="rd">{t('svc.1d')}</span></div>
-        <div class="rowi"><span class="rn">02</span><span class="rt">{t('svc.2t')}</span><span class="rd">{t('svc.2d')}</span></div>
-        <div class="rowi"><span class="rn">03</span><span class="rt">{t('svc.3t')}</span><span class="rd">{t('svc.3d')}</span></div>
-      </div>
-    </div>
-  </section>
+  <Footer lang={lang} />
 
-  <!-- PROZESS -->
-  <Prozess lang={lang} />
+  <script is:inline define:vars={{ CTA, HINT, LABELS }}>
+    (function () {
+      'use strict';
 
-  <!-- VERTRAUEN -->
-  <section id="vertrauen" class="sec">
-    <div class="scrim"></div>
-    <div class="wrap">
-      <div class="sec-top"><h2>{t('trust.h2')}</h2></div>
-      <ul class="statements">
-        {trust.map((s) => (
-          <li><span class="d"></span><span>{s}</span></li>
-        ))}
-      </ul>
-      <div class="stats">
-        {stats.map((s) => (
-          <div class="stat"><span class="n">{s.n}</span><span class="l mono">{s.l}</span></div>
-        ))}
-      </div>
-    </div>
-  </section>
+      /* ——— Wege: Klick = Deklaration. Zustand nur im URL-Param, kein Cookie. ——— */
+      var wege    = Array.prototype.slice.call(document.querySelectorAll('.weg'));
+      var wegeBox = document.querySelector('.wege');
+      var cases   = document.getElementById('cases');
+      var hint    = document.getElementById('wege-hint');
+      var line    = document.getElementById('cta-line');
+      var btn     = document.getElementById('cta-btn');
+      var btnLbl  = document.getElementById('cta-btn-label');
 
-  <!-- PROJEKTE -->
-  <Portfolio lang={lang} />
+      function apply(weg) {
+        var c = CTA[weg] || CTA.neutral;
+        wege.forEach(function (b) {
+          var on = b.dataset.weg === weg;
+          b.setAttribute('aria-pressed', String(on));
+          b.querySelector('.weg-go').textContent = on ? LABELS.selected : LABELS.select;
+        });
+        if (CTA[weg] && weg !== 'neutral') {
+          cases.setAttribute('data-weg', weg);
+          wegeBox.setAttribute('data-selected', '');
+        } else {
+          cases.removeAttribute('data-weg');
+          wegeBox.removeAttribute('data-selected');
+        }
+        var h = HINT[weg];
+        hint.innerHTML = h
+          ? '<span class="hint-dot" aria-hidden="true"></span>' + h.t + '<a href="' + h.a + '">' + h.al + '</a>'
+          : '';
+        line.textContent   = c.line;
+        btnLbl.textContent = c.btn;
+        btn.href = 'mailto:kontakt@point4studios.at?subject=' + encodeURIComponent(c.subject);
+        var url = new URL(location.href);
+        if (CTA[weg] && weg !== 'neutral') { url.searchParams.set('weg', weg); } else { url.searchParams.delete('weg'); }
+        history.replaceState(null, '', url);
+      }
 
-  <!-- ÜBER UNS -->
-  <section id="about" class="sec">
-    <div class="scrim"></div>
-    <div class="wrap">
-      <div class="sec-top"><h2>{t('team.h2')}</h2></div>
-      <div class="team">
-        <article class="member">
-          <span class="monogram mono">ME</span>
-          <h3>Marvin Eder</h3>
-          <p>{t('team.mbio')}</p>
-          <a class="li" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
-        </article>
-        <article class="member">
-          <span class="monogram mono">DK</span>
-          <h3>Damian Kawalec</h3>
-          <p>{t('team.dbio')}</p>
-          <a class="li" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
-        </article>
-      </div>
-    </div>
-  </section>
+      wege.forEach(function (b) {
+        b.addEventListener('click', function () {
+          apply(b.getAttribute('aria-pressed') === 'true' ? 'neutral' : b.dataset.weg);
+        });
+      });
 
-  <!-- PARTNER -->
-  <section id="partner" class="sec">
-    <div class="scrim"></div>
-    <div class="wrap">
-      <div class="sec-top"><h2>{t('partner.h2')}</h2></div>
-      <div class="partners">
-        <span class="pslot"></span><span class="pslot"></span><span class="pslot"></span><span class="pslot"></span>
-      </div>
-      <div class="partner-foot">
-        <span class="mono">{t('partner.note')}</span>
-        <a href="#kontakt" class="pill ghost">{t('partner.cta')} →</a>
-      </div>
-    </div>
-  </section>
+      /* Ohne Wahl funktioniert alles: neutral ist der Default */
+      apply(new URL(location.href).searchParams.get('weg') || 'neutral');
 
-  <!-- KONTAKT -->
-  <section id="kontakt" class="sec contact">
-    <div class="scrim"></div>
-    <div class="wrap">
-      <div class="contact-grid">
-        <div class="cinfo">
-          <h2 class="chead">{t('contact.h2pre')}<span class="accent">{t('contact.h2accent')}</span></h2>
-          <p class="lead">{t('contact.lead')}</p>
-          <ul class="cmeta">
-            <li><span class="mono">{t('contact.emailL')}</span><a href="mailto:kontakt@point4studios.at">kontakt@point4studios.at</a></li>
-            <li><span class="mono">{t('contact.respL')}</span><span>{t('contact.respV')}</span></li>
-          </ul>
-          <p class="promise">{t('contact.promise')}</p>
-        </div>
-        <form class="cform" action="#" method="post" novalidate>
-          <label><span>{t('form.name')}</span><input type="text" name="name" required /></label>
-          <label><span>{t('form.email')}</span><input type="email" name="email" required /></label>
-          <label><span>{t('form.company')}</span><input type="text" name="company" /></label>
-          <label><span>{t('form.message')}</span><textarea name="message" rows="3" required></textarea></label>
-          <button type="submit" class="pill primary">{t('form.submit')} →</button>
-        </form>
-      </div>
-    </div>
-  </section>
+      /* ——— Cases: Aufklappen auf Wunsch, 180 ms ——— */
+      Array.prototype.slice.call(document.querySelectorAll('.case-more')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var c = b.closest('.case');
+          var open = c.classList.toggle('open');
+          b.setAttribute('aria-expanded', String(open));
+          b.querySelector('.pm').textContent = open ? '−' : '+';
+          b.querySelector('.case-more-label').textContent = open ? LABELS.less : LABELS.more;
+        });
+      });
+    })();
+  </script>
 </Base>

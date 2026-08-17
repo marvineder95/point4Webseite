@@ -1,0 +1,21 @@
+---
+import { type Lang, cta } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const neutral = cta[lang].neutral;
+const mail = 'kontakt@point4studios.at';
+---
+<!-- 5 · KONTAKT: CTA folgt dem gewählten Weg -->
+<section id="kontakt">
+  <h2>{t('kontakt.h2')}<span class="dot" aria-hidden="true"></span></h2>
+  <p class="cta-line" id="cta-line">{neutral.line}</p>
+  <a class="btn" id="cta-btn" href={`mailto:${mail}?subject=${encodeURIComponent(neutral.subject)}`}>
+    <span id="cta-btn-label">{neutral.btn}</span>
+    <span class="btn-dot" aria-hidden="true"></span>
+  </a>
+  <span class="cta-mail">{t('kontakt.mailPre')} <a href={`mailto:${mail}`}>{mail}</a></span>
+  <p class="cta-note">{t('kontakt.note')}</p>
+</section>
