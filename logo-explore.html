@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point4 — Logo Explore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --obsidian:#0B0C0E; --graphite:#121316; --bone:#F3F3F1;
+    --ash:#A6A8AC; --slate:#6C6F74; --hairline:rgba(255,255,255,.10);
+    --cobalt:#3B6FD4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--obsidian);color:var(--bone);
+    font-family:'Space Grotesk',system-ui,sans-serif;padding:64px 48px}
+  .page-label{font-family:'JetBrains Mono',monospace;font-size:11px;
+    letter-spacing:.25em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+  h1{font-size:28px;font-weight:600;letter-spacing:-.03em;margin-bottom:12px}
+  .intro{color:var(--ash);font-size:15px;max-width:70ch;line-height:1.6;margin-bottom:48px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .panel{background:var(--graphite);border:1px solid var(--hairline);
+    border-radius:14px;padding:36px 20px 28px;display:flex;flex-direction:column;
+    align-items:center;justify-content:space-between;min-height:300px}
+  .panel svg{display:block}
+  .cap{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ash);margin-top:28px;text-align:center;line-height:1.7}
+  .cap b{color:var(--bone);font-weight:500}
+  .hint{color:var(--slate);text-transform:none;letter-spacing:0;font-size:11px;margin-top:4px;display:block}
+</style>
+</head>
+<body>
+  <div class="page-label">Point4 Studios · Identity explore v2</div>
+  <h1>Cztery filozofie konstrukcji marku</h1>
+  <p class="intro">Każdy kafelek to inne podejście, nie wariant tego samego. Chodzi o znalezienie rejestru, który „powala" — dopiero potem dopracowuję jeden do finału. Wszystko płaski Cobalt, siatka, precyzja.</p>
+
+  <div class="grid">
+
+    <!-- D1: monoline, point as node -->
+    <div class="panel">
+      <svg width="150" height="180" viewBox="0 0 120 130" aria-label="D1">
+        <path fill="none" stroke="#F3F3F1" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"
+          d="M78 118 L78 16 L24 82 L84 82"/>
+        <rect fill="#3B6FD4" x="92" y="75.5" width="13" height="13"/>
+      </svg>
+      <div class="cap"><b>D1 · Monoline „węzeł"</b>
+        <span class="hint">jednolita kreska, punkt jako węzeł na strukturze</span></div>
+    </div>
+
+    <!-- D2: monoline with clean cut gap, point as period -->
+    <div class="panel">
+      <svg width="150" height="180" viewBox="0 0 120 130" aria-label="D2">
+        <!-- stem -->
+        <path fill="none" stroke="#F3F3F1" stroke-width="13" stroke-linecap="butt"
+          d="M78 118 L78 16"/>
+        <!-- diagonal + crossbar, detached from stem at top = the cut -->
+        <path fill="none" stroke="#F3F3F1" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"
+          d="M64 27 L24 82 L84 82"/>
+        <!-- point as period, baseline right -->
+        <rect fill="#3B6FD4" x="90" y="105" width="13" height="13"/>
+      </svg>
+      <div class="cap"><b>D2 · Monoline „cięcie"</b>
+        <span class="hint">przekątna odcięta od belki szczeliną, punkt = kropka</span></div>
+    </div>
+
+    <!-- D3: negative space tile -->
+    <div class="panel">
+      <svg width="150" height="150" viewBox="0 0 120 120" aria-label="D3">
+        <defs>
+          <mask id="cut4">
+            <rect x="0" y="0" width="120" height="120" fill="#fff"/>
+            <path fill="none" stroke="#000" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="6"
+              d="M74 96 L74 26 L34 74 L86 74"/>
+          </mask>
+        </defs>
+        <rect x="6" y="6" width="108" height="108" rx="24" fill="#F3F3F1" mask="url(#cut4)"/>
+        <rect fill="#3B6FD4" x="70" y="86" width="12" height="12"/>
+      </svg>
+      <div class="cap"><b>D3 · Negative space</b>
+        <span class="hint">znak wycięty z kafelka, energia app-icon</span></div>
+    </div>
+
+    <!-- D4: typographic grotesk 4 -->
+    <div class="panel">
+      <svg width="150" height="180" viewBox="0 0 120 130" aria-label="D4">
+        <text x="18" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700"
+          font-size="128" letter-spacing="-3" fill="#F3F3F1">4</text>
+        <rect fill="#3B6FD4" x="90" y="90" width="14" height="14"/>
+      </svg>
+      <div class="cap"><b>D4 · Typograficzna</b>
+        <span class="hint">pewna cyfra grotesk + sygnaturowy punkt</span></div>
+    </div>
+
+  </div>
+</body>
+</html>

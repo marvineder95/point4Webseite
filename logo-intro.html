@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point4 — Intro animation v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--obsidian:#0B0C0E;--bone:#F3F3F1;--ash:#A6A8AC;--slate:#6C6F74;--cobalt:#3B6FD4;
+    --dot:30px;--gap:14px;} /* bigger + closer; center spacing = 44 */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--obsidian);color:var(--bone);font-family:'Space Grotesk',system-ui,sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh}
+
+  .stage{display:flex;align-items:center;gap:36px}
+  .mark{display:flex;align-items:center;gap:var(--gap)}
+  .dot{width:var(--dot);height:var(--dot);border-radius:50%;background:var(--bone);opacity:0}
+  .dot.blue{background:var(--cobalt)}
+
+  .wm{display:flex;flex-direction:column;line-height:1}
+  .wm .main{font-size:58px;font-weight:600;letter-spacing:-.03em;opacity:0}
+  .subclip{overflow:hidden;margin-top:12px}
+  .wm .sub{display:block;font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.42em;
+    text-transform:uppercase;color:var(--ash);padding-left:3px;transform:translateY(-110%)}
+
+  /* --- sequence --- */
+  .run .d1{animation:blueIntro 1.25s cubic-bezier(.34,1.56,.64,1) both}
+  .run .d2{animation:emerge2 .70s cubic-bezier(.34,1.5,.64,1) 1.15s both}
+  .run .d3{animation:emerge3 .70s cubic-bezier(.34,1.5,.64,1) 1.30s both}
+  .run .d4{animation:emerge4 .70s cubic-bezier(.34,1.5,.64,1) 1.45s both}
+  .run .main{animation:mainIn .62s cubic-bezier(.2,.7,.3,1) 2.15s both}
+  .run .sub{animation:subIn .60s cubic-bezier(.2,.7,.3,1) 2.70s both}
+
+  @keyframes blueIntro{
+    0%{transform:scale(0) translateY(0);opacity:0}
+    28%{transform:scale(1) translateY(0);opacity:1}
+    44%{transform:scale(1) translateY(-13px)}
+    60%{transform:scale(1) translateY(0)}
+    73%{transform:scale(1) translateY(-6px)}
+    85%{transform:scale(1) translateY(0)}
+    100%{transform:scale(1) translateY(0);opacity:1}
+  }
+  @keyframes emerge2{0%{transform:translateX(-44px) scale(.55);opacity:0}60%{opacity:1}100%{transform:translateX(0) scale(1);opacity:1}}
+  @keyframes emerge3{0%{transform:translateX(-88px) scale(.55);opacity:0}60%{opacity:1}100%{transform:translateX(0) scale(1);opacity:1}}
+  @keyframes emerge4{0%{transform:translateX(-132px) scale(.55);opacity:0}60%{opacity:1}100%{transform:translateX(0) scale(1);opacity:1}}
+  @keyframes mainIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+  @keyframes subIn{0%{transform:translateY(-110%)}100%{transform:translateY(0)}}
+
+  @media (prefers-reduced-motion: reduce){
+    .dot,.main,.sub{opacity:1 !important;animation:none !important;transform:none !important}
+  }
+
+  .controls{position:fixed;bottom:28px;display:flex;gap:14px}
+  button{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    background:transparent;color:var(--ash);border:1px solid rgba(255,255,255,.16);border-radius:999px;
+    padding:9px 18px;cursor:pointer}
+  button:hover{color:var(--bone);border-color:rgba(255,255,255,.3)}
+  .note{position:fixed;top:26px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--slate)}
+</style></head>
+<body>
+  <div class="note">Point4 · intro v2 — kropki większe/bliżej · Point4 → Studios spod</div>
+
+  <div class="stage" id="stage">
+    <div class="mark">
+      <span class="dot blue d1"></span>
+      <span class="dot d2"></span>
+      <span class="dot d3"></span>
+      <span class="dot d4"></span>
+    </div>
+    <div class="wm">
+      <span class="main">Point4</span>
+      <span class="subclip"><span class="sub">Studios</span></span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="play()">▶ Odtwórz ponownie</button>
+    <button onclick="toggleLoop()" id="loopBtn">↻ Auto-loop: ON</button>
+  </div>
+
+  <script>
+    const stage=document.getElementById('stage');
+    let loop=true, timer=null;
+    function play(){ stage.classList.remove('run'); void stage.offsetWidth; stage.classList.add('run'); }
+    function schedule(){ clearInterval(timer); if(loop){ timer=setInterval(play, 5200); } }
+    function toggleLoop(){ loop=!loop; document.getElementById('loopBtn').textContent='↻ Auto-loop: '+(loop?'ON':'OFF'); schedule(); }
+    play(); schedule();
+  </script>
+</body></html>

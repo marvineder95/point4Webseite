@@ -1,0 +1,293 @@
+/* ————————————————————————————————————————
+   POINT4 · Variante C „Adaptiv" (Spec 2026-08-06 + „Evolution Struktur" 2026-08-13)
+   Keine Scroll-Animationen, nichts bewegt sich von selbst.
+   Interaktion = Wahl des Wegs (URL-Param, kein Cookie) + Aufklappen (180 ms).
+   Schriften: Space Grotesk (Display/Labels) + Switzer (Text) + JetBrains Mono (nur Logo).
+   ———————————————————————————————————————— */
+
+/* Switzer: selbst gehostet (ITF Free Font License via Fontshare, siehe public/fonts/LICENSE.txt) */
+@font-face{
+  font-family:'Switzer';
+  src:url('/fonts/switzer-400.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Switzer';
+  src:url('/fonts/switzer-400-italic.woff2') format('woff2');
+  font-weight:400;font-style:italic;font-display:swap;
+}
+@font-face{
+  font-family:'Switzer';
+  src:url('/fonts/switzer-500.woff2') format('woff2');
+  font-weight:500;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Switzer';
+  src:url('/fonts/switzer-600.woff2') format('woff2');
+  font-weight:600;font-style:normal;font-display:swap;
+}
+
+:root{
+  --obsidian:#0B0C0E;
+  --surface:#121316;
+  --bone:#F3F3F1;
+  --ash:#A6A8AC;
+  --slate:#6C6F74;
+  --hairline:rgba(255,255,255,.10);
+  --cobalt:#3B6FD4;
+  --cobalt-deep:#2F59B0;
+  --pad:clamp(24px,6vw,96px);
+  --maxw:1140px;
+  --padx:max(var(--pad),calc(50% - (var(--maxw) / 2)));
+  --sans:'Switzer',system-ui,-apple-system,sans-serif;
+  --grotesk:'Space Grotesk',var(--sans);
+  --t:.18s ease; /* Spec: Mikrointeraktionen 150–200 ms */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--obsidian);color:var(--bone);
+  font-family:var(--sans);font-weight:400;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--cobalt);color:var(--bone)}
+a{color:var(--bone)}
+a:hover{color:var(--cobalt)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
+img,svg{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+.dot{display:inline-block;width:.14em;height:.14em;border-radius:50%;background:var(--cobalt);vertical-align:baseline;margin-left:.06em}
+
+.kicker{
+  font-family:var(--grotesk);font-weight:500;font-size:12px;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--slate);
+}
+h2{
+  font-family:var(--grotesk);font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;margin-top:14px;
+}
+/* jede Sektion = ein Bildschirm: eine Achse der Aufmerksamkeit pro Viewport */
+section{
+  position:relative;z-index:1;
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(64px,10vh,120px) var(--padx);
+}
+section + section{border-top:1px solid var(--hairline)}
+/* asymmetrische Polster: das Rasterband sitzt auf der Naht Hero/Wege */
+#hero{padding-top:clamp(88px,14vh,140px);padding-bottom:clamp(56px,9vh,104px)}
+#wege{padding-top:clamp(52px,8vh,96px);padding-bottom:clamp(72px,11vh,124px)}
+#arbeit{padding-bottom:clamp(76px,12vh,132px)}
+
+/* ——— Textur: Korn über allem, soft-light, statisch ——— */
+.grain{
+  position:fixed;inset:0;z-index:3;pointer-events:none;
+  mix-blend-mode:soft-light;opacity:.035;
+}
+.grain svg{width:100%;height:100%}
+
+/* ——— Rasterband: Punktraster auf der Naht Hero → Wege ——— */
+.raster{
+  --band:clamp(190px,27vh,320px);
+  position:relative;z-index:2;height:var(--band);width:100%;
+  margin-top:calc(var(--band) * -.62);
+  margin-bottom:calc(var(--band) * -.38);
+  pointer-events:none;
+}
+.raster svg{width:100%;height:100%}
+
+/* ——— Kopf ——— */
+header{
+  position:absolute;top:0;left:0;right:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+  padding:30px var(--padx);
+}
+.wordmark{display:flex;align-items:center;gap:13px;text-decoration:none;line-height:1}
+.wm-text{display:flex;flex-direction:column;gap:4px}
+.wm-name{font-family:var(--grotesk);font-weight:600;font-size:19px;letter-spacing:-.03em}
+/* wie im Logo-Lockup: „Studios" in JetBrains Mono, Versalien, +40 % Laufweite */
+.wm-sub{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:400;font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--ash)}
+.wordmark:hover .wm-name,.wordmark:hover{color:var(--bone)}
+header .est{font-size:13px;color:var(--slate)}
+
+/* ——— 1 · Hero ——— */
+#hero h1{
+  font-family:var(--grotesk);font-weight:600;
+  font-size:clamp(3rem,7.5vw,6.5rem);line-height:1.02;letter-spacing:-.03em;
+}
+.hero-sub{margin-top:clamp(24px,4vh,40px);max-width:52ch;font-size:clamp(16px,1.25vw,19px);color:var(--ash)}
+.hero-sub b{color:var(--bone);font-weight:500}
+.hero-fair{
+  display:flex;align-items:center;gap:10px;margin-top:clamp(20px,3vh,32px);
+  font-size:15px;color:var(--bone);
+}
+.hero-fair::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cobalt);flex:none}
+
+/* ——— 2 · Wege: eine Entscheidung, drei Optionen — Liste statt Karten ———
+   Affordanz: Aktion in Cobalt, Hover füllt die Zeile, Auswahl bleibt gefüllt,
+   die anderen Zeilen treten zurück — die Änderung ist am Klickort sichtbar. */
+.wege-lead{margin-top:clamp(18px,2.5vh,26px);max-width:54ch;color:var(--ash);font-size:16px}
+.wege{
+  --wegpad:clamp(14px,1.5vw,20px);
+  margin-top:clamp(30px,5vh,44px);
+  margin-inline:calc(var(--wegpad) * -1);
+  border-top:1px solid var(--hairline);
+}
+.weg{
+  width:100%;text-align:left;
+  display:grid;grid-template-columns:auto 1fr auto;column-gap:clamp(16px,2.5vw,28px);
+  align-items:start;padding:clamp(22px,3.5vh,32px) var(--wegpad);
+  border-bottom:1px solid var(--hairline);
+  transition:background-color var(--t);
+}
+.weg:hover{background:rgba(255,255,255,.035)}
+.weg[aria-pressed="true"]{background:var(--surface)}
+.weg-mark{
+  width:12px;height:12px;border-radius:50%;margin-top:7px;
+  border:1.5px solid var(--slate);transition:border-color var(--t),background-color var(--t);
+}
+.weg:hover .weg-mark{border-color:var(--bone)}
+.weg[aria-pressed="true"] .weg-mark{border-color:var(--cobalt);background:var(--cobalt)}
+.weg-q{
+  display:block;font-family:var(--grotesk);font-weight:500;
+  font-size:clamp(1.15rem,1.8vw,1.5rem);letter-spacing:-.015em;line-height:1.25;
+  transition:color var(--t);
+}
+.weg-d{display:block;margin-top:6px;max-width:58ch;color:var(--slate);font-size:15px;transition:color var(--t)}
+.weg:hover .weg-d{color:var(--ash)}
+/* eine Zeile gewählt → die anderen treten zurück */
+.wege[data-selected] .weg[aria-pressed="false"] .weg-q{color:var(--ash)}
+.weg-go{
+  align-self:center;white-space:nowrap;
+  font-family:var(--grotesk);font-weight:500;font-size:13px;letter-spacing:.06em;
+  color:var(--cobalt);transition:color var(--t);
+}
+.weg:hover .weg-go{color:var(--bone)}
+.weg[aria-pressed="true"] .weg-go{color:var(--bone)}
+/* Bestätigung: sichtbar, mit Sprung zum Effekt */
+.wege-hint{margin-top:22px;font-size:15px;color:var(--bone);min-height:1.6em}
+.hint-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cobalt);margin-right:10px;vertical-align:2px}
+.wege-hint a{color:var(--cobalt);text-decoration:none;border-bottom:1px solid var(--cobalt);padding-bottom:1px;margin-left:6px}
+.wege-hint a:hover{color:var(--bone);border-color:var(--bone)}
+
+/* ——— 3 · Arbeit: Liste, komplett sichtbar, kein Carousel ——— */
+.cases{display:flex;flex-direction:column;margin-top:clamp(36px,6vh,56px);border-top:1px solid var(--hairline)}
+.case{border-bottom:1px solid var(--hairline);padding:clamp(26px,4vh,40px) 0;border-left:2px solid transparent;transition:border-color var(--t)}
+.case-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.case-name{font-family:var(--grotesk);font-weight:600;font-size:clamp(1.4rem,2.4vw,2rem);letter-spacing:-.02em}
+.case-type{font-family:var(--grotesk);font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--slate)}
+.case-tag{
+  display:none;font-family:var(--grotesk);font-weight:500;font-size:11px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--cobalt);
+}
+.case-sum{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(18px,3vw,44px);
+  margin-top:clamp(18px,2.5vh,26px);
+}
+.case-sum .lbl{
+  font-family:var(--grotesk);font-weight:500;font-size:11px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--slate);margin-bottom:8px;
+}
+.case-sum p{color:var(--ash);font-size:15.5px}
+.case-sum .ergebnis p{color:var(--bone)}
+.ph{border-bottom:1px dotted var(--cobalt);cursor:help}
+
+.case-more{
+  margin-top:20px;display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;color:var(--ash);transition:color var(--t);
+}
+.case-more:hover{color:var(--bone)}
+.case-more .pm{font-family:var(--grotesk);color:var(--cobalt)}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--t)}
+.case.open .detail{grid-template-rows:1fr}
+.detail-inner{overflow:hidden;min-height:0}
+.detail-text{padding-top:22px;max-width:56ch;color:var(--ash);font-size:15.5px;line-height:1.65}
+.detail-text p + p{margin-top:10px}
+.detail-text .demo{color:var(--slate);font-size:14px}
+.detail-text .demo a{color:var(--ash);text-decoration:none;border-bottom:1px solid var(--hairline)}
+.detail-text .demo a:hover{color:var(--cobalt)}
+
+/* Weg gewählt → passender Case rückt nach oben und wird markiert (kein Filter!) */
+.cases[data-weg="idee"]   .case[data-type="mvp"],
+.cases[data-weg="bau"]    .case[data-type="website"],
+.cases[data-weg="ablauf"] .case[data-type="auto"]{
+  order:-1;border-left-color:var(--cobalt);padding-left:clamp(18px,2vw,28px);
+}
+.cases[data-weg="idee"]   .case[data-type="mvp"] .case-tag,
+.cases[data-weg="bau"]    .case[data-type="website"] .case-tag,
+.cases[data-weg="ablauf"] .case[data-type="auto"] .case-tag{display:inline}
+
+.cases-note{margin-top:20px;font-size:13.5px;color:var(--slate);max-width:52ch}
+
+/* ——— 3b · Förderungen: kurzes Zwischenwort, kein voller Screen ——— */
+#foerderungen{
+  min-height:0;
+  padding:clamp(96px,15vh,168px) var(--padx) clamp(88px,13vh,148px);
+  padding-left:calc(var(--padx) + clamp(0px,3vw,72px));
+}
+.foerder-lead{margin-top:clamp(20px,3vh,30px);max-width:56ch;color:var(--ash);font-size:clamp(16px,1.2vw,18px);line-height:1.6;text-wrap:pretty}
+.foerder-note{margin-top:clamp(20px,3vh,28px);max-width:52ch;font-size:14px;color:var(--slate)}
+
+/* ——— 4 · Wir ——— */
+.people{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:clamp(36px,6vh,56px)}
+.person{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(16px,2vw,24px);align-items:start}
+/* Platzhalter bis echte Porträts da sind: Initialen statt Foto */
+.person-avatar{
+  grid-row:span 2;width:clamp(96px,9vw,120px);aspect-ratio:1;
+  border-radius:6px;background:var(--surface);
+  display:grid;place-items:center;
+  font-family:var(--grotesk);font-weight:600;font-size:clamp(1.6rem,2.4vw,2rem);
+  letter-spacing:.04em;color:var(--ash);
+}
+.person-name{grid-column:2;font-family:var(--grotesk);font-weight:600;font-size:clamp(1.2rem,1.8vw,1.5rem);letter-spacing:-.015em}
+.person p{grid-column:2;margin-top:10px;color:var(--ash);font-size:15.5px;max-width:40ch}
+/* das Eingeständnis als Zitat, nicht als Kasten */
+.wir-trust{
+  margin-top:clamp(36px,6vh,56px);max-width:56ch;
+  font-style:italic;font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.5;color:var(--ash);
+}
+.wir-trust b{font-style:normal;font-weight:500;color:var(--bone)}
+.wir-close{margin-top:clamp(24px,4vh,36px);font-family:var(--grotesk);font-weight:500;font-size:clamp(1.05rem,1.5vw,1.3rem);letter-spacing:-.01em}
+
+/* ——— 5 · Kontakt ——— */
+#kontakt h2{font-size:clamp(2.2rem,5vw,4rem)}
+#kontakt .cta-line{margin-top:clamp(20px,3vh,32px);max-width:46ch;color:var(--ash);font-size:17px}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;align-self:flex-start;margin-top:28px;text-decoration:none;
+  font-family:var(--grotesk);font-weight:500;font-size:16px;letter-spacing:-.01em;
+  background:var(--cobalt-deep);color:#fff;border-radius:999px;
+  padding:15px 28px;transition:background-color var(--t);
+}
+.btn:hover{background:var(--cobalt);color:#fff}
+.btn-dot{
+  width:8px;height:8px;border-radius:50%;flex:none;background:transparent;
+  box-shadow:inset 0 0 0 1.5px #fff;
+  transition:transform var(--t),background-color var(--t);
+}
+.btn:hover .btn-dot{background:#fff;transform:translateX(4px)}
+.cta-mail{display:block;margin-top:16px;font-size:14px;color:var(--slate)}
+.cta-mail a{color:var(--ash);text-decoration:none;border-bottom:1px solid var(--hairline)}
+.cta-mail a:hover{color:var(--bone)}
+.cta-note{margin-top:clamp(22px,3vh,32px);font-size:14.5px;color:var(--slate);max-width:48ch}
+
+/* ——— Fuß ——— */
+footer{
+  position:relative;z-index:1;
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:34px var(--padx) 42px;border-top:1px solid var(--hairline);
+  font-size:13.5px;color:var(--slate);
+}
+
+/* ——— Responsiv ——— */
+@media (max-width:860px){
+  .weg{grid-template-columns:auto 1fr}
+  .weg-go{grid-column:2;justify-self:start;align-self:start;margin-top:10px}
+  .case-sum{grid-template-columns:1fr;gap:16px}
+  .people{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}

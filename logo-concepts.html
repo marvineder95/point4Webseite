@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point4 — Logo Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --obsidian:#0B0C0E; --graphite:#121316; --bone:#F3F3F1;
+    --ash:#A6A8AC; --slate:#6C6F74; --hairline:rgba(255,255,255,.10);
+    --cobalt:#3B6FD4; --cobalt-deep:#2F59B0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--obsidian);color:var(--bone);
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    padding:64px 48px;min-height:100vh}
+  .page-label{font-family:'JetBrains Mono',monospace;font-size:11px;
+    letter-spacing:.25em;text-transform:uppercase;color:var(--slate);
+    margin-bottom:8px}
+  h1{font-size:30px;font-weight:600;letter-spacing:-.03em;margin-bottom:56px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:56px}
+  .panel{background:var(--graphite);border:1px solid var(--hairline);
+    border-radius:14px;padding:40px 32px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;min-height:320px}
+  .panel svg{display:block}
+  .cap{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ash);margin-top:32px;text-align:center}
+  .cap .rec{color:var(--cobalt)}
+  .row{display:flex;align-items:center;gap:48px;background:var(--graphite);
+    border:1px solid var(--hairline);border-radius:14px;padding:36px 40px;flex-wrap:wrap}
+  .row .cap{margin-top:0}
+  .favrow{display:flex;align-items:center;gap:40px;margin-top:8px}
+  .favrow .fav{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .lockup{display:flex;align-items:center;gap:28px}
+  .word{display:flex;flex-direction:column;line-height:1}
+  .word .main{font-size:52px;font-weight:600;letter-spacing:-.03em;color:var(--bone)}
+  .word .sub{font-family:'JetBrains Mono',monospace;font-size:14px;
+    letter-spacing:.42em;text-transform:uppercase;color:var(--ash);margin-top:10px;padding-left:3px}
+</style>
+</head>
+<body>
+  <div class="page-label">Point4 Studios · Identity sketch</div>
+  <h1>Logo — koncepcje marku (płaski Cobalt, „Klare Kante")</h1>
+
+  <div class="grid">
+    <!-- Variant A: square point -->
+    <div class="panel">
+      <svg width="150" height="188" viewBox="0 0 120 150" aria-label="Mark A">
+        <!-- 4 body with counter hole -->
+        <path fill="#3B6FD4" fill-rule="evenodd"
+          d="M58 8 L104 8 L104 104 L82 104 L82 84 L14 84 Z
+             M82 20 L82 62 L34 62 Z"/>
+        <!-- cut / odcięcie -->
+        <path fill="#0B0C0E" d="M76 5 L82 5 L85 21 L79 21 Z"/>
+        <!-- square point -->
+        <rect fill="#3B6FD4" x="83" y="120" width="20" height="20"/>
+      </svg>
+      <div class="cap">A · Punkt kwadratowy <span class="rec">— rekomendacja</span></div>
+    </div>
+
+    <!-- Variant B: round dot -->
+    <div class="panel">
+      <svg width="150" height="188" viewBox="0 0 120 150" aria-label="Mark B">
+        <path fill="#3B6FD4" fill-rule="evenodd"
+          d="M58 8 L104 8 L104 104 L82 104 L82 84 L14 84 Z
+             M82 20 L82 62 L34 62 Z"/>
+        <path fill="#0B0C0E" d="M76 5 L82 5 L85 21 L79 21 Z"/>
+        <!-- round point -->
+        <circle fill="#3B6FD4" cx="93" cy="130" r="10.5"/>
+      </svg>
+      <div class="cap">B · Punkt okrągły</div>
+    </div>
+
+    <!-- Variant C: bone on obsidian (mono usage) -->
+    <div class="panel">
+      <svg width="150" height="188" viewBox="0 0 120 150" aria-label="Mark C">
+        <path fill="#F3F3F1" fill-rule="evenodd"
+          d="M58 8 L104 8 L104 104 L82 104 L82 84 L14 84 Z
+             M82 20 L82 62 L34 62 Z"/>
+        <path fill="#0B0C0E" d="M76 5 L82 5 L85 21 L79 21 Z"/>
+        <rect fill="#3B6FD4" x="83" y="120" width="20" height="20"/>
+      </svg>
+      <div class="cap">C · Mono (Bone) + akcent</div>
+    </div>
+  </div>
+
+  <!-- Expanded lockup -->
+  <div class="row" style="margin-bottom:24px">
+    <div class="lockup">
+      <svg width="72" height="90" viewBox="0 0 120 150" aria-label="Lockup mark">
+        <path fill="#3B6FD4" fill-rule="evenodd"
+          d="M58 8 L104 8 L104 104 L82 104 L82 84 L14 84 Z
+             M82 20 L82 62 L34 62 Z"/>
+        <path fill="#0B0C0E" d="M76 5 L82 5 L85 21 L79 21 Z"/>
+        <rect fill="#3B6FD4" x="83" y="120" width="20" height="20"/>
+      </svg>
+      <div class="word">
+        <div class="main">Point4</div>
+        <div class="sub">Studios</div>
+      </div>
+    </div>
+    <div class="cap" style="color:var(--slate)">Lockup rozwinięty · mark + wordmark</div>
+  </div>
+
+  <!-- Favicon scale test -->
+  <div class="row">
+    <div class="favrow">
+      <div class="fav">
+        <svg width="48" height="60" viewBox="0 0 120 150">
+          <path fill="#3B6FD4" fill-rule="evenodd" d="M58 8 L104 8 L104 104 L82 104 L82 84 L14 84 Z M82 20 L82 62 L34 62 Z"/>
+          <path fill="#0B0C0E" d="M76 5 L82 5 L85 21 L79 21 Z"/>
+          <rect fill="#3B6FD4" x="83" y="120" width="20" height="20"/>
+        </svg>
+        <span class="cap" style="margin-top:0">48px</span>
+      </div>
+      <div class="fav">
+        <svg width="28" height="35" viewBox="0 0 120 150">
+          <path fill="#3B6FD4" fill-rule="evenodd" d="M58 8 L104 8 L104 104 L82 104 L82 84 L14 84 Z M82 20 L82 62 L34 62 Z"/>
+          <path fill="#0B0C0E" d="M76 5 L82 5 L85 21 L79 21 Z"/>
+          <rect fill="#3B6FD4" x="83" y="120" width="20" height="20"/>
+        </svg>
+        <span class="cap" style="margin-top:0">28px</span>
+      </div>
+      <div class="fav">
+        <svg width="18" height="22" viewBox="0 0 120 150">
+          <path fill="#3B6FD4" fill-rule="evenodd" d="M58 8 L104 8 L104 104 L82 104 L82 84 L14 84 Z M82 20 L82 62 L34 62 Z"/>
+          <rect fill="#3B6FD4" x="83" y="120" width="20" height="20"/>
+        </svg>
+        <span class="cap" style="margin-top:0">18px</span>
+      </div>
+    </div>
+    <div class="cap" style="color:var(--slate)">Test czytelności w skali favicona</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://point4studios.at/sitemap-index.xml

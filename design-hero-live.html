@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point4 — Living field</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--obsidian:#0B0C0E;--bone:#F3F3F1;--ash:#A6A8AC;--slate:#6C6F74;--hairline:rgba(255,255,255,.10);--cobalt:#3B6FD4;--cobalt-deep:#2F59B0;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--obsidian);color:var(--bone);font-family:'Space Grotesk',system-ui,sans-serif}
+  .mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.22em}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 52px}
+
+  #field{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:6;background:linear-gradient(var(--obsidian),transparent)}
+  nav .row{max-width:1180px;margin:0 auto;padding:24px 52px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:15px}
+  .dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--bone)}
+  .dots i.c{background:var(--cobalt)}
+  .brand b{font-weight:600;font-size:21px;letter-spacing:-.02em}
+  .navlinks{display:flex;align-items:center;gap:36px}.navlinks a{color:var(--ash);text-decoration:none;font-size:15px}
+  .pill{border-radius:999px;padding:13px 26px;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;
+    align-items:center;gap:10px;text-decoration:none;border:1px solid transparent;transition:.2s}
+  .pill.primary{background:var(--cobalt);color:#fff}.pill.primary:hover{background:var(--cobalt-deep)}
+
+  /* all sections transparent — field shows through everywhere */
+  section{position:relative;z-index:1}
+  .hero{height:100vh;display:flex;align-items:center}
+  .fade{position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 20% 50%,var(--obsidian) 30%,rgba(11,12,14,.55) 55%,transparent 78%);pointer-events:none}
+  .herotext{position:relative;max-width:660px;pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:12px;color:var(--ash)}
+  .eyebrow .d{width:8px;height:8px;border-radius:50%;background:var(--cobalt)}
+  h1{font-size:82px;line-height:.98;font-weight:600;letter-spacing:-.04em;margin:26px 0 0}
+  h1 .accent{color:var(--cobalt)}
+  .lead{color:var(--ash);font-size:20px;line-height:1.55;max-width:42ch;margin-top:28px}
+  .cta{display:flex;gap:26px;align-items:center;margin-top:38px;pointer-events:auto}
+  .textlink{color:var(--bone);text-decoration:none;font-size:15px;border-bottom:1px solid var(--hairline);padding-bottom:3px}
+  .scrollcue{position:absolute;bottom:30px;left:52px;font-family:'JetBrains Mono',monospace;font-size:10.5px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--slate);display:flex;align-items:center;gap:12px}
+  .scrollcue .bar{width:34px;height:1px;background:var(--slate);position:relative;overflow:hidden}
+  .scrollcue .bar::after{content:"";position:absolute;inset:0;background:var(--cobalt);animation:sweep 2.2s ease-in-out infinite}
+  @keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+  .sec{padding:14vh 0;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+  .scrim{position:absolute;inset:0;z-index:-1;background:radial-gradient(105% 78% at 50% 50%,rgba(11,12,14,.9) 0%,rgba(11,12,14,.66) 46%,transparent 76%);pointer-events:none}
+  .sec-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+  .sec-top .mono{font-size:12px;color:var(--slate)}.sec-top h2{font-size:48px;font-weight:600;letter-spacing:-.035em;line-height:1}
+  .idx{border-top:1px dotted var(--hairline)}
+  .rowi{display:grid;grid-template-columns:120px 1.1fr 1.3fr auto;gap:34px;align-items:center;padding:34px 0;border-bottom:1px dotted var(--hairline)}
+  .rn{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--slate)}
+  .rn .d{width:8px;height:8px;border-radius:50%;background:var(--hairline)}
+  .rowi:first-child .rn .d{background:var(--cobalt)}
+  .rt{font-size:30px;font-weight:600;letter-spacing:-.02em}.rd{color:var(--ash);font-size:16px;line-height:1.55}
+  .arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;color:var(--ash)}
+  .statement{font-size:60px;font-weight:600;letter-spacing:-.035em;line-height:1.05;max-width:16ch}
+  .statement .accent{color:var(--cobalt)}
+</style></head>
+<body>
+  <canvas id="field"></canvas>
+
+  <nav><div class="row">
+    <div class="brand"><span class="dots"><i class="c"></i><i></i><i></i><i></i></span><b>Point4</b></div>
+    <div class="navlinks"><a href="#">Leistungen</a><a href="#">Über uns</a><a href="#">Prozess</a>
+      <a href="#" class="pill primary">Gespräch buchen →</a></div>
+  </div></nav>
+
+  <section class="hero"><div class="fade"></div>
+    <div class="wrap herotext">
+      <span class="eyebrow mono"><span class="d"></span>Wiener Software-Studio</span>
+      <h1>Aus vielen<br>Punkten wird<br>ein <span class="accent">System</span>.</h1>
+      <p class="lead">Scroll — die Ordnung zerfällt, formiert sich neu. Genau das machen wir mit Ihren Prozessen.</p>
+      <div class="cta"><a href="#" class="pill primary">Gespräch buchen →</a><a href="#" class="textlink">Wie wir arbeiten</a></div>
+    </div>
+    <div class="scrollcue"><span class="bar"></span>Scroll · das Feld lebt weiter</div>
+  </section>
+
+  <section class="sec"><div class="scrim"></div><div class="wrap">
+    <div class="sec-top"><span class="mono">01 — Leistungen</span><h2>Drei Hebel,<br>ein Ziel.</h2></div>
+    <div class="idx">
+      <div class="rowi"><span class="rn"><span class="d"></span>01</span><span class="rt">AI-Adoption</span><span class="rd">KI dort einsetzen, wo sie echten Nutzen bringt — nicht, weil sie gerade Trend ist.</span><span class="arrow">→</span></div>
+      <div class="rowi"><span class="rn"><span class="d"></span>02</span><span class="rt">Softwareentwicklung</span><span class="rd">Saubere Architektur und Systeme, die skalieren und im Alltag Bestand haben.</span><span class="arrow">→</span></div>
+      <div class="rowi"><span class="rn"><span class="d"></span>03</span><span class="rt">Growth</span><span class="rd">Technologie, die messbar wächst — vom ersten Punkt bis zum ganzen System.</span><span class="arrow">→</span></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="scrim"></div><div class="wrap">
+    <span class="mono" style="font-size:12px;color:var(--slate)">02 — Haltung</span>
+    <p class="statement" style="margin-top:22px">Direkter Kontakt.<br>Keine Buzzwords.<br><span class="accent">Made in Wien.</span></p>
+  </div></section>
+
+<script>
+  const canvas=document.getElementById('field'), ctx=canvas.getContext('2d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,DPR=1,dots=[];
+  const mouse={x:-9999,y:-9999};
+
+  function build(){
+    dots=[];
+    const gap=Math.max(50, W/21);
+    const cols=Math.round((W-gap)/gap), rows=Math.round((H-gap)/gap);
+    const offx=(W-(cols-1)*gap)/2, offy=(H-(rows-1)*gap)/2;
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+      const hx=offx+i*gap, hy=offy+j*gap;
+      const seed=(i<cols*0.34 && j>rows*0.40 && j<rows*0.64 && (i+j)%3===0);
+      dots.push({hx,hy,cx:Math.random()*W,cy:Math.random()*H,ph:Math.random()*6.283,
+        col:i,row:j,cols,rows, x:Math.random()*W, y:Math.random()*H, r:1.9+Math.random()*0.6, cobalt:seed});
+    }
+  }
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+    canvas.width=W*DPR; canvas.height=H*DPR; canvas.style.width=W+'px'; canvas.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0); build();
+    if(reduced) drawStatic();
+  }
+
+  /* per-section layouts — the field re-arranges, never disappears */
+  function layoutGrid(d){ return {x:d.hx, y:d.hy}; }
+  function layoutChaos(d){ return {x:d.cx, y:d.cy}; }
+  function layoutWave(d,t){ return {x:d.hx, y:d.hy + Math.sin(d.hx*0.016 + t)*26}; }
+  const KF=[ {at:0.0,fn:layoutGrid},{at:0.85,fn:layoutChaos},{at:1.75,fn:layoutWave} ];
+  function target(d,seg,t){
+    if(seg<=KF[0].at)return KF[0].fn(d,t);
+    if(seg>=KF[KF.length-1].at)return KF[KF.length-1].fn(d,t);
+    for(let k=0;k<KF.length-1;k++){
+      if(seg>=KF[k].at&&seg<=KF[k+1].at){
+        let u=(seg-KF[k].at)/(KF[k+1].at-KF[k].at); u=u*u*(3-2*u);
+        const a=KF[k].fn(d,t), b=KF[k+1].fn(d,t);
+        return {x:a.x+(b.x-a.x)*u, y:a.y+(b.y-a.y)*u};
+      }
+    }
+  }
+
+  let t0=null;
+  function frame(ts){
+    if(t0===null)t0=ts;
+    const t=ts*0.001, seg=scrollY/innerHeight;
+    const intro=(ts-t0)/1000;                 // graceful "restoration of order" on load
+    const ez = intro<1.6 ? 0.028+0.045*(intro/1.6) : 0.085;
+    ctx.clearRect(0,0,W,H);
+    for(const d of dots){
+      const tp=target(d,seg,t*0.5);
+      d.x+=(tp.x-d.x)*ez; d.y+=(tp.y-d.y)*ez;
+      let x=d.x,y=d.y;
+      const dx=x-mouse.x,dy=y-mouse.y,R=115,d2=dx*dx+dy*dy;
+      if(d2<R*R){const dist=Math.sqrt(d2)||1,f=(1-dist/R)*(1-dist/R)*34;x+=dx/dist*f;y+=dy/dist*f;}
+      ctx.beginPath(); ctx.arc(x,y,d.cobalt?d.r+0.6:d.r,0,6.2832);
+      ctx.fillStyle=d.cobalt?'rgba(59,111,212,.58)':'rgba(243,243,241,.15)'; ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  function drawStatic(){ ctx.clearRect(0,0,W,H);
+    for(const d of dots){ctx.beginPath();ctx.arc(d.hx,d.hy,d.cobalt?d.r+0.7:d.r,0,6.2832);
+      ctx.fillStyle=d.cobalt?'rgba(59,111,212,.9)':'rgba(243,243,241,.3)';ctx.fill();} }
+
+  addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+  addEventListener('mouseout',()=>{mouse.x=mouse.y=-9999;});
+  addEventListener('resize',resize);
+  resize();
+  if(!reduced) requestAnimationFrame(frame);
+</script>
+</body></html>

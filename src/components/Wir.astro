@@ -1,0 +1,31 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Platzhalter bis echte Porträts da sind: Initialen statt Foto.
+// Markup skalierbar — dritte Person = ein weiterer Eintrag.
+const people = [
+  { initials: 'ME', name: t('wir.mName'), bio: t('wir.mBio') },
+  { initials: 'DK', name: t('wir.dName'), bio: t('wir.dBio') },
+];
+---
+<!-- 4 · WIR -->
+<section id="wir">
+  <p class="kicker">{t('wir.kicker')}</p>
+  <h2>{t('wir.h2')}</h2>
+  <ul class="people">
+    {people.map((p) => (
+      <li class="person">
+        <span class="person-avatar" aria-hidden="true">{p.initials}</span>
+        <span class="person-name">{p.name}</span>
+        <p>{p.bio}</p>
+      </li>
+    ))}
+  </ul>
+  <blockquote class="wir-trust">{t('wir.trustPre')}<b>{t('wir.trustQuote')}</b>{t('wir.trustPost')}</blockquote>
+  <p class="wir-close">{t('wir.close')}<span class="dot" aria-hidden="true"></span></p>
+</section>

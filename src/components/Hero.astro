@@ -1,0 +1,14 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<!-- 1 · HERO: eine Aussage, eine Transparenz-Zeile -->
+<section id="hero">
+  <h1>{t('hero.h1')}<span class="dot" aria-hidden="true"></span></h1>
+  <p class="hero-sub"><b>{t('hero.subPre')}</b>{t('hero.sub')}</p>
+  <p class="hero-fair">{t('hero.fair')}</p>
+</section>

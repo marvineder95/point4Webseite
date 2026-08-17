@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Grain from './Grain.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import RasterBand from './RasterBand.astro';
+import Wege from './Wege.astro';
+import Cases from './Cases.astro';
+import Foerderungen from './Foerderungen.astro';
+import Wir from './Wir.astro';
+import Kontakt from './Kontakt.astro';
+import Footer from './Footer.astro';
+import { type Lang, cta, hints } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Konfiguration für das Wege-Skript unten (CTA-Varianten + Bestätigungstexte)
+const CTA = cta[lang];
+const HINT = hints[lang];
+const LABELS = {
+  select: t('wege.select'),
+  selected: t('wege.selected'),
+  more: t('arbeit.more'),
+  less: t('arbeit.less'),
+};
+---
+<Base lang={lang} title={t('meta.title')} description={t('meta.desc')}>
+  <Grain />
+  <Header lang={lang} />
+
+  <main>
+    <Hero lang={lang} />
+    <RasterBand />
+    <Wege lang={lang} />
+    <Cases lang={lang} />
+    <Foerderungen lang={lang} />
+    <Wir lang={lang} />
+    <Kontakt lang={lang} />
+  </main>
+
+  <Footer lang={lang} />
+
+  <script is:inline define:vars={{ CTA, HINT, LABELS }}>
+    (function () {
+      'use strict';
+
+      /* ——— Wege: Klick = Deklaration. Zustand nur im URL-Param, kein Cookie. ——— */
+      var wege    = Array.prototype.slice.call(document.querySelectorAll('.weg'));
+      var wegeBox = document.querySelector('.wege');
+      var cases   = document.getElementById('cases');
+      var hint    = document.getElementById('wege-hint');
+      var line    = document.getElementById('cta-line');
+      var btn     = document.getElementById('cta-btn');
+      var btnLbl  = document.getElementById('cta-btn-label');
+
+      function apply(weg) {
+        var c = CTA[weg] || CTA.neutral;
+        wege.forEach(function (b) {
+          var on = b.dataset.weg === weg;
+          b.setAttribute('aria-pressed', String(on));
+          b.querySelector('.weg-go').textContent = on ? LABELS.selected : LABELS.select;
+        });
+        if (CTA[weg] && weg !== 'neutral') {
+          cases.setAttribute('data-weg', weg);
+          wegeBox.setAttribute('data-selected', '');
+        } else {
+          cases.removeAttribute('data-weg');
+          wegeBox.removeAttribute('data-selected');
+        }
+        var h = HINT[weg];
+        hint.innerHTML = h
+          ? '<span class="hint-dot" aria-hidden="true"></span>' + h.t + '<a href="' + h.a + '">' + h.al + '</a>'
+          : '';
+        line.textContent   = c.line;
+        btnLbl.textContent = c.btn;
+        btn.href = 'mailto:kontakt@point4studios.at?subject=' + encodeURIComponent(c.subject);
+        var url = new URL(location.href);
+        if (CTA[weg] && weg !== 'neutral') { url.searchParams.set('weg', weg); } else { url.searchParams.delete('weg'); }
+        history.replaceState(null, '', url);
+      }
+
+      wege.forEach(function (b) {
+        b.addEventListener('click', function () {
+          apply(b.getAttribute('aria-pressed') === 'true' ? 'neutral' : b.dataset.weg);
+        });
+      });
+
+      /* Ohne Wahl funktioniert alles: neutral ist der Default */
+      apply(new URL(location.href).searchParams.get('weg') || 'neutral');
+
+      /* ——— Cases: Aufklappen auf Wunsch, 180 ms ——— */
+      Array.prototype.slice.call(document.querySelectorAll('.case-more')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var c = b.closest('.case');
+          var open = c.classList.toggle('open');
+          b.setAttribute('aria-expanded', String(open));
+          b.querySelector('.pm').textContent = open ? '−' : '+';
+          b.querySelector('.case-more-label').textContent = open ? LABELS.less : LABELS.more;
+        });
+      });
+    })();
+  </script>
+</Base>

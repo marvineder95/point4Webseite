@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=26">
+    <link rel="stylesheet" href="style.css?v=3">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -26,11 +26,12 @@
     <link rel="manifest" href="site.webmanifest">
 </head>
 <body>
+    <a href="#main" class="skip-link" data-i18n="a11y.skip">Zum Inhalt springen</a>
     <div class="page-wrapper">
     <!-- Header / Sidebar -->
     <header class="header" id="header">
         <div class="header-inner">
-            <a href="#hero" class="logo" aria-label="Point4 Studios – Zur Startseite" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+            <a href="#hero" class="logo" aria-label="Point4 Studios, Zur Startseite" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
                 <img src="assets/Point4DesignOhneSlogan.png" alt="Point4 Studios" class="logo-img">
             </a>
             
@@ -60,10 +61,6 @@
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                         <span data-i18n="nav.clients">Kunden</span>
                     </a></li>
-                    <li><a href="#work" class="nav-link">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        <span data-i18n="nav.work">Referenzen</span>
-                    </a></li>
                     <li><a href="#contact" class="nav-link">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                         <span data-i18n="nav.contact">Kontakt</span>
@@ -86,6 +83,7 @@
         </div>
     </header>
 
+    <main id="main">
     <!-- Hero Section -->
     <section class="hero" id="hero">
         <div class="hero-ambient-glow"></div>
@@ -212,7 +210,7 @@
                         <span data-i18n="services.title">Lösungen, die mit Ihrem Unternehmen </span>
                         <span class="highlight" data-i18n="services.titleHighlight">mitwachsen.</span>
                     </h2>
-                    <p class="services-subtitle" data-i18n="services.subtitle">Von der professionellen Webseite bis zu internen Tools und Automatisierungen – wir bauen digitale Systeme, die Ihren Alltag vereinfachen.</p>
+                    <p class="services-subtitle" data-i18n="services.subtitle">Von der professionellen Webseite bis zu internen Tools und Automatisierungen. Wir bauen digitale Systeme, die Ihren Alltag vereinfachen.</p>
                     <p class="services-claim" data-i18n="services.claim">Kein Projekt zu klein. Nur Lösungen, die Sinn machen.</p>
                 </div>
                 <div class="services-featured-card">
@@ -286,7 +284,7 @@
                     </div>
                     <span class="services-tag" data-i18n="services.tools.tag">INTERNE TOOLS</span>
                     <h3 data-i18n="services.tools.title">Interne Tools</h3>
-                    <p data-i18n="services.tools.desc">Software, die zu Ihren Abläufen passt – statt Prozesse an Tools anzupassen.</p>
+                    <p data-i18n="services.tools.desc">Software, die zu Ihren Abläufen passt, statt Prozesse an Tools anzupassen.</p>
                     <a href="#contact" class="services-link" data-i18n="services.tools.link">Mehr erfahren <span>→</span></a>
                 </article>
 
@@ -346,74 +344,56 @@
                 </div>
             </div>
 
-            <!-- Team Carousel -->
-            <div class="team-carousel coverflow" id="teamCarousel">
-                <button class="team-carousel-btn coverflow-prev" aria-label="Vorherige Person" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M15 18l-6-6 6-6"/>
-                    </svg>
-                </button>
-
-                <div class="team-carousel-viewport coverflow-viewport">
-                    <div class="team-carousel-track coverflow-track" id="teamCarouselTrack">
-                        <!-- Slide 1: Marvin Eder -->
-                        <div class="team-slide coverflow-slide active" data-slide="0">
-                            <div class="team-slide-photo">
-                                <img src="assets/team-mario.png" alt="Marvin Eder" data-i18n-alt="about.team.marvin.name" loading="lazy">
-                            </div>
-                            <div class="team-slide-info">
-                                <h3 data-i18n="about.team.marvin.name">Marvin Eder</h3>
-                                <p class="team-role" data-i18n="about.team.marvin.role">Co-Founder · Kundenkontakt & Strategie</p>
-                                <div class="team-divider"></div>
-                                <div class="team-bio">
-                                    <p data-i18n="about.team.marvin.bio1">Als Schnittstelle zwischen Kunde und Entwicklung übersetze ich geschäftliche Anforderungen in klare technische Ziele. Fast zehn Jahre Selbstständigkeit in unterschiedlichen Branchen haben mir gezeigt, dass die beste Lösung erst entsteht, wenn man versteht, wie ein Unternehmen wirklich arbeitet.</p>
-                                    <p data-i18n="about.team.marvin.bio2">Ich begleite Projekte von der ersten Idee bis zur fertigen Lösung, sorge für transparente Kommunikation und stelle sicher, dass am Ende nicht nur eine Software, sondern echte Entlastung im Alltag steht.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Slide 2: Damian Kawalec -->
-                        <div class="team-slide coverflow-slide" data-slide="1">
-                            <div class="team-slide-photo">
-                                <img src="assets/team-luigi.png" alt="Damian Kawalec" data-i18n-alt="about.team.damian.name" loading="lazy">
-                            </div>
-                            <div class="team-slide-info">
-                                <h3 data-i18n="about.team.damian.name">Damian Kawalec</h3>
-                                <p class="team-role" data-i18n="about.team.damian.role">Co-Founder · Finanzen & Entwicklung</p>
-                                <div class="team-divider"></div>
-                                <div class="team-bio">
-                                    <p data-i18n="about.team.damian.bio1">Ich kenne beide Seiten eines Projekts: die technische Entwicklung und die betriebswirtschaftliche Planung. Bei Point4 verantworte ich die finanzielle Steuerung unserer Projekte und baue gleichzeitig die Systeme, auf denen Ihre Automatisierungen und internen Tools laufen.</p>
-                                    <p data-i18n="about.team.damian.bio2">Mein Fokus liegt auf sauberem Code, skalierbaren Architekturen und realistischen Budgets. So entstehen Lösungen, die nicht nur heute funktionieren, sondern auch mit Ihrem Unternehmen wachsen.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Slide 3: David Schwarz -->
-                        <div class="team-slide coverflow-slide" data-slide="2">
-                            <div class="team-slide-photo">
-                                <img src="assets/team-yoshi.png" alt="David Schwarz" data-i18n-alt="about.team.david.name" loading="lazy">
-                            </div>
-                            <div class="team-slide-info">
-                                <h3 data-i18n="about.team.david.name">David Schwarz</h3>
-                                <p class="team-role" data-i18n="about.team.david.role">Co-Founder · Entwicklung</p>
-                                <div class="team-divider"></div>
-                                <div class="team-bio">
-                                    <p data-i18n="about.team.david.bio1">Für mich zählt das Ergebnis im Alltag. Ich entwickle interne Tools, Automatisierungen und KI-Workflows, die sich nahtlos in Ihre bestehenden Prozesse einfügen – ohne unnötige Komplexität.</p>
-                                    <p data-i18n="about.team.david.bio2">Dabei lege ich besonderen Wert auf Bedienbarkeit: Technologie sollte Ihre Arbeit nicht komplizierter machen, sondern klarer, schneller und nachvollziehbarer.</p>
-                                </div>
-                            </div>
-                        </div>
+            <!-- Team Cards -->
+            <div class="about-team">
+                <!-- Marvin Eder -->
+                <article class="team-card">
+                    <div class="team-photo">
+                        <img src="assets/placeholder-marvin.jpg" alt="Marvin Eder" loading="lazy">
                     </div>
-                </div>
+                    <div class="team-info">
+                        <h3 data-i18n="about.team.marvin.name">Marvin Eder</h3>
+                        <p class="team-role" data-i18n="about.team.marvin.role">Co-Founder · Kundenkontakt & Strategie</p>
+                        <div class="team-divider"></div>
+                        <div class="team-bio">
+                            <p data-i18n="about.team.marvin.bio1">Bevor ich eine Zeile Code schreibe, frage ich erst einmal. Fast zehn Jahre Selbstständigkeit in verschiedenen Branchen haben mir gezeigt: Die beste Lösung entsteht, wenn man versteht, wie ein Unternehmen wirklich tickt.</p>
+                            <p data-i18n="about.team.marvin.bio2">Ich pflege den direkten Kontakt, höre zu und entwickle dann das, das auch im Alltag funktioniert.</p>
+                        </div>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="team-linkedin" aria-label="LinkedIn Marvin Eder">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                <rect x="2" y="9" width="4" height="12"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
 
-                <button class="team-carousel-btn coverflow-next" aria-label="Nächste Person" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 18l6-6-6-6"/>
-                    </svg>
-                </button>
-
-                <div class="team-carousel-dots coverflow-dots" id="teamCarouselDots"></div>
+                <!-- Damian Kawalec -->
+                <article class="team-card">
+                    <div class="team-photo">
+                        <img src="assets/placeholder-max.jpg" alt="Damian Kawalec" loading="lazy">
+                    </div>
+                    <div class="team-info">
+                        <h3 data-i18n="about.team.max.name">Damian Kawalec</h3>
+                        <p class="team-role" data-i18n="about.team.max.role">Co-Founder · Entwicklung & Systeme</p>
+                        <div class="team-divider"></div>
+                        <div class="team-bio">
+                            <p data-i18n="about.team.max.bio1">Gute Software merkt man nicht daran, wie komplex sie ist, sondern daran, wie einfach sie den Alltag macht.</p>
+                            <p data-i18n="about.team.max.bio2">Ich liebe saubere Architektur, durchdachte Systeme und Lösungen, die skalieren.</p>
+                        </div>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="team-linkedin" aria-label="LinkedIn Damian Kawalec">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                <rect x="2" y="9" width="4" height="12"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
             </div>
+
+
         </div>
     </section>
 
@@ -425,8 +405,9 @@
                 <div class="trust-editorial-text">
                     <span class="section-label" data-i18n="trust.label">Vertrauen</span>
                     <h2 class="section-title trust-editorial-title">
-                        <span data-i18n="trust.title1">Das unterscheidet</span>
-                        <span class="trust-title-accent" data-i18n="trust.titleAccent">uns.</span>
+                        <span data-i18n="trust.title1">Das</span>
+                        <span class="trust-title-accent" data-i18n="trust.titleAccent">unterscheidet</span>
+                        <span data-i18n="trust.title2">uns.</span>
                     </h2>
                     <div class="trust-statements">
                         <div class="trust-statement">
@@ -454,7 +435,7 @@
                             <div class="trust-statement-marker"></div>
                             <div class="trust-statement-content">
                                 <h4 data-i18n="trust.statement4.title">Technologie, die verständlich bleibt</h4>
-                                <p data-i18n="trust.statement4.desc">Wir erklären, was wir tun – ohne Fachchinesisch. Sie verstehen Ihre Lösung und können sie selbst steuern.</p>
+                                <p data-i18n="trust.statement4.desc">Wir erklären, was wir tun, ohne Fachchinesisch. Sie verstehen Ihre Lösung und können sie selbst steuern.</p>
                             </div>
                         </div>
                     </div>
@@ -470,15 +451,15 @@
                 <div class="trust-proof">
                     <div class="trust-proof-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
                         </svg>
                     </div>
                     <div class="trust-proof-content">
-                        <span class="trust-proof-num">3+</span>
-                        <span class="trust-proof-label" data-i18n="trust.proof.years">Köpfe statt Abteilungen</span>
+                        <span class="trust-proof-num">10+</span>
+                        <span class="trust-proof-label" data-i18n="trust.proof.years">Jahre Erfahrung</span>
                     </div>
                 </div>
                 <div class="trust-proof-divider"></div>
@@ -499,11 +480,13 @@
                 <div class="trust-proof">
                     <div class="trust-proof-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
                         </svg>
                     </div>
                     <div class="trust-proof-content">
-                        <span class="trust-proof-label trust-proof-label--large" data-i18n="trust.proof.buzzwords">Klare Sprache</span>
+                        <span class="trust-proof-num">0</span>
+                        <span class="trust-proof-label" data-i18n="trust.proof.buzzwords">Buzzwords</span>
                     </div>
                 </div>
                 <div class="trust-proof-divider"></div>
@@ -567,7 +550,7 @@
                     <div class="process-timeline-content">
                         <div class="process-timeline-num">03</div>
                         <h3 data-i18n="process.step3.title">Lösung umsetzen</h3>
-                        <p data-i18n="process.step3.desc">Wir entwickeln Webseiten, interne Tools oder Automatisierungen — passend zu Ihrem Unternehmen.</p>
+                        <p data-i18n="process.step3.desc">Wir entwickeln Webseiten, interne Tools oder Automatisierungen, passend zu Ihrem Unternehmen.</p>
                     </div>
                     <div class="process-timeline-node">
                         <div class="process-timeline-dot"></div>
@@ -593,136 +576,138 @@
     </section>
 
 
-    <!-- Clients / Testimonials Section -->
+    <!-- Clients Section -->
     <section class="clients" id="clients">
         <div class="clients-ambient-glow"></div>
         <div class="container">
-            <div class="clients-header">
-                <span class="section-label" data-i18n="clients.label">Kundenstimmen</span>
-                <h2 class="section-title clients-title">
-                    <span class="clients-title-line" data-i18n="clients.title1">Was unsere Kunden</span>
-                    <span class="clients-title-line"><span class="clients-title-accent" data-i18n="clients.titleAccent">sagen</span><span data-i18n="clients.title2">.</span></span>
-                </h2>
-                <p class="clients-lead" data-i18n="clients.lead">Echte Rückmeldungen von österreichischen KMUs, die ihre Abläufe effizienter gemacht haben.</p>
+            <!-- Hero Row -->
+            <div class="clients-hero-row">
+                <div class="clients-hero-content">
+                    <span class="section-label" data-i18n="clients.label">Kunden</span>
+                    <h2 class="section-title clients-title">
+                        <span class="clients-title-line" data-i18n="clients.title1">Weniger manuelle Arbeit.</span>
+                        <span class="clients-title-line"><span class="clients-title-accent" data-i18n="clients.titleAccent">Mehr Zeit</span> <span data-i18n="clients.title2">fürs Wesentliche.</span></span>
+                    </h2>
+                    <p class="clients-lead" data-i18n="clients.lead">Weniger manuelle Arbeit. Mehr Zeit für das, was wirklich zählt.</p>
+                </div>
+                <div class="clients-hero-visual">
+                    <img src="assets/point4KundenImg.png" alt="Kunden" class="clients-image">
+                </div>
             </div>
-
-            <div class="testimonials-carousel coverflow" id="testimonialsCarousel">
-                <button class="coverflow-prev" aria-label="Vorheriges Zitat" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M15 18l-6-6 6-6"/>
-                    </svg>
-                </button>
-
-                <div class="coverflow-viewport">
-                    <div class="coverflow-track" id="testimonialsCarouselTrack">
-                        <article class="testimonial-card coverflow-slide active" data-slide="0">
-                            <div class="testimonial-quote-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21c0 1 0 1 1 1z"/>
-                                    <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
-                                </svg>
-                            </div>
-                            <blockquote class="testimonial-quote" data-i18n="clients.testimonial1.quote">„Endlich verstehen wir unsere eigenen Prozesse. Das spart jede Woche mehrere Stunden Büroarbeit."</blockquote>
-                            <div class="testimonial-author">
-                                <div class="testimonial-avatar">
-                                    <svg viewBox="0 0 48 48" aria-hidden="true">
-                                        <circle cx="24" cy="24" r="24" fill="url(#avatarGrad1)"/>
-                                        <text x="24" y="29" text-anchor="middle" fill="#0a0f1a" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">ME</text>
-                                        <defs>
-                                            <linearGradient id="avatarGrad1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                                                <stop stop-color="#7EEDEB"/>
-                                                <stop offset="1" stop-color="#3b82f6"/>
-                                            </linearGradient>
-                                        </defs>
-                                    </svg>
-                                </div>
-                                <div class="testimonial-author-info">
-                                    <span class="testimonial-name" data-i18n="clients.testimonial1.name">Markus Eder</span>
-                                    <span class="testimonial-role" data-i18n="clients.testimonial1.role">Geschäftsführer</span>
-                                    <span class="testimonial-company" data-i18n="clients.testimonial1.company">Musterbau GmbH</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="testimonial-card coverflow-slide" data-slide="1">
-                            <div class="testimonial-quote-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21c0 1 0 1 1 1z"/>
-                                    <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
-                                </svg>
-                            </div>
-                            <blockquote class="testimonial-quote" data-i18n="clients.testimonial2.quote">„Die Kommunikation war direkt und unkompliziert. Kein Fachchinesisch, sondern Lösungen, die funktionieren."</blockquote>
-                            <div class="testimonial-author">
-                                <div class="testimonial-avatar">
-                                    <svg viewBox="0 0 48 48" aria-hidden="true">
-                                        <circle cx="24" cy="24" r="24" fill="url(#avatarGrad2)"/>
-                                        <text x="24" y="29" text-anchor="middle" fill="#0a0f1a" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">DK</text>
-                                        <defs>
-                                            <linearGradient id="avatarGrad2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                                                <stop stop-color="#60a5fa"/>
-                                                <stop offset="1" stop-color="#2563eb"/>
-                                            </linearGradient>
-                                        </defs>
-                                    </svg>
-                                </div>
-                                <div class="testimonial-author-info">
-                                    <span class="testimonial-name" data-i18n="clients.testimonial2.name">Daniela Krammer</span>
-                                    <span class="testimonial-role" data-i18n="clients.testimonial2.role">Office Management</span>
-                                    <span class="testimonial-company" data-i18n="clients.testimonial2.company">Krammer Handel</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="testimonial-card coverflow-slide" data-slide="2">
-                            <div class="testimonial-quote-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21c0 1 0 1 1 1z"/>
-                                    <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
-                                </svg>
-                            </div>
-                            <blockquote class="testimonial-quote" data-i18n="clients.testimonial3.quote">„Unser internes Tool ist heute unser täglicher Begleiter. Es passt perfekt zu unserem Workflow."</blockquote>
-                            <div class="testimonial-author">
-                                <div class="testimonial-avatar">
-                                    <svg viewBox="0 0 48 48" aria-hidden="true">
-                                        <circle cx="24" cy="24" r="24" fill="url(#avatarGrad3)"/>
-                                        <text x="24" y="29" text-anchor="middle" fill="#0a0f1a" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">DS</text>
-                                        <defs>
-                                            <linearGradient id="avatarGrad3" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                                                <stop stop-color="#a78bfa"/>
-                                                <stop offset="1" stop-color="#7c3aed"/>
-                                            </linearGradient>
-                                        </defs>
-                                    </svg>
-                                </div>
-                                <div class="testimonial-author-info">
-                                    <span class="testimonial-name" data-i18n="clients.testimonial3.name">David Schuster</span>
-                                    <span class="testimonial-role" data-i18n="clients.testimonial3.role">Prokurist</span>
-                                    <span class="testimonial-company" data-i18n="clients.testimonial3.company">Schuster Consulting</span>
-                                </div>
-                            </div>
-                        </article>
+            
+            <!-- 4 Cards -->
+            <div class="clients-cards">
+                <article class="client-card client-card-featured" data-client="1">
+                    <div class="client-card-glow"></div>
+                    <div class="client-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <span class="client-card-num">01</span>
+                    <h3 data-i18n="clients.card1.title">Zu viele administrative Aufgaben</h3>
+                    <div class="client-card-divider"></div>
+                    <p data-i18n="clients.card1.desc">Angebote, E-Mails, Dokumentation und manuelle Abläufe kosten täglich wertvolle Zeit.</p>
+                    <a href="#services" class="client-card-link">
+                        <span data-i18n="clients.card1.link">Mehr erfahren</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16l4-4-4-4"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                    </a>
+                </article>
+                
+                <article class="client-card" data-client="2">
+                    <div class="client-card-glow"></div>
+                    <div class="client-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <span class="client-card-num">02</span>
+                    <h3 data-i18n="clients.card2.title">Wiederkehrende Prozesse ohne Struktur</h3>
+                    <div class="client-card-divider"></div>
+                    <p data-i18n="clients.card2.desc">Informationen gehen verloren, Aufgaben werden doppelt gemacht und Abläufe bremsen das Wachstum.</p>
+                    <a href="#services" class="client-card-link">
+                        <span data-i18n="clients.card2.link">Mehr erfahren</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16l4-4-4-4"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                    </a>
+                </article>
+                
+                <article class="client-card" data-client="3">
+                    <div class="client-card-glow"></div>
+                    <div class="client-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <span class="client-card-num">03</span>
+                    <h3 data-i18n="clients.card3.title">Teams mit zu wenig Zeit</h3>
+                    <div class="client-card-divider"></div>
+                    <p data-i18n="clients.card3.desc">Mitarbeiter verbringen Stunden mit Aufgaben, die längst automatisiert werden könnten.</p>
+                    <a href="#services" class="client-card-link">
+                        <span data-i18n="clients.card3.link">Mehr erfahren</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16l4-4-4-4"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                    </a>
+                </article>
+                
+                <article class="client-card" data-client="4">
+                    <div class="client-card-glow"></div>
+                    <div class="client-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                    </div>
+                    <span class="client-card-num">04</span>
+                    <h3 data-i18n="clients.card4.title">Unternehmen im Wachstum</h3>
+                    <div class="client-card-divider"></div>
+                    <p data-i18n="clients.card4.desc">Mit steigender Auslastung braucht es Prozesse, die skalierbar und effizient funktionieren.</p>
+                    <a href="#services" class="client-card-link">
+                        <span data-i18n="clients.card4.link">Mehr erfahren</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16l4-4-4-4"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                    </a>
+                </article>
+            </div>
+            
+            <!-- Bottom CTA Bar -->
+            <div class="clients-cta">
+                <div class="clients-cta-glow"></div>
+                <div class="clients-cta-left">
+                    <div class="clients-cta-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <circle cx="12" cy="12" r="6"/>
+                            <circle cx="12" cy="12" r="2"/>
+                        </svg>
+                    </div>
+                    <div class="clients-cta-headline">
+                        <span data-i18n="clients.cta.line1">Unser Fokus liegt nicht auf Tools.</span>
+                        <span><span data-i18n="clients.cta.line2a">Sondern auf Lösungen, die </span><span class="clients-cta-accent" data-i18n="clients.cta.line2b">wirklich entlasten</span><span data-i18n="clients.cta.line2c">.</span></span>
                     </div>
                 </div>
-
-                <button class="coverflow-next" aria-label="Nächstes Zitat" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 18l6-6-6-6"/>
-                    </svg>
-                </button>
-
-                <div class="coverflow-dots" id="testimonialsCarouselDots"></div>
-            </div>
-
-            <div class="logo-strip" aria-label="Kundenlogos (Platzhalter)">
-                <div class="logo-strip-item"><svg viewBox="0 0 120 48" aria-hidden="true"><rect x="4" y="8" width="112" height="32" rx="8" fill="rgba(59, 130, 246, 0.12)"/><text x="60" y="30" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">KM</text></svg></div>
-                <div class="logo-strip-item"><svg viewBox="0 0 120 48" aria-hidden="true"><rect x="4" y="8" width="112" height="32" rx="8" fill="rgba(126, 237, 235, 0.12)"/><text x="60" y="30" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">WB</text></svg></div>
-                <div class="logo-strip-item"><svg viewBox="0 0 120 48" aria-hidden="true"><rect x="4" y="8" width="112" height="32" rx="8" fill="rgba(167, 139, 250, 0.12)"/><text x="60" y="30" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">AT</text></svg></div>
-                <div class="logo-strip-item"><svg viewBox="0 0 120 48" aria-hidden="true"><rect x="4" y="8" width="112" height="32" rx="8" fill="rgba(59, 130, 246, 0.12)"/><text x="60" y="30" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">SP</text></svg></div>
-                <div class="logo-strip-item"><svg viewBox="0 0 120 48" aria-hidden="true"><rect x="4" y="8" width="112" height="32" rx="8" fill="rgba(126, 237, 235, 0.12)"/><text x="60" y="30" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">NO</text></svg></div>
-            </div>
-
-            <div class="clients-cta">
-                <p data-i18n="clients.cta.desc">Wir analysieren Ihre Prozesse, identifizieren Potenziale und setzen Lösungen um, die messbar Zeit sparen.</p>
+                <div class="clients-cta-divider"></div>
+                <div class="clients-cta-mid">
+                    <p data-i18n="clients.cta.desc">Wir analysieren Ihre Prozesse, identifizieren Potenziale und setzen Lösungen um, die messbar Zeit sparen.</p>
+                </div>
+                <div class="clients-cta-divider"></div>
                 <a href="#contact" class="btn btn-primary clients-cta-btn">
                     <span data-i18n="clients.cta.button">Erstgespräch buchen</span>
                     <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -730,162 +715,6 @@
                         <path d="M7 7h10v10"/>
                     </svg>
                 </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Work / References Section -->
-    <section class="work" id="work">
-        <div class="work-ambient-glow"></div>
-        <div class="container">
-            <div class="work-header">
-                <span class="section-label" data-i18n="work.label">REFERENZEN</span>
-                <h2 class="section-title work-title">
-                    <span data-i18n="work.title1">Lösungen, die</span> <span class="work-title-accent" data-i18n="work.titleAccent">messbar wirken.</span>
-                </h2>
-                <p class="work-subtitle" data-i18n="work.subtitle">Ein Auszug aus Projekten, die wir für österreichische KMUs umgesetzt haben.</p>
-            </div>
-
-            <div class="work-carousel coverflow" id="workCarousel">
-                <button class="work-carousel-btn coverflow-prev" aria-label="Vorheriges Projekt" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M15 18l-6-6 6-6"/>
-                    </svg>
-                </button>
-
-                <div class="work-carousel-viewport coverflow-viewport">
-                    <div class="work-carousel-track coverflow-track" id="workCarouselTrack">
-                        <article class="work-card coverflow-slide active" data-slide="0">
-                            <div class="work-card-image">
-                                <img src="assets/soundx-hero.jpg" alt="" data-i18n-alt="work.case1.imgAlt" loading="lazy">
-                                <span class="work-card-tag" data-i18n="work.case1.tag">Webseite</span>
-                            </div>
-                            <div class="work-card-content">
-                                <h3 data-i18n="work.case1.title">SoundX – Webseite für eine Musik-Investment-Plattform</h3>
-                                <p data-i18n="work.case1.desc">Eine moderne Webseite mit klarem Markenauftritt, die das Konzept auf den ersten Blick verständlich macht. Ideal für Startups und KMUs, die professionell online wirken wollen – ohne großes Budget.</p>
-                                <div class="work-card-result">
-                                    <span class="work-card-result-value" data-i18n="work.case1.resultValue">Webseite</span>
-                                    <span class="work-card-result-label" data-i18n="work.case1.resultLabel">Klar, schnell, bezahlbar</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="work-card coverflow-slide" data-slide="1">
-                            <div class="work-card-image">
-                                <img src="assets/team-luigi.png" alt="" data-i18n-alt="work.case2.imgAlt" loading="lazy">
-                                <span class="work-card-tag" data-i18n="work.case2.tag">KI-Workflow</span>
-                            </div>
-                            <div class="work-card-content">
-                                <h3 data-i18n="work.case2.title">E-Mail-Kategorisierung für einen Online-Händler</h3>
-                                <p data-i18n="work.case2.desc">Eingehende Kundenanfragen werden automatisch klassifiziert, priorisiert und an den zuständigen Mitarbeiter weitergeleitet. Wichtige Anliegen landen nicht mehr unter anderen E-Mails.</p>
-                                <div class="work-card-result">
-                                    <span class="work-card-result-value" data-i18n="work.case2.resultValue">70 %</span>
-                                    <span class="work-card-result-label" data-i18n="work.case2.resultLabel">schnellere Reaktionszeit</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="work-card coverflow-slide" data-slide="2">
-                            <div class="work-card-image">
-                                <img src="assets/team-yoshi.png" alt="" data-i18n-alt="work.case3.imgAlt" loading="lazy">
-                                <span class="work-card-tag" data-i18n="work.case3.tag">Internes Tool</span>
-                            </div>
-                            <div class="work-card-content">
-                                <h3 data-i18n="work.case3.title">Projektcontrolling für eine Beratungsagentur</h3>
-                                <p data-i18n="work.case3.desc">Ein maßgeschneidertes Dashboard zeigt alle laufenden Projekte, Stundenbudgets und Deadlines auf einen Blick. Berichte, die früher manuell zusammengestellt wurden, werden automatisch generiert.</p>
-                                <div class="work-card-result">
-                                    <span class="work-card-result-value" data-i18n="work.case3.resultValue">-50 %</span>
-                                    <span class="work-card-result-label" data-i18n="work.case3.resultLabel">weniger Zeit für Reports</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="work-card coverflow-slide" data-slide="3">
-                            <div class="work-card-image">
-                                <img src="assets/point4spin-hero.jpg" alt="" data-i18n-alt="work.case4.imgAlt" loading="lazy">
-                                <span class="work-card-tag" data-i18n="work.case4.tag">Event-Software</span>
-                            </div>
-                            <div class="work-card-content">
-                                <h3 data-i18n="work.case4.title">Point4 Spin – Interaktives Event-Glücksrad</h3>
-                                <p data-i18n="work.case4.desc">Ein digitales Glücksrad für Messen, Events und Promotion-Aktionen – inklusive Buzzer-Hardware, individuellem Branding und kontrollierter Gewinnverteilung. Live-Statistiken zeigen Drehungen und Gewinne in Echtzeit.</p>
-                                <div class="work-card-result">
-                                    <span class="work-card-result-value" data-i18n="work.case4.resultValue">Point4 Spin</span>
-                                    <span class="work-card-result-label" data-i18n="work.case4.resultLabel">Spielerisch Leads generieren</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <button class="work-carousel-btn coverflow-next" aria-label="Nächstes Projekt" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 18l6-6-6-6"/>
-                    </svg>
-                </button>
-
-                <div class="work-carousel-dots coverflow-dots" id="workCarouselDots"></div>
-            </div>
-
-            <div class="work-cta">
-                <p data-i18n="work.ctaText">Jedes Projekt beginnt mit einem klaren Verständnis Ihrer Abläufe.</p>
-                <a href="#contact" class="btn btn-primary">
-                    <span data-i18n="work.ctaButton">Projekt besprechen</span>
-                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17L17 7"/>
-                        <path d="M7 7h10v10"/>
-                    </svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Meeting / Intro Call Section -->
-    <section class="meeting" id="meeting">
-        <div class="meeting-ambient-glow"></div>
-        <div class="container">
-            <div class="meeting-header">
-                <span class="section-label" data-i18n="meeting.label">Erstgespräch</span>
-                <h2 class="section-title" data-i18n="meeting.title">So funktioniert das Erstgespräch.</h2>
-                <p class="section-subtitle" data-i18n="meeting.subtitle">Kein Verkaufsgespräch. Drei klare Schritte, um herauszufinden, wo wir Sie entlasten können.</p>
-            </div>
-
-            <div class="meeting-steps">
-                <article class="meeting-step">
-                    <div class="meeting-step-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                        </svg>
-                    </div>
-                    <div class="meeting-step-num">01</div>
-                    <h3 data-i18n="meeting.step1.title">Kurzes Gespräch</h3>
-                    <p data-i18n="meeting.step1.desc">Wir verstehen Ihre Situation, Ihre Herausforderungen und das, was Sie im Alltag wirklich nervt.</p>
-                </article>
-
-                <article class="meeting-step">
-                    <div class="meeting-step-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                            <polyline points="10 9 9 9 8 9"/>
-                        </svg>
-                    </div>
-                    <div class="meeting-step-num">02</div>
-                    <h3 data-i18n="meeting.step2.title">Prozess-Check</h3>
-                    <p data-i18n="meeting.step2.desc">Gemeinsam schauen wir, wo Automatisierung, KI oder ein internes Tool den größten Impact hat.</p>
-                </article>
-
-                <article class="meeting-step">
-                    <div class="meeting-step-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                        </svg>
-                    </div>
-                    <div class="meeting-step-num">03</div>
-                    <h3 data-i18n="meeting.step3.title">Nächste Schritte</h3>
-                    <p data-i18n="meeting.step3.desc">Sie bekommen eine klare Handlungsempfehlung – ob mit uns oder ohne, ganz unverbindlich.</p>
-                </article>
             </div>
         </div>
     </section>
@@ -943,45 +772,6 @@
                         <img src="assets/point4GuideImg.png" alt="AI Readiness Guide" class="resource-image">
                     </div>
                 </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="faq" id="faq">
-        <div class="faq-ambient-glow"></div>
-        <div class="container">
-            <div class="faq-header">
-                <span class="section-label" data-i18n="faq.label">FAQ</span>
-                <h2 class="section-title" data-i18n="faq.title">Häufige Fragen.</h2>
-                <p class="section-subtitle" data-i18n="faq.subtitle">Klare Antworten zu den Themen, die österreichische KMUs am meisten beschäftigen.</p>
-            </div>
-
-            <div class="faq-list">
-                <details class="faq-item">
-                    <summary data-i18n="faq.q1.question">Was kostet so ein Projekt?</summary>
-                    <div class="faq-answer" data-i18n="faq.q1.answer">Das hängt vom Umfang ab. Kleine Automatisierungen starten bereits im unteren vierstelligen Bereich, größere interne Tools bei mittleren vierstellen Beträgen. Nach einem kurzen Gespräch können wir Ihnen eine realistische Einschätzung geben.</div>
-                </details>
-
-                <details class="faq-item">
-                    <summary data-i18n="faq.q2.question">Wie lange dauert die Umsetzung?</summary>
-                    <div class="faq-answer" data-i18n="faq.q2.answer">Einfache Automatisierungen oder Website-Anpassungen sind oft innerhalb weniger Wochen live. Komplexere interne Tools dauern in der Regel 6–12 Wochen. Wir legen Wert auf realistische Zeitpläne.</div>
-                </details>
-
-                <details class="faq-item">
-                    <summary data-i18n="faq.q3.question">Bietet ihr auch Support nach dem Launch?</summary>
-                    <div class="faq-answer" data-i18n="faq.q3.answer">Ja. Wir begleiten unsere Kunden über den Launch hinaus mit Wartung, Optimierung und weiteren Entwicklungen. Technologie ist kein Einmalprojekt, sondern soll sich mit Ihrem Unternehmen weiterentwickeln.</div>
-                </details>
-
-                <details class="faq-item">
-                    <summary data-i18n="faq.q4.question">Entwickelt ihr alles selbst oder nutzt ihr Standardsoftware?</summary>
-                    <div class="faq-answer" data-i18n="faq.q4.answer">Wir entscheiden gemeinsam, was Sinn macht. Wo es sinnvoll ist, verbinden wir bestehende Tools wie Make, Notion oder Airtable. Wo nötig, entwickeln wir maßgeschneiderte Lösungen, die perfekt zu Ihren Abläufen passen.</div>
-                </details>
-
-                <details class="faq-item">
-                    <summary data-i18n="faq.q5.question">Wie steht es um Datenschutz und Server-Standort?</summary>
-                    <div class="faq-answer" data-i18n="faq.q5.answer">Wir achten darauf, dass personenbezogene Daten in der EU verarbeitet werden – idealerweise in Österreich oder Deutschland. Bei Bedarf berücksichtigen wir DSGVO-konforme Anforderungen von Beginn an.</div>
-                </details>
-            </div>
         </div>
     </section>
 
@@ -1049,7 +839,7 @@
                         </div>
                         <div class="contact-promise-content">
                             <h4 data-i18n="contact.promise.title">Klarheit statt Hype.</h4>
-                            <p data-i18n="contact.promise.desc">Wir analysieren Ihre Situation und zeigen Ihnen konkrete, umsetzbare Möglichkeiten auf – transparent und auf Augenhöhe.</p>
+                            <p data-i18n="contact.promise.desc">Wir analysieren Ihre Situation und zeigen Ihnen konkrete, umsetzbare Möglichkeiten auf, transparent und auf Augenhöhe.</p>
                         </div>
                     </div>
                 </div>
@@ -1120,13 +910,14 @@
                                 <path d="M10 24l10 10 18-18"/>
                             </svg>
                         </div>
-                        <h3 data-i18n="form.successTitle">Nachricht gesendet!</h3>
+                        <h3 data-i18n="form.successTitle">Nachricht gesendet</h3>
                         <p data-i18n="form.successText">Vielen Dank für Ihre Nachricht. Wir melden uns innerhalb von 24 Stunden bei Ihnen.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -1149,7 +940,6 @@
                         <li><a href="#about" data-i18n="nav.about">Über uns</a></li>
                         <li><a href="#trust" data-i18n="nav.why">Warum mit uns</a></li>
                         <li><a href="#process" data-i18n="nav.process">Prozess</a></li>
-                        <li><a href="#work" data-i18n="nav.work">Referenzen</a></li>
                         <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
                     </ul>
                 </div>
@@ -1180,6 +970,6 @@
     </footer>
 
     </div>
-    <script src="script.js?v=9"></script>
+    <script src="script.js"></script>
 </body>
 </html>

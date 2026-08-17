@@ -1,0 +1,69 @@
+---
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import { localeList, defaultLang, ogLocale, type Lang } from '../i18n/ui';
+import { homeHref } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+const { lang, title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://point4studios.at');
+const canonical = new URL(homeHref(lang), site).href;
+const ogImage = new URL('/og-image.png', site).href;
+
+const alternates = localeList.map((l) => ({
+  hreflang: l,
+  href: new URL(homeHref(l), site).href,
+}));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Point4 Studios',
+  url: site.href,
+  description,
+  logo: new URL('/favicon.svg', site).href,
+  sameAs: ['https://www.linkedin.com/company/point4studios'],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index,follow" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0C0E" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(homeHref(defaultLang), site).href} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Point4 Studios" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

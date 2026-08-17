@@ -1,0 +1,9 @@
+Switzer — © Indian Type Foundry (ITF), bezogen über Fontshare (fontshare.com).
+Lizenz: ITF Free Font License (FFL) — kostenlos, auch für kommerzielle Nutzung
+(Web-Einbettung, Self-Hosting auf der eigenen Website, Print, Logos).
+Nicht erlaubt: Weiterverkauf oder eigenständige Weiterverteilung der Font-Dateien.
+Lizenztext: https://www.fontshare.com/licenses/itf-ffl
+
+Space Grotesk und JetBrains Mono (SIL Open Font License 1.1) werden über
+@fontsource-Pakete gebündelt — Lizenztexte liegen in node_modules/@fontsource/*/LICENSE
+und gelangen über den Build in die ausgelieferten Font-Dateien-Verzeichnisse.
